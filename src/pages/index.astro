@@ -4,10 +4,10 @@ import SectionTitle from '../components/SectionTitle.astro';
 import SignatureVisual from '../components/SignatureVisual.astro';
 import ResearchVisual from '../components/ResearchVisual.astro';
 import Tag from '../components/Tag.astro';
-import SkillCard from '../components/SkillCard.astro';
+import EngineeringStack from '../components/EngineeringStack.astro';
 import Workflow from '../components/Workflow.astro';
 import InfraPreview from '../components/InfraPreview.astro';
-import { profile, evidenceRail, researchProjects, skills } from '../data/site';
+import { profile, evidenceRail, researchProjects } from '../data/site';
 
 const flagshipProject = researchProjects.find(p => p.slug === 'mri-to-pet') || researchProjects[0];
 const dussProject = researchProjects.find(p => p.slug === 'duss-pet') || researchProjects[1];
@@ -151,18 +151,26 @@ const dussProject = researchProjects.find(p => p.slug === 'duss-pet') || researc
     </div>
   </section>
 
-  <!-- AI RESEARCH WORKFLOW: Maintained for Pass 1 -->
+  <!-- SCIENTIFIC CONTROL FLOW: Stage-separated process with verification gate -->
   <section id="research-system" class="section band workflow-band">
     <div class="shell">
-      <SectionTitle eyebrow="AI Research Workflow" title="Model-specialized orchestration with an explicit verification gate" intro="Reconnaissance, implementation and scientific validation are separated by role. The handoff is checked against the live repository before code is changed." />
+      <SectionTitle
+        eyebrow="Scientific Control Flow"
+        title="Stage-Separated Research Software Development"
+        intro="An explicit verification gate separates reconnaissance, implementation, and human review — checking critical claims against implementation ground truth before code is modified."
+      />
       <Workflow />
     </div>
   </section>
 
-  <!-- AGENTS & SKILLS: Maintained for Pass 1 -->
-  <section class="section shell">
-    <SectionTitle eyebrow="Agents & Skills" title="Production-grounded architecture for research software work" intro="These cards are derived from the actual Skill / Agent specifications used in replicaLT. Public pages expose architecture and guardrails, not private prompts or unpublished scientific details." />
-    <div class="grid two skill-grid">{skills.map(skill => <SkillCard skill={skill} />)}</div>
+  <!-- RESEARCH ENGINEERING STACK: Coordinated platform components with in-place inspection -->
+  <section id="engineering-stack" class="section shell">
+    <SectionTitle
+      eyebrow="Research Engineering Stack"
+      title="Production-grounded components for research software work"
+      intro="Four specialized modules spanning context reconnaissance, ground-truth verification, scoped implementation, and multi-node hardware routing."
+    />
+    <EngineeringStack />
   </section>
 
   <!-- RESEARCH INFRASTRUCTURE: Maintained for Pass 1 -->

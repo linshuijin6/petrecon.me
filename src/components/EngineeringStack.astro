@@ -1,0 +1,199 @@
+---
+import { skills } from '../data/site';
+import Tag from './Tag.astro';
+import SkillMiniDiagram from './SkillMiniDiagram.astro';
+const initial = skills[1] ?? skills[0];
+---
+<div class="engineering-stack" data-stack-root aria-label="Research software engineering stack architecture">
+  <!-- Stack Navigation Track (Master) -->
+  <div class="stack-track" role="tablist" aria-label="Engineering stack layers">
+    <div class="stack-track-header">
+      <span class="stack-track-title">Research Engineering Stack</span>
+      <span class="stack-track-badge">4 Specialized Layers</span>
+    </div>
+
+    <div class="stack-tiers">
+      {skills.map((skill, index) => (
+        <div class="stack-tier-item">
+          <button
+            type="button"
+            role="tab"
+            id={`stack-tab-${index}`}
+            aria-controls="stack-inspector-panel"
+            class={`stack-tier-btn ${index === 1 ? 'is-active' : ''}`}
+            data-stack-step
+            data-index={String(index)}
+            aria-selected={index === 1 ? 'true' : 'false'}
+          >
+            <div class="stack-tier-left">
+              <span class="stack-tier-index">L0{index + 1}</span>
+              <div class="stack-tier-labels">
+                <strong class="stack-tier-name">{skill.name}</strong>
+                <span class="stack-tier-layer">{skill.layer}</span>
+              </div>
+            </div>
+            <div class="stack-tier-right">
+              <span class="stack-tier-type">{skill.type}</span>
+              <span class="stack-tier-arrow" aria-hidden="true">→</span>
+            </div>
+          </button>
+          {index < skills.length - 1 && (
+            <div class="stack-flow-connector" aria-hidden="true">
+              <span class="stack-flow-line"></span>
+              <span class="stack-flow-arrow">↓</span>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- In-Place Detail Inspector (Detail) -->
+  <div
+    id="stack-inspector-panel"
+    class="stack-inspector"
+    data-stack-inspector
+    role="tabpanel"
+    aria-labelledby="stack-tab-1"
+  >
+    <div class="inspector-header">
+      <div class="inspector-title-wrap">
+        <span class="inspector-tier-tag" data-inspector-tier>{initial.tier ? `Layer 0${Number(initial.tier)} · ${initial.tierName}` : initial.type}</span>
+        <h3 class="inspector-name"><code data-inspector-name>{initial.name}</code></h3>
+      </div>
+      <div class="inspector-proof-wrap">
+        <span class="proof-chip" data-inspector-proof>{initial.proof}</span>
+        <a class="inspector-spec-link" data-inspector-link href={`/agents/${initial.slug}`}>
+          Spec Doc ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Component Role & Problem -->
+    <div class="inspector-section">
+      <span class="inspector-kicker">Component Role & Problem</span>
+      <p class="inspector-problem" data-inspector-problem>{initial.problem}</p>
+    </div>
+
+    <!-- Operational Invariants -->
+    <div class="inspector-section">
+      <span class="inspector-kicker">Operational Invariants & Guardrails</span>
+      <div class="inspector-tags" data-inspector-tags>
+        {initial.principles.map((p: string) => <Tag>{p}</Tag>)}
+      </div>
+    </div>
+
+    <!-- Mechanism Flow Preview -->
+    <div class="inspector-section inspector-diagram-section">
+      <span class="inspector-kicker">Mechanism & Flow Preview</span>
+      <div class="inspector-diagram-wrap">
+        {skills.map((s, i) => (
+          <div class={`inspector-diagram-item ${i === 1 ? 'is-active' : ''}`} data-diagram-index={String(i)}>
+            <SkillMiniDiagram skill={s} />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="inspector-footer">
+      <a class="text-link" data-inspector-footer-link href={`/agents/${initial.slug}`}>
+        Explore component architecture, contracts & guardrails →
+      </a>
+    </div>
+  </div>
+
+  <script type="application/json" data-stack-json set:html={JSON.stringify(skills)}></script>
+</div>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-stack-root]');
+    roots.forEach((root) => {
+      if (root.dataset.ready === '1') return;
+      root.dataset.ready = '1';
+
+      const json = root.querySelector('[data-stack-json]');
+      const steps = [...root.querySelectorAll('[data-stack-step]')];
+      const inspector = root.querySelector('[data-stack-inspector]');
+      if (!json || !inspector || !steps.length) return;
+
+      let data = [];
+      try { data = JSON.parse(json.textContent || '[]'); } catch (_) { return; }
+
+      const tierTag = inspector.querySelector('[data-inspector-tier]');
+      const nameEl = inspector.querySelector('[data-inspector-name]');
+      const proofEl = inspector.querySelector('[data-inspector-proof]');
+      const linkEl = inspector.querySelector('[data-inspector-link]');
+      const problemEl = inspector.querySelector('[data-inspector-problem]');
+      const tagsEl = inspector.querySelector('[data-inspector-tags]');
+      const footerLinkEl = inspector.querySelector('[data-inspector-footer-link]');
+      const diagrams = [...inspector.querySelectorAll('[data-diagram-index]')];
+      let activeIndex = 1;
+
+      const render = (index) => {
+        const item = data[index];
+        if (!item || (index === activeIndex && inspector.dataset.rendered === '1')) return;
+        activeIndex = index;
+
+        steps.forEach((step, i) => {
+          const active = i === index;
+          step.classList.toggle('is-active', active);
+          step.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        inspector.setAttribute('aria-labelledby', `stack-tab-${index}`);
+        inspector.classList.add('is-switching');
+
+        window.setTimeout(() => {
+          if (tierTag) tierTag.textContent = item.tier ? `Layer 0${Number(item.tier)} · ${item.tierName}` : item.type;
+          if (nameEl) nameEl.textContent = item.name;
+          if (proofEl) proofEl.textContent = item.proof;
+          if (linkEl) {
+            linkEl.setAttribute('href', `/agents/${item.slug}`);
+            linkEl.setAttribute('aria-label', `View full specification for ${item.name}`);
+          }
+          if (problemEl) problemEl.textContent = item.problem;
+          if (footerLinkEl) footerLinkEl.setAttribute('href', `/agents/${item.slug}`);
+
+          if (tagsEl) {
+            tagsEl.innerHTML = '';
+            (item.principles || []).forEach((p) => {
+              const span = document.createElement('span');
+              span.className = 'tag';
+              span.textContent = p;
+              tagsEl.appendChild(span);
+            });
+          }
+
+          diagrams.forEach((d, i) => {
+            d.classList.toggle('is-active', i === index);
+          });
+
+          inspector.dataset.rendered = '1';
+          inspector.classList.remove('is-switching');
+        }, 110);
+      };
+
+      steps.forEach((step, index) => {
+        step.addEventListener('mouseenter', () => render(index));
+        step.addEventListener('focus', () => render(index));
+        step.addEventListener('click', () => render(index));
+        step.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (index + 1) % steps.length;
+            steps[next]?.focus();
+            render(next);
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = (index - 1 + steps.length) % steps.length;
+            steps[prev]?.focus();
+            render(prev);
+          }
+        });
+      });
+
+      render(1);
+    });
+  })();
+</script>

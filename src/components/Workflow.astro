@@ -2,43 +2,74 @@
 import { workflow } from '../data/site';
 const initial = workflow[1] ?? workflow[0];
 ---
-<div class="workflow-v12" data-workflow-root aria-label="Interactive multi-model AI research workflow">
-  <div class="workflow-source">
-    <span class="workflow-source-dot"></span>
-    <div>
-      <strong>Research question / repository</strong>
-      <small>Scientific intent + current codebase</small>
+<div class="workflow-v12" data-workflow-root aria-label="Scientific control flow for research software development">
+  <div class="workflow-flow-bar">
+    <div class="workflow-source">
+      <span class="workflow-source-dot"></span>
+      <div class="workflow-source-text">
+        <span class="workflow-source-kicker">Upstream Origin</span>
+        <strong>Research Intent & Codebase Context</strong>
+        <small>Scientific task requirements + live repository ground truth</small>
+      </div>
+    </div>
+    <div class="workflow-source-guide" aria-hidden="true">
+      <span class="guide-line"></span>
+      <span class="guide-tag">Control Flow Pipeline</span>
+      <span class="guide-arrow">↓</span>
     </div>
   </div>
 
-  <div class="workflow-pipeline" role="list" aria-label="Workflow stages">
+  <div class="workflow-pipeline" role="tablist" aria-label="Scientific control flow stages">
     {workflow.map((step, index) => (
       <>
         <button
           type="button"
+          role="tab"
+          id={`workflow-tab-${index}`}
+          aria-controls="workflow-detail-panel"
           class={`workflow-step workflow-step-interactive ${step.kind === 'gate' ? 'workflow-step-gate' : ''} ${step.kind === 'human' ? 'workflow-step-human' : ''} ${index === 1 ? 'is-active' : ''}`}
           data-workflow-step
           data-index={String(index)}
-          aria-pressed={index === 1 ? 'true' : 'false'}
+          aria-selected={index === 1 ? 'true' : 'false'}
         >
           <div class="workflow-step-top">
             <span class="workflow-step-index">0{index + 1}</span>
-            <span class="workflow-step-kind">{step.kind}</span>
+            <span class={`workflow-step-badge badge-${step.kind}`}>
+              {step.kind === 'gate' ? 'Checkpoint' : step.kind === 'human' ? 'Human Audit' : 'Delegated'}
+            </span>
           </div>
-          <strong>{step.name}</strong>
-          <em>{step.role}</em>
-          <p>{step.note}</p>
-          <div class="workflow-output">{step.output}</div>
+
+          <div class="workflow-step-body">
+            <strong class="workflow-step-phase">{step.phase}</strong>
+            <span class="workflow-step-actor">{step.actor}</span>
+          </div>
+
+          <p class="workflow-step-note">{step.note}</p>
+
+          <div class="workflow-output">
+            <span class="workflow-output-kicker">Artifact</span>
+            <span>{step.output}</span>
+          </div>
         </button>
-        {index < workflow.length - 1 && <div class="workflow-connector" aria-hidden="true"><span>→</span></div>}
+        {index < workflow.length - 1 && (
+          <div class="workflow-connector" aria-hidden="true">
+            <span class="connector-arrow">→</span>
+          </div>
+        )}
       </>
     ))}
   </div>
 
-  <section class="workflow-detail" data-workflow-detail aria-live="polite">
+  <section
+    id="workflow-detail-panel"
+    class="workflow-detail"
+    data-workflow-detail
+    role="tabpanel"
+    aria-labelledby="workflow-tab-1"
+  >
     <div class="workflow-detail-head">
       <div>
-        <span class="workflow-detail-kicker" data-detail-kicker>{initial.role}</span>
+        <span class="workflow-detail-kicker" data-detail-kicker>{initial.phase} · {initial.actor}</span>
         <h3 data-detail-title>{initial.detailTitle}</h3>
       </div>
       <span class="workflow-detail-artifact" data-detail-artifact>{initial.artifact}</span>
@@ -50,10 +81,10 @@ const initial = workflow[1] ?? workflow[0];
   </section>
 
   <div class="workflow-footnote">
-    <span>Copilot → IDE assistance</span>
-    <span>Kiro CLI → CLI agents</span>
-    <span>MCP → GitHub / Notion / Drive / Gmail</span>
-    <span>Human-in-the-loop → scientific QC</span>
+    <span>Copilot → In-editor assistance</span>
+    <span>Kiro CLI → Scoped CLI agents</span>
+    <span>MCP → Context & ground truth</span>
+    <span>Human Review → Stage-wise checkpoint & Git audit</span>
   </div>
 
   <script type="application/json" data-workflow-json set:html={JSON.stringify(workflow)}></script>
@@ -83,18 +114,19 @@ const initial = workflow[1] ?? workflow[0];
 
       const render = (index) => {
         const item = data[index];
-        if (!item || index === activeIndex && detail.dataset.rendered === '1') return;
+        if (!item || (index === activeIndex && detail.dataset.rendered === '1')) return;
         activeIndex = index;
 
         steps.forEach((step, i) => {
           const active = i === index;
           step.classList.toggle('is-active', active);
-          step.setAttribute('aria-pressed', active ? 'true' : 'false');
+          step.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
+        detail.setAttribute('aria-labelledby', `workflow-tab-${index}`);
         detail.classList.add('is-switching');
         window.setTimeout(() => {
-          if (kicker) kicker.textContent = item.role;
+          if (kicker) kicker.textContent = `${item.phase} · ${item.actor}`;
           if (title) title.textContent = item.detailTitle;
           if (artifact) artifact.textContent = item.artifact;
           if (copy) copy.textContent = item.detail;
@@ -115,6 +147,19 @@ const initial = workflow[1] ?? workflow[0];
         step.addEventListener('mouseenter', () => render(index));
         step.addEventListener('focus', () => render(index));
         step.addEventListener('click', () => render(index));
+        step.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = (index + 1) % steps.length;
+            steps[next]?.focus();
+            render(next);
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = (index - 1 + steps.length) % steps.length;
+            steps[prev]?.focus();
+            render(prev);
+          }
+        });
       });
 
       render(1);
