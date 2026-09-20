@@ -176,21 +176,89 @@ const dussProject = researchProjects.find(p => p.slug === 'duss-pet') || researc
   <!-- RESEARCH INFRASTRUCTURE: Maintained for Pass 1 -->
   <section class="section band infra-band">
     <div class="shell">
-      <SectionTitle eyebrow="Research Infrastructure" title="A public-safe recreation of my real multi-node GPU dashboard" intro="The private system tracks 5 nodes / 29 GPUs with VRAM-aware routing, reservation handoff, PID identity and completion QC. The public view below preserves the architecture while removing live identifiers." />
+      <SectionTitle eyebrow="Research Infrastructure" title="A public-safe recreation of my real multi-node GPU dashboard" intro="The private system tracks 2 nodes / 11 GPUs with VRAM-aware routing, reservation handoff, PID identity and completion QC. The public view below preserves the architecture while removing live identifiers." />
       <InfraPreview />
       <div class="section-actions"><a class="button" href="/infrastructure">Explore infrastructure →</a></div>
     </div>
   </section>
 
-  <!-- CONTACT & CLOSING: Maintained for Pass 1 -->
-  <section class="section shell final-cta">
-    <div>
-      <div class="eyebrow">Open research & engineering</div>
-      <h2>Public code, inspectable workflows, reproducible thinking.</h2>
+  <!-- SELECTED SCIENTIFIC OUTPUT: Peer-reviewed work and collaborative preprints -->
+  <section id="selected-output" class="section shell">
+    <SectionTitle
+      eyebrow="Selected Scientific Output"
+      title="Peer-reviewed work and collaborative preprints"
+      intro="The computing infrastructure and engineering workflows above support verifiable research. Claims connect back to published manuscripts and inspectable codebases."
+    />
+
+    <div class="selected-output-list">
+      <!-- Primary Output: DuSS-PET (First-author IEEE TRPMS Journal) -->
+      <article class="selected-output-primary" aria-label="Primary scientific publication: DuSS-PET">
+        <div class="output-badge-row">
+          <span class="badge-primary-output">First Author Journal</span>
+          <span class="badge-venue">IEEE TRPMS · 2026</span>
+          <span class="badge-status">Open Source</span>
+        </div>
+        <h3 class="output-title">
+          <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">
+            DuSS-PET: Self-Supervised Low-Dose PET Reconstruction Using Pseudo-Dual-Domain Consistency Without Paired Data
+          </a>
+        </h3>
+        <p class="output-authors">
+          <strong>Shuijin Lin</strong>; Yuzhu He; Yongbo Wang; Jianhua Ma; Fan Wan.
+        </p>
+        <p class="output-venue">
+          <em>IEEE Transactions on Radiation and Plasma Medical Sciences</em>, Early Access, 2026 · DOI: 10.1109/TRPMS.2026.3696317
+        </p>
+        <p class="output-summary">
+          Self-supervised low-dose PET reconstruction using pseudo-dual-domain consistency without paired training data, validated across clinical datasets and released as an open-source PyTorch implementation.
+        </p>
+        <div class="output-actions">
+          <a class="text-link" href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">Paper / DOI ↗</a>
+          <a class="text-link" href="https://github.com/linshuijin6/DuSS-PET" target="_blank" rel="noreferrer">Open Source Code ↗</a>
+          <a class="text-link muted" href="/research/duss-pet">Project Specifications →</a>
+        </div>
+      </article>
+
+      <!-- Secondary Output: Multi-Tracer PET (Co-author arXiv Preprint) -->
+      <article class="selected-output-secondary" aria-label="Collaborative preprint: Multi-Tracer PET">
+        <div class="output-badge-row">
+          <span class="badge-secondary-output">Co-Author Preprint</span>
+          <span class="badge-venue">arXiv:2604.11176 [cs.CV] · 2026</span>
+        </div>
+        <h4 class="output-title secondary">
+          <a href="https://arxiv.org/abs/2604.11176" target="_blank" rel="noreferrer">
+            Precision Synthesis of Multi-Tracer PET via VLM-Modulated Rectified Flow for Stratifying Mild Cognitive Impairment
+          </a>
+        </h4>
+        <p class="output-authors">
+          Tuo Liu; <strong>Shuijin Lin</strong>; Shaozhen Yan; Haifeng Wang; Jie Lu; Jianhua Ma; Chunfeng Lian.
+        </p>
+        <p class="output-summary secondary">
+          VLM-modulated rectified flow for controllable multi-tracer cross-modal PET synthesis in mild cognitive impairment stratification.
+        </p>
+        <div class="output-actions">
+          <a class="text-link muted" href="https://arxiv.org/abs/2604.11176" target="_blank" rel="noreferrer">arXiv ↗</a>
+          <a class="text-link muted" href="https://github.com/ladderlab-xjtu/DIReCT-PLUS" target="_blank" rel="noreferrer">Project Code ↗</a>
+        </div>
+      </article>
     </div>
-    <div class="hero-actions">
-      <a class="button primary" href="https://github.com/linshuijin6/DuSS-PET" target="_blank" rel="noreferrer">DuSS-PET on GitHub ↗</a>
-      <a class="button" href={`mailto:${profile.email}`}>Contact</a>
+
+    <div class="section-actions" style="margin-top: 28px;">
+      <a class="text-link" href="/publications">Explore all publications and preprints →</a>
+    </div>
+  </section>
+
+  <!-- CLOSING: Quiet academic closing and real contact -->
+  <section class="section shell closing-section">
+    <div class="closing-wrap">
+      <div class="closing-text">
+        <span class="closing-kicker">Research Inquiries & Code</span>
+        <p class="closing-tagline">Public code, inspectable workflows, reproducible thinking.</p>
+      </div>
+      <div class="closing-actions">
+        <a class="button" href={`mailto:${profile.email}`}>Email Contact</a>
+        <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub Profile ↗</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

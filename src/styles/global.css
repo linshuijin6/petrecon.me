@@ -1033,7 +1033,264 @@ body { font-size: 16.5px; }
 .mini-guardrails { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
 .mini-guardrails span { padding:5px; text-align:center; border-radius:7px; background:#eef2f6; color:#5b6a7d; font-size:.57rem; font-weight:750; }
 
-.infra-band { background:#edf1f5; }
+/* Pass 3: Full-Width Dark Visual Break for Homepage Research Infrastructure */
+.infra-band {
+  background: #0b1119;
+  border-top: 1px solid #1c2736;
+  border-bottom: 1px solid #1c2736;
+  padding: 76px 0 84px;
+}
+
+/* Framing Typography on Dark Background */
+.infra-band .section-title .eyebrow {
+  color: #38bdf8;
+}
+.infra-band .section-title h2 {
+  color: #f8fafc;
+}
+.infra-band .section-title p {
+  color: #94a3b8;
+}
+
+/* Action button on Dark Background */
+.infra-band .section-actions .button {
+  background: #192535;
+  color: #f1f5f9;
+  border: 1px solid #28394e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.infra-band .section-actions .button:hover,
+.infra-band .section-actions .button:focus-visible {
+  background: #23344a;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Scoped Dark Dashboard for .infra-band */
+.infra-band .infra-dashboard-live {
+  color: #e2e8f0;
+  background: #101926;
+  border: 1px solid #1f2e42;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Live Banner */
+.infra-band .live-banner {
+  background: #152232;
+  border: 1px solid #23354b;
+}
+.infra-band .sim-live-badge {
+  color: #f1f5f9;
+}
+.infra-band .sim-live-note {
+  color: #8b9cb0;
+}
+.infra-band .live-refresh-control>div span {
+  color: #718296;
+}
+.infra-band .live-refresh-control>div strong {
+  color: #e2e8f0;
+}
+.infra-band .refresh-button {
+  background: #1c2b3e;
+  border: 1px solid #2b3f57;
+  color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.infra-band .refresh-button:hover,
+.infra-band .refresh-button:focus-visible {
+  border-color: #60a5fa;
+  background: #23374e;
+  color: #ffffff;
+}
+
+/* KPIs */
+.infra-band .infra-kpis-live>div {
+  background: #141f2d;
+  border: 1px solid #203144;
+}
+.infra-band .infra-kpis-live span {
+  color: #8b9cb0;
+}
+.infra-band .infra-kpis-live strong {
+  color: #f8fafc;
+}
+.infra-band .infra-kpis-live small {
+  color: #6b7d93;
+}
+.infra-band .kpi-meter {
+  background: #1c2a3b;
+}
+.infra-band .status-busy {
+  color: #fb7185;
+}
+.infra-band .status-owned {
+  color: #38bdf8;
+}
+.infra-band .status-idle {
+  color: #34d399;
+}
+
+/* Node Filters */
+.infra-band .node-filter {
+  background: #152232;
+  border: 1px solid #23354b;
+  color: #8b9cb0;
+}
+.infra-band .node-filter:hover,
+.infra-band .node-filter:focus-visible {
+  border-color: #4b6688;
+  color: #e2e8f0;
+}
+.infra-band .node-filter.is-active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+.infra-band .live-cycle-note {
+  color: #718296;
+}
+
+/* Node Cards */
+.infra-band .live-node-card {
+  background: #131c28;
+  border: 1px solid #1e2d3e;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.infra-band .live-node-head {
+  border-bottom: 1px solid #1d2a3c;
+}
+.infra-band .live-node-head strong {
+  color: #f8fafc;
+}
+.infra-band .live-node-head small {
+  background: #1c2838;
+  color: #8b9cb0;
+}
+.infra-band .node-vram-summary {
+  color: #8b9cb0;
+}
+
+/* GPU Cards */
+.infra-band .live-gpu-card {
+  background: #162333;
+  border: 1px solid #23344a;
+  color: #cbd5e1;
+}
+.infra-band .live-gpu-card:hover,
+.infra-band .live-gpu-card:focus-visible {
+  background: #1a293d;
+  border-color: #3b82f6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.infra-band .live-gpu-card.is-selected {
+  background: #1a2a3e;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.infra-band .live-gpu-head>span {
+  color: #f1f5f9;
+}
+.infra-band .live-gpu-head b {
+  font-weight: 800;
+}
+
+/* Status Badges on Dark (Text + Color dual identification) */
+.infra-band .live-gpu-head b.idle {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.infra-band .live-gpu-head b.available {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.infra-band .live-gpu-head b.managed {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.infra-band .live-gpu-head b.busy {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.infra-band .gpu-util-line {
+  color: #8b9cb0;
+}
+.infra-band .gpu-util-line strong {
+  color: #f8fafc;
+}
+.infra-band .live-meter {
+  background: #213144;
+}
+.infra-band .gpu-footer small {
+  color: #8b9cb0;
+}
+.infra-band .gpu-footer span {
+  color: #718296;
+}
+
+/* GPU Processes */
+.infra-band .gpu-processes {
+  border-top: 1px solid #1f2d3e;
+}
+.infra-band .process-chip {
+  background: #1a2737;
+  border: 1px solid #27384c;
+  color: #8b9cb0;
+}
+.infra-band .process-chip b {
+  color: #e2e8f0;
+}
+.infra-band .process-chip em {
+  color: #718296;
+}
+.infra-band .process-chip strong {
+  color: #fbbf24;
+}
+.infra-band .process-chip.is-primary {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.14);
+}
+.infra-band .process-chip.is-primary b {
+  color: #38bdf8;
+}
+.infra-band .process-empty {
+  color: #55687d;
+}
+
+/* Detail Panel */
+.infra-band .live-detail-panel {
+  background: #141f2e;
+  border: 1px solid #22344a;
+}
+.infra-band .live-detail-panel .demo-label {
+  color: #718296;
+}
+.infra-band .live-detail-panel strong {
+  color: #f8fafc;
+}
+.infra-band .live-detail-panel p {
+  color: #94a3b8;
+}
+.infra-band .live-detail-flags span {
+  background: #1b2838;
+  border: 1px solid #293a4f;
+  color: #cbd5e1;
+}
+.infra-band .detail-process-list {
+  color: #8b9cb0;
+}
+
+/* Privacy Note */
+.infra-band .privacy-note {
+  color: #55687d;
+}
 .infra-dashboard {
   color:#dbe5f1;
   background:
@@ -2332,4 +2589,201 @@ body { font-size: 16.5px; }
   .publication-meta-label {
     padding-top:0;
   }
+}
+
+/* Pass 4: Selected Scientific Output (De-cardified academic typography & hierarchy) */
+#selected-output {
+  padding-top: 80px;
+  padding-bottom: 50px;
+}
+
+.selected-output-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 22px;
+}
+
+.selected-output-primary {
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.selected-output-secondary {
+  padding-top: 24px;
+}
+
+.output-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge-primary-output {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+
+.badge-secondary-output {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.badge-venue {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.badge-status {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Primary Output: Elevated Academic Headline */
+.output-title {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+  font-weight: 850;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.output-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.output-title a:hover,
+.output-title a:focus-visible {
+  color: var(--accent-ink);
+}
+
+/* Secondary Output: Compact Subordinate Headline */
+.output-title.secondary {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: #475569;
+  line-height: 1.38;
+  margin-bottom: 5px;
+}
+
+/* Metadata: Quiet auxiliary level */
+.output-authors {
+  margin: 0 0 3px;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.output-authors strong {
+  color: #334155;
+  font-weight: 700;
+}
+
+.output-venue {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: #8896a6;
+  font-family: var(--mono);
+  line-height: 1.35;
+}
+
+.output-summary {
+  margin: 9px 0 14px;
+  font-size: 0.94rem;
+  color: #334155;
+  line-height: 1.55;
+  max-width: 860px;
+}
+
+.output-summary.secondary {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 4px 0 10px;
+}
+
+.output-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Quiet Academic Closing Section */
+.closing-section {
+  padding-block: 38px 46px;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+.closing-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.closing-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+.closing-tagline {
+  margin: 3px 0 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.closing-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.closing-actions .button {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  background: #ffffff;
+  border-color: #d1d9e2;
+  color: #475569;
+}
+.closing-actions .button:hover,
+.closing-actions .button:focus-visible {
+  border-color: #94a3b8;
+  color: var(--navy);
+  background: #f8fafc;
 }

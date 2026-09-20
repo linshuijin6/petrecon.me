@@ -13,14 +13,14 @@ export const evidence = [
   { value: 'IEEE TRPMS', label: 'First-author journal paper' },
   { value: '5-Fold + OOF', label: 'Reproducible evaluation' },
   { value: '4', label: 'Production Agent / Skill specs' },
-  { value: '5 nodes · 29 GPUs', label: 'Research cluster orchestration' },
+  { value: '2 nodes · 11 GPUs', label: 'Research cluster orchestration' },
 ];
 
 export const evidenceRail = [
   { label: 'First-Author Journal', value: 'IEEE TRPMS', meta: '2026 · First Author · Open Source' },
   { label: 'Evaluation Protocol', value: '5-Fold CV + OOF', meta: 'Out-of-fold validation protocol' },
   { label: 'Open Research', value: 'DuSS-PET', meta: 'Unpaired self-supervised' },
-  { label: 'Compute Layer', value: '5 Nodes · 29 GPUs', meta: 'Research cluster orchestration' },
+  { label: 'Compute Layer', value: '2 Nodes · 11 GPUs', meta: 'Research cluster orchestration' },
 ];
 
 export const researchProjects = [

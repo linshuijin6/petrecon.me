@@ -2,9 +2,6 @@
 const nodes = [
   { name: 'Node A', tier: '24 GB tier', gpus: [72, 18, 0, 91, 6] },
   { name: 'Node B', tier: '48 GB tier', gpus: [96, 63, 87, 22, 94, 42] },
-  { name: 'Node C', tier: '48 GB tier', gpus: [58, 76, 94, 89, 31, 68] },
-  { name: 'Node D', tier: '24 GB tier', gpus: [4, 0, 0, 11, 0, 0, 0, 0] },
-  { name: 'Node E', tier: '24 GB tier', gpus: [71, 0, 66, 3] },
 ];
 ---
 <div class="infra-dashboard infra-dashboard-live" data-live-cluster aria-label="Public-safe simulated live research cluster dashboard">
@@ -28,22 +25,22 @@ const nodes = [
   <div class="infra-kpis infra-kpis-live">
     <div>
       <span>GPU scale</span>
-      <strong><b data-total-gpus>29</b> cards</strong>
-      <small>5 example nodes · 24 / 48 GB tiers</small>
+      <strong><b data-total-gpus>11</b> cards</strong>
+      <small>2 example nodes · 24 / 48 GB tiers</small>
     </div>
     <div>
       <span>Total VRAM usage</span>
-      <strong data-vram-summary>56.9%</strong>
-      <div class="kpi-meter"><i data-vram-meter style="--util:56.9%"></i></div>
+      <strong data-vram-summary>53.7%</strong>
+      <div class="kpi-meter"><i data-vram-meter style="--util:53.7%"></i></div>
     </div>
     <div>
       <span>Card status</span>
-      <strong><b class="status-busy" data-busy-count>20</b> busy · <b class="status-owned" data-owned-count>2</b> managed · <b class="status-idle" data-idle-count>7</b> ready</strong>
+      <strong><b class="status-busy" data-busy-count>4</b> busy · <b class="status-owned" data-owned-count>2</b> managed · <b class="status-idle" data-idle-count>1</b> ready</strong>
       <small>Simulated aggregate state</small>
     </div>
     <div>
       <span>Schedulable now</span>
-      <strong><b data-sched-count>8</b> cards</strong>
+      <strong><b data-sched-count>4</b> cards</strong>
       <small>Eligibility recomputed on refresh</small>
     </div>
   </div>
@@ -65,7 +62,7 @@ const nodes = [
             <strong>{node.name}</strong>
             <small>{node.tier}</small>
           </div>
-          <span class="node-vram-summary" data-node-summary>{node.gpus.reduce((a,b)=>a+b,0)}% aggregate load</span>
+          <span class="node-vram-summary" data-node-summary>{Math.round(node.gpus.reduce((a,b)=>a+b,0) / node.gpus.length)}% average utilization</span>
         </div>
 
         <div class="live-gpu-grid">
