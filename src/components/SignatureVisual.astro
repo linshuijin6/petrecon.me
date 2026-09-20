@@ -1,0 +1,274 @@
+---
+// SignatureVisual.astro: Abstract scientific composition of MRI to PET synthesis
+// Pure SVG + CSS, zero runtime JS, clearly marked as schematic visualization.
+---
+<figure class="signature-visual" aria-label="Schematic scientific visualization of MRI to PET representation alignment">
+  <div class="sv-frame">
+    <svg
+      viewBox="0 0 480 300"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="sv-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <!-- MRI Cool Gradients -->
+        <linearGradient id="mriContour" x1="40" y1="50" x2="160" y2="210" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.3" />
+        </linearGradient>
+        <radialGradient id="mriBrain" cx="100" cy="130" r="65" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0369a1" stop-opacity="0.25" />
+          <stop offset="70%" stop-color="#0284c7" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Latent Space Gradient -->
+        <linearGradient id="latentField" x1="200" y1="60" x2="280" y2="210" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#6366f1" stop-opacity="0.4" />
+        </linearGradient>
+
+        <!-- PET Warm Gradients -->
+        <linearGradient id="petContour" x1="320" y1="50" x2="440" y2="210" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d97706" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3" />
+        </linearGradient>
+        <radialGradient id="petHotspot1" cx="370" cy="115" r="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e11d48" stop-opacity="0.75" />
+          <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.55" />
+          <stop offset="85%" stop-color="#f59e0b" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="petHotspot2" cx="395" cy="148" r="26" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e11d48" stop-opacity="0.65" />
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Glow Filters -->
+        <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+      </defs>
+
+      <!-- Background Grid Coordinates (Subtle Engineering Backdrop) -->
+      <g class="sv-grid" opacity="0.25">
+        <line x1="40" y1="130" x2="440" y2="130" stroke="#cbd5e1" stroke-dasharray="3 3" />
+        <line x1="100" y1="40" x2="100" y2="230" stroke="#cbd5e1" stroke-dasharray="3 3" />
+        <line x1="240" y1="40" x2="240" y2="230" stroke="#cbd5e1" stroke-dasharray="3 3" />
+        <line x1="380" y1="40" x2="380" y2="230" stroke="#cbd5e1" stroke-dasharray="3 3" />
+      </g>
+
+      <!-- LEFT: MRI Anatomical Representation -->
+      <g class="sv-mri-domain">
+        <!-- Brain Slice Contour (Axial Schematic) -->
+        <path
+          d="M100 68 C66 68 46 96 46 132 C46 172 68 202 100 202 C132 202 154 172 154 132 C154 96 134 68 100 68 Z"
+          fill="url(#mriBrain)"
+          stroke="url(#mriContour)"
+          stroke-width="1.8"
+        />
+        <!-- Ventricle / Internal Sulcal Contours -->
+        <path
+          d="M84 122 C84 108 92 104 96 114 C98 120 95 136 88 144 C82 136 84 128 84 122 Z"
+          stroke="#0284c7"
+          stroke-width="1.2"
+          stroke-opacity="0.6"
+          fill="none"
+        />
+        <path
+          d="M116 122 C116 108 108 104 104 114 C102 120 105 136 112 144 C118 136 116 128 116 122 Z"
+          stroke="#0284c7"
+          stroke-width="1.2"
+          stroke-opacity="0.6"
+          fill="none"
+        />
+        <!-- Outer Anatomical Grid Marker -->
+        <circle cx="100" cy="132" r="3" fill="#0284c7" />
+        <text x="100" y="222" text-anchor="middle" class="sv-label sv-label-mri">MRI ANATOMY</text>
+        <text x="100" y="235" text-anchor="middle" class="sv-sublabel">T1w structural</text>
+      </g>
+
+      <!-- CENTER: Multimodal Representation & Alignment -->
+      <g class="sv-alignment-domain">
+        <!-- Connecting Vectors from MRI -->
+        <path d="M154 116 L205 116" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+        <path d="M154 132 L205 132" stroke="#0ea5e9" stroke-width="1.8" opacity="0.85" />
+        <path d="M154 148 L205 148" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+
+        <!-- Conditioning Inputs (Clinical & Biomarker) -->
+        <g class="sv-condition-nodes">
+          <!-- Clinical Node -->
+          <rect x="180" y="58" width="58" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="209" y="73" text-anchor="middle" class="sv-pill-text">Clinical</text>
+          <path d="M222 80 L234 98" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2" />
+
+          <!-- Biomarker Node -->
+          <rect x="178" y="196" width="62" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="209" y="211" text-anchor="middle" class="sv-pill-text">Biomarker</text>
+          <path d="M222 196 L234 168" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2" />
+        </g>
+
+        <!-- Central Representation Bottleneck -->
+        <rect
+          x="210"
+          y="98"
+          width="60"
+          height="70"
+          rx="10"
+          fill="#ffffff"
+          stroke="url(#latentField)"
+          stroke-width="2"
+          filter="url(#subtleGlow)"
+        />
+        <!-- Latent Tokens -->
+        <circle cx="228" cy="120" r="3.5" fill="#4f46e5" />
+        <circle cx="240" cy="133" r="3.5" fill="#6366f1" />
+        <circle cx="252" cy="120" r="3.5" fill="#4f46e5" />
+        <circle cx="234" cy="146" r="3.5" fill="#6366f1" />
+        <circle cx="246" cy="146" r="3.5" fill="#4f46e5" />
+        <line x1="228" y1="120" x2="240" y2="133" stroke="#818cf8" stroke-width="1" />
+        <line x1="240" y1="133" x2="252" y2="120" stroke="#818cf8" stroke-width="1" />
+        <line x1="240" y1="133" x2="234" y2="146" stroke="#818cf8" stroke-width="1" />
+        <line x1="240" y1="133" x2="246" y2="146" stroke="#818cf8" stroke-width="1" />
+
+        <text x="240" y="186" text-anchor="middle" class="sv-label sv-label-align">ALIGNMENT</text>
+        <text x="240" y="246" text-anchor="middle" class="sv-sublabel sv-sublabel-mono">CLIP · PEFT</text>
+      </g>
+
+      <!-- RIGHT: PET Functional Uptake Representation -->
+      <g class="sv-pet-domain">
+        <!-- Connecting Vectors from Latent to PET -->
+        <path d="M270 124 L325 124" stroke="#f59e0b" stroke-width="1.6" opacity="0.8" />
+        <path d="M270 138 L325 138" stroke="#f59e0b" stroke-width="1.8" opacity="0.9" />
+
+        <!-- Brain Slice Contour (PET Uptake Geometry) -->
+        <path
+          d="M380 68 C346 68 326 96 326 132 C326 172 348 202 380 202 C412 202 434 172 434 132 C434 96 414 68 380 68 Z"
+          fill="#fffbeb"
+          stroke="url(#petContour)"
+          stroke-width="1.8"
+        />
+        <!-- Hotspot Metabolic Uptake (Tracer Intensity Simulation) -->
+        <ellipse cx="370" cy="116" rx="26" ry="22" fill="url(#petHotspot1)" />
+        <ellipse cx="394" cy="146" rx="22" ry="18" fill="url(#petHotspot2)" />
+        <path
+          d="M362 136 C368 126 384 126 392 134"
+          stroke="#e11d48"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-opacity="0.8"
+          fill="none"
+        />
+
+        <text x="380" y="222" text-anchor="middle" class="sv-label sv-label-pet">PET UPTAKE</text>
+        <text x="380" y="235" text-anchor="middle" class="sv-sublabel">AV45 functional</text>
+      </g>
+
+      <!-- Flow Arrow Points -->
+      <polygon points="204,132 198,128 198,136" fill="#0ea5e9" />
+      <polygon points="325,138 319,134 319,142" fill="#f59e0b" />
+    </svg>
+
+    <!-- Schematic Rigor Caption -->
+    <figcaption class="sv-caption">
+      <span class="sv-badge">schematic visualization</span>
+      <span class="sv-narrative">MRI Anatomy → Multimodal Latent Space → Functional Uptake</span>
+    </figcaption>
+  </div>
+</figure>
+
+<style>
+.signature-visual {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.sv-frame {
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px 14px 12px;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sv-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sv-label {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.sv-label-mri { fill: #0369a1; }
+.sv-label-align { fill: #4338ca; }
+.sv-label-pet { fill: #b45309; }
+.sv-sublabel {
+  font-family: var(--sans, sans-serif);
+  font-size: 8.5px;
+  fill: #64748b;
+}
+.sv-sublabel-mono {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8px;
+  fill: #6366f1;
+  letter-spacing: 0.04em;
+}
+.sv-pill-text {
+  font-family: var(--sans, sans-serif);
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: #475569;
+}
+.sv-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #edf2f7;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+.sv-badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  color: #475569;
+  white-space: nowrap;
+}
+.sv-narrative {
+  font-size: 0.72rem;
+  color: #64748b;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .sv-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .sv-narrative {
+    text-align: left;
+    white-space: normal;
+  }
+}
+</style>

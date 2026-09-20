@@ -1,61 +1,171 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import ResearchCard from '../components/ResearchCard.astro';
+import SignatureVisual from '../components/SignatureVisual.astro';
+import ResearchVisual from '../components/ResearchVisual.astro';
+import Tag from '../components/Tag.astro';
 import SkillCard from '../components/SkillCard.astro';
 import Workflow from '../components/Workflow.astro';
 import InfraPreview from '../components/InfraPreview.astro';
-import { profile, evidence, researchProjects, skills } from '../data/site';
+import { profile, evidenceRail, researchProjects, skills } from '../data/site';
+
+const flagshipProject = researchProjects.find(p => p.slug === 'mri-to-pet') || researchProjects[0];
+const dussProject = researchProjects.find(p => p.slug === 'duss-pet') || researchProjects[1];
 ---
 <BaseLayout>
-  <section class="hero shell">
-    <div class="hero-copy">
-      <div class="eyebrow">{profile.nameZh} · {profile.name}</div>
-      <h1>Biomedical AI<br /><span>× AI Research Engineering</span></h1>
-      <p class="hero-lede">Ph.D. student working on PET/MRI, multimodal learning and AI-assisted research engineering — from scientific experiments to multi-agent workflows and research infrastructure.</p>
-      <p class="hero-meta">{profile.institution} · {profile.lab}</p>
-      <div class="hero-actions">
-        <a class="button primary" href="/research">Explore Research</a>
-        <a class="button" href="/agents">Agents & Skills</a>
-        <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+  <!-- HERO: Identity, Signature Scientific Visual & Evidence Rail -->
+  <section class="hero-section shell">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">{profile.nameZh} · {profile.name}</div>
+        <h1>Biomedical AI<br /><span class="hero-accent">× Research Engineering</span></h1>
+        <p class="hero-lede">Ph.D. student working on PET/MRI, multimodal learning and AI-assisted research engineering — from scientific experiments to multi-agent workflows and research infrastructure.</p>
+        <p class="hero-meta">{profile.institution} · {profile.lab}</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#flagship-research">Explore Research</a>
+          <a class="button" href="#research-system">Research System</a>
+          <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-wrap">
+        <SignatureVisual />
       </div>
     </div>
 
-    <aside class="evidence-panel" aria-label="Selected evidence">
-      <div class="signal-row"><span class="signal-dot"></span><span>Selected evidence</span></div>
-      <div class="evidence-grid">
-        {evidence.map(item => (
-          <div class="evidence-item">
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
+    <!-- Evidence Rail (De-cardified responsive ribbon) -->
+    <div class="evidence-rail" aria-label="Selected scientific and engineering evidence">
+      {evidenceRail.map(item => (
+        <div class="rail-item">
+          <span class="rail-label">{item.label}</span>
+          <strong class="rail-value">{item.value}</strong>
+          <small class="rail-meta">{item.meta}</small>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FLAGSHIP RESEARCH: Architectural Presentation (De-cardified) -->
+  <section id="flagship-research" class="section shell">
+    <div class="flagship-header">
+      <div class="flagship-eyebrow-row">
+        <span class="eyebrow">Flagship Ph.D. Research</span>
+        <span class="flagship-status">
+          <span class="flagship-status-dot"></span>
+          In Active Investigation
+        </span>
+      </div>
+      <h2 class="flagship-title">{flagshipProject.title}</h2>
+      <p class="flagship-narrative-lead">
+        From scientific questions to reproducible experiments — framing multimodal generation and low-dose reconstruction as reproducible, testable scientific systems rather than static résumé bullets.
+      </p>
+    </div>
+
+    <!-- Flagship Core: Graphical Abstract canvas + System Metadata -->
+    <div class="flagship-system">
+      <div class="flagship-visual-shell">
+        <ResearchVisual kind="mri2pet" flagship={true} />
+      </div>
+
+      <div class="flagship-details">
+        <p class="flagship-summary">{flagshipProject.summary}</p>
+
+        <!-- Triple Pillar Metadata: Narrative + Monospace -->
+        <div class="flagship-meta-row">
+          <div class="flagship-meta-col">
+            <span class="flagship-meta-label">Current Research</span>
+            <strong class="flagship-meta-val">MRI → AV45 PET</strong>
+            <small class="flagship-meta-sub">Multimodal synthesis</small>
           </div>
-        ))}
+          <div class="flagship-meta-col">
+            <span class="flagship-meta-label">Core Method</span>
+            <strong class="flagship-meta-val">Representation Alignment</strong>
+            <small class="flagship-meta-sub">CLIP-style · PEFT adaptation</small>
+          </div>
+          <div class="flagship-meta-col">
+            <span class="flagship-meta-label">Evaluation Rigor</span>
+            <strong class="flagship-meta-val">Fixed 5-Fold CV + OOF</strong>
+            <small class="flagship-meta-sub">Patient-level split</small>
+          </div>
+        </div>
+
+        <div class="flagship-footer-row">
+          <div class="tag-row">
+            {flagshipProject.tags.map((tag: string) => <Tag>{tag}</Tag>)}
+          </div>
+          <div class="card-actions">
+            <a class="text-link" href={`/research/${flagshipProject.slug}`}>Explore project specifications & protocol →</a>
+          </div>
+        </div>
       </div>
-      <div class="mini-rule"></div>
-      <div class="hero-note">
-        <strong>Working principle</strong>
-        <p>Use models by capability, verify handoffs against repository ground truth, and keep a human scientific checkpoint before experiment-defining actions.</p>
-      </div>
-    </aside>
+    </div>
+
+    <!-- Supporting Research & Evaluation Protocol Grid -->
+    <div class="supporting-grid">
+      <!-- DuSS-PET Card -->
+      <article class="card research-card">
+        <ResearchVisual kind="duss" />
+        <div class="research-card-body">
+          <div class="eyebrow">{dussProject.eyebrow}</div>
+          <h3>{dussProject.title}</h3>
+          <p>{dussProject.summary}</p>
+          <div class="tag-row">
+            {dussProject.tags.map((tag: string) => <Tag>{tag}</Tag>)}
+          </div>
+          <div class="card-actions">
+            <a class="text-link" href={`/research/${dussProject.slug}`}>Explore project →</a>
+            {dussProject.links?.map((link: {label:string;href:string}) => (
+              <a class="text-link muted" href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- Scientific Evaluation Protocol Card -->
+      <aside class="protocol-card" aria-label="Scientific evaluation protocol">
+        <div>
+          <span class="eyebrow">Scientific Rigor</span>
+          <h3 style="margin-top: 6px;">Evaluation & QC Framework</h3>
+          <p style="color: var(--muted); font-size: 0.94rem; margin-top: 8px;">
+            Generated representations are never evaluated on random shuffles. Research integrity is enforced across data, weights, and folds.
+          </p>
+          <div class="protocol-points">
+            <div class="protocol-item">
+              <span class="protocol-badge">5-Fold CV</span>
+              <span>Fixed patient-level splits across all training and test folds.</span>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-badge">OOF Aggregation</span>
+              <span>Out-of-fold predictions gathered across all test partitions.</span>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-badge">Controlled Ablations</span>
+              <span>Full, Shuffle, and Zero-input testing for causal verification.</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions" style="margin-top: 18px;">
+          <a class="text-link" href="/research">View all research methodology →</a>
+        </div>
+      </aside>
+    </div>
   </section>
 
-  <section class="section shell">
-    <SectionTitle eyebrow="Featured Research" title="From scientific questions to reproducible experiments" intro="Two representative projects spanning multimodal generation and low-dose PET reconstruction, now shown as experimental systems rather than résumé bullets." />
-    <div class="grid two research-grid">{researchProjects.map(project => <ResearchCard project={project} />)}</div>
-  </section>
-
-  <section class="section band workflow-band">
+  <!-- AI RESEARCH WORKFLOW: Maintained for Pass 1 -->
+  <section id="research-system" class="section band workflow-band">
     <div class="shell">
       <SectionTitle eyebrow="AI Research Workflow" title="Model-specialized orchestration with an explicit verification gate" intro="Reconnaissance, implementation and scientific validation are separated by role. The handoff is checked against the live repository before code is changed." />
       <Workflow />
     </div>
   </section>
 
+  <!-- AGENTS & SKILLS: Maintained for Pass 1 -->
   <section class="section shell">
     <SectionTitle eyebrow="Agents & Skills" title="Production-grounded architecture for research software work" intro="These cards are derived from the actual Skill / Agent specifications used in replicaLT. Public pages expose architecture and guardrails, not private prompts or unpublished scientific details." />
     <div class="grid two skill-grid">{skills.map(skill => <SkillCard skill={skill} />)}</div>
   </section>
 
+  <!-- RESEARCH INFRASTRUCTURE: Maintained for Pass 1 -->
   <section class="section band infra-band">
     <div class="shell">
       <SectionTitle eyebrow="Research Infrastructure" title="A public-safe recreation of my real multi-node GPU dashboard" intro="The private system tracks 5 nodes / 29 GPUs with VRAM-aware routing, reservation handoff, PID identity and completion QC. The public view below preserves the architecture while removing live identifiers." />
@@ -64,6 +174,7 @@ import { profile, evidence, researchProjects, skills } from '../data/site';
     </div>
   </section>
 
+  <!-- CONTACT & CLOSING: Maintained for Pass 1 -->
   <section class="section shell final-cta">
     <div>
       <div class="eyebrow">Open research & engineering</div>
