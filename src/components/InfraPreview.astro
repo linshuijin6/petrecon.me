@@ -1,60 +1,75 @@
 ---
-const nodes = [
-  { name: 'Node A', tier: '24 GB tier', gpus: [72, 18, 0, 91, 6] },
-  { name: 'Node B', tier: '48 GB tier', gpus: [96, 63, 87, 22, 94, 42] },
-];
+import { clusterNodes } from '../data/site';
+import { getLocaleCopy } from '../data/content';
+
+interface Props {
+  locale?: 'en' | 'zh';
+  copy?: any;
+}
+
+const { locale = 'en', copy: inputCopy } = Astro.props;
+const copy = inputCopy || getLocaleCopy(locale).infra;
+const isZh = locale === 'zh';
+const nodes = clusterNodes;
 ---
-<div class="infra-dashboard infra-dashboard-live" data-live-cluster aria-label="Public-safe simulated live research cluster dashboard">
+<div
+  class="infra-dashboard infra-dashboard-live"
+  data-live-cluster
+  data-lang={locale}
+  aria-label={isZh ? "公开展示的多节点集群调度与编排面板" : "Public-safe research cluster orchestration dashboard"}
+>
   <div class="live-banner">
     <div class="live-banner-copy">
-      <span class="sim-live-badge"><i></i> Simulated live view · 5s</span>
-      <span class="sim-live-note">Derived from the production dashboard structure; no live infrastructure is queried.</span>
+      <span class="sim-live-badge"><i></i> {copy.statusBadge}</span>
+      <span class="sim-live-note">{copy.bannerNote}</span>
     </div>
     <div class="live-refresh-control">
       <div>
-        <span>Last refresh</span>
+        <span>{copy.lastRefreshLabel}</span>
         <strong data-last-refresh>--:--:--</strong>
       </div>
-      <button type="button" class="refresh-button" data-refresh-button aria-label="Refresh simulated cluster state">
+      <button type="button" class="refresh-button" data-refresh-button aria-label={isZh ? "刷新集群状态" : "Refresh cluster state"}>
         <span class="refresh-icon" aria-hidden="true">↻</span>
-        Refresh
+        {copy.refreshBtn}
       </button>
     </div>
   </div>
 
   <div class="infra-kpis infra-kpis-live">
     <div>
-      <span>GPU scale</span>
-      <strong><b data-total-gpus>11</b> cards</strong>
-      <small>2 example nodes · 24 / 48 GB tiers</small>
+      <span>{copy.kpiGpuScale}</span>
+      <strong><b data-total-gpus>11</b> {copy.kpiCardsUnit}</strong>
+      <small>{copy.kpiNodeSpec}</small>
     </div>
     <div>
-      <span>Total VRAM usage</span>
+      <span>{copy.kpiTotalVram}</span>
       <strong data-vram-summary>53.7%</strong>
       <div class="kpi-meter"><i data-vram-meter style="--util:53.7%"></i></div>
     </div>
     <div>
-      <span>Card status</span>
-      <strong><b class="status-busy" data-busy-count>4</b> busy · <b class="status-owned" data-owned-count>2</b> managed · <b class="status-idle" data-idle-count>1</b> ready</strong>
-      <small>Simulated aggregate state</small>
+      <span>{copy.kpiGpuStatus}</span>
+      <strong><b class="status-busy" data-busy-count>4</b> {copy.kpiBusyText} · <b class="status-managed" data-owned-count>2</b> {copy.kpiManagedText} · <b class="status-ready" data-idle-count>1</b> {copy.kpiReadyText}</strong>
+      <small>{copy.kpiAggregateState}</small>
     </div>
     <div>
-      <span>Schedulable now</span>
-      <strong><b data-sched-count>4</b> cards</strong>
-      <small>Eligibility recomputed on refresh</small>
+      <span>{copy.kpiSchedulableNow}</span>
+      <strong><b data-sched-count>4</b> {copy.kpiSchedulableUnit}</strong>
+      <small>{copy.kpiEligibilityRecomputed}</small>
     </div>
   </div>
 
   <div class="node-filter-row">
     <div class="node-filter-group">
-      <button type="button" class="node-filter is-active" data-node-filter="all">All nodes</button>
-      {nodes.map((node, index) => <button type="button" class="node-filter" data-node-filter={String(index)}>{node.name}</button>)}
+      <button type="button" class="node-filter is-active" data-node-filter="all">{copy.filterAllNodes}</button>
+      {nodes.map((node: any, index: number) => (
+        <button type="button" class="node-filter" data-node-filter={String(index)}>{node.name}</button>
+      ))}
     </div>
-    <span class="live-cycle-note" data-cycle-note>Auto-refresh in 5s</span>
+    <span class="live-cycle-note" data-cycle-note>{isZh ? '5 秒后自动刷新' : 'Auto-refresh in 5s'}</span>
   </div>
 
   <div class="live-node-list">
-    {nodes.map((node, ni) => (
+    {nodes.map((node: any, ni: number) => (
       <section class="live-node-card" data-node-card data-node-index={String(ni)}>
         <div class="live-node-head">
           <div>
@@ -62,11 +77,15 @@ const nodes = [
             <strong>{node.name}</strong>
             <small>{node.tier}</small>
           </div>
-          <span class="node-vram-summary" data-node-summary>{Math.round(node.gpus.reduce((a,b)=>a+b,0) / node.gpus.length)}% average utilization</span>
+          <span class="node-vram-summary" data-node-summary>
+            {isZh
+              ? `平均利用率 ${Math.round(node.gpus.reduce((a: number, b: number) => a + b, 0) / node.gpus.length)}%`
+              : `${Math.round(node.gpus.reduce((a: number, b: number) => a + b, 0) / node.gpus.length)}% average utilization`}
+          </span>
         </div>
 
         <div class="live-gpu-grid">
-          {node.gpus.map((used, gi) => (
+          {node.gpus.map((used: number, gi: number) => (
             <button
               type="button"
               class="live-gpu-card"
@@ -83,15 +102,15 @@ const nodes = [
                 </b>
               </div>
               <div class="gpu-util-line">
-                <span>Utilization</span>
+                <span>{copy.utilization}</span>
                 <strong data-gpu-util>{used}%</strong>
               </div>
               <div class="live-meter"><i data-gpu-meter style={`--util:${used}%`}></i></div>
               <div class="gpu-footer">
                 <small data-gpu-memory>{Math.max(0.4, used * (node.tier.startsWith('48') ? 0.48 : 0.24)).toFixed(1)} / {node.tier.startsWith('48') ? '48.0' : '24.0'} GB</small>
-                <span data-gpu-owner>{used === 0 ? 'schedulable' : used > 85 ? 'protected workload' : used > 55 ? 'managed task' : 'light workload'}</span>
+                <span data-gpu-owner>{used === 0 ? copy.ownerSchedulable : used > 85 ? copy.ownerProtected : used > 55 ? copy.ownerManaged : copy.ownerLight}</span>
               </div>
-              <div class="gpu-processes" data-gpu-processes aria-label="Simulated processes"></div>
+              <div class="gpu-processes" data-gpu-processes aria-label={isZh ? "当前进程" : "Active processes"}></div>
             </button>
           ))}
         </div>
@@ -101,26 +120,27 @@ const nodes = [
 
   <div class="live-detail-panel" data-live-detail>
     <div>
-      <span class="demo-label">Selected simulated card</span>
+      <span class="demo-label">{copy.selectedGpu}</span>
       <strong data-detail-title>Node B · GPU 4</strong>
     </div>
     <div>
-      <span class="demo-label">Current interpretation</span>
-      <p data-detail-copy>High utilization and low free headroom: this card remains protected from new scheduling decisions.</p>
+      <span class="demo-label">{copy.interpretationLabel}</span>
+      <p data-detail-copy>{copy.explain.busy}</p>
     </div>
     <div>
       <div class="live-detail-flags">
         <span data-detail-tier>48 GB tier</span>
         <span data-detail-status>BUSY</span>
-        <span data-detail-eligibility>not schedulable</span>
+        <span data-detail-eligibility>{copy.notSchedulable}</span>
       </div>
       <div class="detail-process-list" data-detail-processes>sim-worker · PID 248531 · 12.4 GB</div>
     </div>
   </div>
 
-  <p class="privacy-note">Public-safe simulation only. Values drift over time to demonstrate refresh behavior; real hostnames, usernames, PIDs, IPs, paths, credentials and live telemetry are never exposed.</p>
+  <p class="privacy-note">{copy.demonstrationNote}</p>
 
   <script type="application/json" data-live-seed set:html={JSON.stringify(nodes)}></script>
+  <script type="application/json" data-infra-copy set:html={JSON.stringify(copy)}></script>
 </div>
 
 <script is:inline>
@@ -133,6 +153,11 @@ const nodes = [
       let seed = [];
       try { seed = JSON.parse(seedEl?.textContent || '[]'); } catch (_) { return; }
 
+      const copyEl = root.querySelector('[data-infra-copy]');
+      let copy = {};
+      try { copy = JSON.parse(copyEl?.textContent || '{}'); } catch (_) { return; }
+
+      const isZh = root.getAttribute('data-lang') === 'zh';
       const cards = [...root.querySelectorAll('[data-gpu-card]')];
       const nodeCards = [...root.querySelectorAll('[data-node-card]')];
       const filters = [...root.querySelectorAll('[data-node-filter]')];
@@ -170,21 +195,22 @@ const nodes = [
       };
 
       const classify = (util) => {
-        if (util === 0) return { label:'READY', cls:'idle', owner:'schedulable', sched:true };
-        if (util >= 86) return { label:'BUSY', cls:'busy', owner:'protected workload', sched:false };
-        if (util >= 58) return { label:'MANAGED', cls:'managed', owner:'managed task', sched:false };
-        return { label:'AVAILABLE', cls:'available', owner:'light workload', sched:util < 25 };
+        if (util === 0) return { label: 'READY', cls: 'idle', owner: copy.ownerSchedulable || 'schedulable', sched: true };
+        if (util >= 86) return { label: 'BUSY', cls: 'busy', owner: copy.ownerProtected || 'protected workload', sched: false };
+        if (util >= 58) return { label: 'MANAGED', cls: 'managed', owner: copy.ownerManaged || 'managed task', sched: false };
+        return { label: 'AVAILABLE', cls: 'available', owner: copy.ownerLight || 'light workload', sched: util < 25 };
       };
 
-      const explain = (util, tier) => {
-        if (util === 0) return 'No simulated compute activity is present. This card is shown as immediately schedulable.';
-        if (util >= 86) return 'High utilization and low free headroom: this card remains protected from new scheduling decisions.';
-        if (util >= 58) return 'A managed workload is active. The dashboard keeps the task observable but does not treat the card as idle capacity.';
-        if (util < 25) return 'Only a light workload is present. The card may remain eligible depending on task class, free VRAM and reservation checks.';
-        return 'Moderate activity is present. The card is visible to the scheduler, but additional eligibility checks are still required.';
+      const explain = (util) => {
+        const exp = copy.explain || {};
+        if (util === 0) return exp.ready || 'No active compute activity. Card is immediately schedulable.';
+        if (util >= 86) return exp.busy || 'High utilization and low free headroom: this card remains protected from new scheduling decisions.';
+        if (util >= 58) return exp.managed || 'A managed workload is active. Task remains observable without exposing idle capacity.';
+        if (util < 25) return exp.light || 'Only a light workload is present. The card may remain eligible depending on task class, free VRAM and reservation checks.';
+        return exp.moderate || 'Moderate activity is present. The card is visible to the scheduler, but additional eligibility checks are still required.';
       };
 
-      const processNames = ['sim-worker','demo-train','eval-task','holder-demo','io-worker','stage-run'];
+      const processNames = ['sim-worker', 'recon-task', 'eval-job', 'holder-task', 'io-worker', 'stage-run'];
       const makeProcesses = (util, totalGb, nodeIndex, gpuIndex) => {
         if (util === 0) return [];
         const count = util >= 88 ? 2 : 1;
@@ -208,14 +234,14 @@ const nodes = [
         if (!processes.length) {
           const empty = document.createElement('span');
           empty.className = 'process-empty';
-          empty.textContent = 'no simulated compute process';
+          empty.textContent = copy.noActiveProcess || 'no active compute process';
           box.appendChild(empty);
           return;
         }
         processes.forEach((proc) => {
           const chip = document.createElement('span');
           chip.className = 'process-chip' + (proc.primary ? ' is-primary' : '');
-          chip.innerHTML = `<b>${proc.name}${proc.primary ? ' [DEMO]' : ''}</b><em>PID:${proc.pid}</em><strong>${proc.gb}G</strong>`;
+          chip.innerHTML = `<b>${proc.name}${proc.primary ? ' [ACTIVE]' : ''}</b><em>PID:${proc.pid}</em><strong>${proc.gb}G</strong>`;
           box.appendChild(chip);
         });
       };
@@ -230,21 +256,23 @@ const nodes = [
         const state = classify(util);
 
         detailTitle.textContent = `${seed[nodeIndex]?.name || 'Node'} · GPU ${gpuIndex}`;
-        detailCopy.textContent = explain(util, tier);
+        detailCopy.textContent = explain(util);
         detailTier.textContent = tier;
         detailStatus.textContent = state.label;
-        detailEligibility.textContent = state.sched ? 'potentially schedulable' : 'not schedulable';
+        detailEligibility.textContent = state.sched
+          ? (copy.potentiallySchedulable || 'potentially schedulable')
+          : (copy.notSchedulable || 'not schedulable');
         if (detailProcesses) {
           let processes = [];
           try { processes = JSON.parse(card.dataset.processes || '[]'); } catch (_) {}
           detailProcesses.textContent = processes.length
             ? processes.map((p) => `${p.name} · PID ${p.pid} · ${p.gb} GB`).join('  |  ')
-            : 'No simulated compute process on this card.';
+            : (copy.noActiveProcessCard || 'No active compute process on this card.');
         }
       };
 
       cards.forEach((card) => {
-        ['mouseenter','focus','click'].forEach((eventName) => card.addEventListener(eventName, () => inspect(card)));
+        ['mouseenter', 'focus', 'click'].forEach((eventName) => card.addEventListener(eventName, () => inspect(card)));
       });
 
       const render = (manual = false) => {
@@ -294,7 +322,11 @@ const nodes = [
           const nodeGpuCards = cards.filter((card) => Number(card.dataset.node || 0) === nodeIndex);
           const avg = nodeGpuCards.length ? Math.round(nodeGpuCards.reduce((sum, card) => sum + Number(card.dataset.current || 0), 0) / nodeGpuCards.length) : 0;
           const summary = nodeCard.querySelector('[data-node-summary]');
-          if (summary) summary.textContent = `${avg}% average utilization`;
+          if (summary) {
+            summary.textContent = isZh
+              ? `平均利用率 ${avg}%`
+              : `${avg}% average utilization`;
+          }
         });
 
         const average = Math.round((totalUtil / cards.length) * 10) / 10;
@@ -306,7 +338,7 @@ const nodes = [
         vramMeter.style.setProperty('--util', `${average}%`);
 
         const now = new Date();
-        lastRefresh.textContent = now.toLocaleTimeString([], { hour12:false });
+        lastRefresh.textContent = now.toLocaleTimeString([], { hour12: false });
         secondsLeft = 5;
         inspect(selectedCard);
       };
@@ -319,7 +351,7 @@ const nodes = [
             nodeCard.hidden = value !== 'all' && nodeCard.dataset.nodeIndex !== value;
           });
         };
-        ['click','focus'].forEach((evt) => button.addEventListener(evt, activate));
+        ['click', 'focus'].forEach((evt) => button.addEventListener(evt, activate));
       });
 
       refreshButton?.addEventListener('click', () => render(true));
@@ -328,7 +360,11 @@ const nodes = [
       window.setInterval(() => render(false), 5000);
       window.setInterval(() => {
         secondsLeft = secondsLeft <= 1 ? 5 : secondsLeft - 1;
-        if (cycleNote) cycleNote.textContent = `Auto-refresh in ${secondsLeft}s`;
+        if (cycleNote) {
+          cycleNote.textContent = isZh
+            ? `${secondsLeft} 秒后自动刷新`
+            : `Auto-refresh in ${secondsLeft}s`;
+        }
       }, 1000);
     });
   })();

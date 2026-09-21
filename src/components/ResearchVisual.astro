@@ -2,15 +2,16 @@
 interface Props {
   kind: string;
   flagship?: boolean;
+  locale?: 'en' | 'zh';
 }
 
-const { kind, flagship = false } = Astro.props;
+const { kind, flagship = false, locale = 'en' } = Astro.props;
 ---
 {kind === 'mri2pet' ? (
-  <div class={`research-visual research-visual-mri ${flagship ? 'rv-flagship' : ''}`} aria-label="MRI to PET multimodal generation pipeline">
+  <div class={`research-visual research-visual-mri ${flagship ? 'rv-flagship' : ''}`} aria-label={locale === 'zh' ? 'MRI 到 PET 多模态生成流程示意' : 'MRI to PET multimodal generation pipeline'}>
     <div class="rv-stage rv-stage-input">
       <div class="rv-block-head">
-        <span class="rv-domain-pill rv-pill-mri">MRI Domain</span>
+        <span class="rv-domain-pill rv-pill-mri">{locale === 'zh' ? 'MRI 域' : 'MRI Domain'}</span>
       </div>
       <div class="rv-mini-slice rv-mri-slice" aria-hidden="true">
         <svg viewBox="0 0 100 64" fill="none" class="rv-slice-svg">
@@ -18,11 +19,11 @@ const { kind, flagship = false } = Astro.props;
           <path d="M40 30 C40 22 46 20 48 26 C49 30 47 38 42 42" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round" fill="none" />
           <path d="M60 30 C60 22 54 20 52 26 C51 30 53 38 58 42" stroke="#0ea5e9" stroke-width="1.2" stroke-linecap="round" fill="none" />
         </svg>
-        <span class="rv-slice-name">T1w Anatomy</span>
+        <span class="rv-slice-name">{locale === 'zh' ? 'T1w 解剖结构' : 'T1w Anatomy'}</span>
       </div>
       <div class="rv-condition-pills">
-        <span>+ Clinical Metadata</span>
-        <span>+ Plasma Biomarkers</span>
+        <span>{locale === 'zh' ? '+ 临床元数据' : '+ Clinical Metadata'}</span>
+        <span>{locale === 'zh' ? '+ 血浆生物标志物' : '+ Plasma Biomarkers'}</span>
       </div>
     </div>
 
@@ -34,10 +35,10 @@ const { kind, flagship = false } = Astro.props;
 
     <div class="rv-stage rv-stage-core">
       <div class="rv-block-head">
-        <span class="rv-domain-pill rv-pill-align">Joint Latent Space</span>
+        <span class="rv-domain-pill rv-pill-align">{locale === 'zh' ? '联合隐空间' : 'Joint Latent Space'}</span>
       </div>
       <div class="rv-core-box">
-        <strong>Representation Alignment</strong>
+        <strong>{locale === 'zh' ? '多模态表征对齐' : 'Representation Alignment'}</strong>
         <small class="mono-meta">CLIP-style · Foundation Model · PEFT</small>
         <div class="rv-core-tokens" aria-hidden="true">
           <span class="token-dot"></span>
@@ -47,7 +48,7 @@ const { kind, flagship = false } = Astro.props;
           <span class="token-dot"></span>
         </div>
       </div>
-      <div class="rv-core-note">Cross-modal semantic projection</div>
+      <div class="rv-core-note">{locale === 'zh' ? '跨模态语义投影' : 'Cross-modal semantic projection'}</div>
     </div>
 
     <div class="rv-arrow-col" aria-hidden="true">
@@ -58,7 +59,7 @@ const { kind, flagship = false } = Astro.props;
 
     <div class="rv-stage rv-stage-output">
       <div class="rv-block-head">
-        <span class="rv-domain-pill rv-pill-pet">PET Domain</span>
+        <span class="rv-domain-pill rv-pill-pet">{locale === 'zh' ? 'PET 域' : 'PET Domain'}</span>
       </div>
       <div class="rv-mini-slice rv-pet-slice" aria-hidden="true">
         <svg viewBox="0 0 100 64" fill="none" class="rv-slice-svg">
@@ -66,27 +67,27 @@ const { kind, flagship = false } = Astro.props;
           <ellipse cx="42" cy="28" rx="14" ry="11" fill="rgba(225,29,72,0.45)" />
           <ellipse cx="58" cy="35" rx="12" ry="9" fill="rgba(245,158,11,0.5)" />
         </svg>
-        <span class="rv-slice-name">AV45 Synthesis</span>
+        <span class="rv-slice-name">{locale === 'zh' ? 'AV45 功能像合成' : 'AV45 Synthesis'}</span>
       </div>
       <div class="rv-eval-badge">
         <strong class="mono-eval">5-Fold CV + OOF</strong>
-        <small>Strict patient split</small>
+        <small>{locale === 'zh' ? '严格患者级划分' : 'Strict patient split'}</small>
       </div>
     </div>
 
     <div class="rv-footnote">
-      <span class="schematic-badge">schematic visualization</span>
+      <span class="schematic-badge">{locale === 'zh' ? '原理示意' : 'schematic visualization'}</span>
     </div>
   </div>
 ) : (
-  <div class="research-visual research-visual-duss" aria-label="DuSS-PET research pipeline">
+  <div class="research-visual research-visual-duss" aria-label={locale === 'zh' ? 'DuSS-PET 科研流程示意' : 'DuSS-PET research pipeline'}>
     <div class="rv-stage rv-stage-input">
       <div class="rv-block-head">
-        <span class="rv-domain-pill">Input Observation</span>
+        <span class="rv-domain-pill">{locale === 'zh' ? '输入观测' : 'Input Observation'}</span>
       </div>
       <div class="rv-pet-box low">
-        <strong>Low-dose PET</strong>
-        <small class="mono-meta">Count-reduced sparse data</small>
+        <strong>{locale === 'zh' ? '低剂量 PET' : 'Low-dose PET'}</strong>
+        <small class="mono-meta">{locale === 'zh' ? '降计数稀疏投影数据' : 'Count-reduced sparse data'}</small>
       </div>
     </div>
 
@@ -98,11 +99,11 @@ const { kind, flagship = false } = Astro.props;
 
     <div class="rv-stage rv-stage-core">
       <div class="rv-block-head">
-        <span class="rv-domain-pill rv-pill-align">Self-Supervision</span>
+        <span class="rv-domain-pill rv-pill-align">{locale === 'zh' ? '自监督学习' : 'Self-Supervision'}</span>
       </div>
       <div class="rv-core-box">
-        <strong>Pseudo-Dual-Domain</strong>
-        <small class="mono-meta">Sinogram ↔ Image consistency</small>
+        <strong>{locale === 'zh' ? '伪双域网络' : 'Pseudo-Dual-Domain'}</strong>
+        <small class="mono-meta">{locale === 'zh' ? '正弦图 ↔ 图像域一致性' : 'Sinogram ↔ Image consistency'}</small>
         <span class="rv-arch-tag">Swin Transformer Backbone</span>
       </div>
     </div>
@@ -115,18 +116,18 @@ const { kind, flagship = false } = Astro.props;
 
     <div class="rv-stage rv-stage-output">
       <div class="rv-block-head">
-        <span class="rv-domain-pill rv-pill-pet">Validated Output</span>
+        <span class="rv-domain-pill rv-pill-pet">{locale === 'zh' ? '重构输出' : 'Validated Output'}</span>
       </div>
       <div class="rv-pet-box recon">
-        <strong>Reconstruction</strong>
-        <small class="mono-meta">Full-dose diagnostic grade</small>
+        <strong>{locale === 'zh' ? '高质量重构' : 'Reconstruction'}</strong>
+        <small class="mono-meta">{locale === 'zh' ? '全剂量参考影像质量' : 'Full-dose diagnostic grade'}</small>
       </div>
     </div>
 
     <div class="rv-proof-bar">
       <span class="proof-journal">IEEE TRPMS · 2026</span>
-      <span class="proof-meta">First author · Open source</span>
-      <span class="schematic-badge">schematic</span>
+      <span class="proof-meta">{locale === 'zh' ? '第一作者 · 开源代码' : 'First author · Open source'}</span>
+      <span class="schematic-badge">{locale === 'zh' ? '原理示意' : 'schematic'}</span>
     </div>
   </div>
 )}

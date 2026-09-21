@@ -2,12 +2,22 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
-import { researchProjects } from '../../data/site';
+import { getResearchProjects, getLocaleCopy } from '../../data/content';
+
+const locale = 'en';
+const projects = getResearchProjects(locale);
+const copy = getLocaleCopy(locale).researchPage;
 ---
-<BaseLayout title="Research · Shuijin Lin">
-  <section class="page-hero shell"><div class="eyebrow">Research</div><h1>Biomedical AI projects</h1><p>Research questions translated into models, controlled experiments, evaluation protocols and reproducible code.</p></section>
+<BaseLayout title={copy.indexTitle} locale={locale}>
+  <section class="page-hero shell">
+    <div class="eyebrow">{copy.heroEyebrow}</div>
+    <h1>{copy.heroTitle}</h1>
+    <p>{copy.heroSummary}</p>
+  </section>
   <section class="section shell">
-    <SectionTitle title="Selected projects" intro="Current and published work most representative of my research process." />
-    <div class="grid two">{researchProjects.map(project => <ResearchCard project={project} />)}</div>
+    <SectionTitle title={copy.selectedTitle} intro={copy.selectedIntro} />
+    <div class="grid two">
+      {projects.map(project => <ResearchCard project={project} locale={locale} />)}
+    </div>
   </section>
 </BaseLayout>

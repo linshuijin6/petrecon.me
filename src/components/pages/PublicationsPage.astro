@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublications } from '../../data/content';
+
+interface Props {
+  locale?: 'en' | 'zh';
+}
+
+const { locale = 'en' } = Astro.props;
+const { copy, items } = getPublications(locale);
+---
+<BaseLayout title={copy.pageTitle} locale={locale}>
+  <section class="page-hero shell">
+    <div class="eyebrow">{copy.heroEyebrow}</div>
+    <h1>{copy.heroTitle}</h1>
+    <p>{copy.heroSummary}</p>
+  </section>
+
+  <section class="section shell">
+    {items.map((pub) => (
+      <article class="publication">
+        <div class="publication-year">{pub.year}</div>
+        <div>
+          <div class="eyebrow">{pub.eyebrow}</div>
+          <h2>{pub.title}</h2>
+
+          <div class="publication-meta">
+            <div class="publication-meta-row">
+              <span class="publication-meta-label">{copy.labels.authors}</span>
+              <p>
+                {pub.authors.map((author, i) => (
+                  <>
+                    {author.isMe ? <strong>{author.name}</strong> : author.name}
+                    {i < pub.authors.length - 1 ? '; ' : '.'}
+                  </>
+                ))}
+              </p>
+            </div>
+
+            <div class="publication-meta-row">
+              <span class="publication-meta-label">
+                {pub.venueType === 'journal' ? copy.labels.journal : copy.labels.preprint}
+              </span>
+              <p>
+                <em>{pub.venue}</em>, {pub.venueDetails}
+              </p>
+            </div>
+
+            <div class="publication-meta-row">
+              <span class="publication-meta-label">{copy.labels.keywords}</span>
+              <p class="publication-keywords">
+                {pub.keywords.map((kw, i) => (
+                  <span>{kw}{i < pub.keywords.length - 1 ? ',' : '.'}</span>
+                ))}
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            {pub.id === 'duss-pet' ? (
+              <>
+                <a class="button primary" href={pub.doiUrl} target="_blank" rel="noreferrer">
+                  {copy.labels.paperDoi}
+                </a>
+                <a class="button" href={pub.githubUrl} target="_blank" rel="noreferrer">
+                  {copy.labels.openSourceCode}
+                </a>
+                <a class="button" href={locale === 'zh' ? `/zh/research/${pub.projectSlug}` : `/research/${pub.projectSlug}`}>
+                  {copy.labels.projectOverview}
+                </a>
+              </>
+            ) : (
+              <>
+                <a class="button primary" href={pub.arxivUrl} target="_blank" rel="noreferrer">
+                  {copy.labels.arxiv}
+                </a>
+                <a class="button" href={pub.doiUrl} target="_blank" rel="noreferrer">
+                  {copy.labels.arxivDoi}
+                </a>
+                <a class="button" href={pub.githubUrl} target="_blank" rel="noreferrer">
+                  {copy.labels.projectCode}
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

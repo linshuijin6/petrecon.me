@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionTitle from '../../../components/SectionTitle.astro';
+import SkillCard from '../../../components/SkillCard.astro';
+import Workflow from '../../../components/Workflow.astro';
+import { getSkills, getLocaleCopy } from '../../../data/content';
+
+const locale = 'zh';
+const skills = getSkills(locale);
+const copy = getLocaleCopy(locale).agentsPage;
+---
+<BaseLayout title={copy.indexTitle} locale={locale}>
+  <section class="page-hero shell">
+    <div class="eyebrow">{copy.heroEyebrow}</div>
+    <h1>{copy.heroTitle}</h1>
+    <p>{copy.heroSummary}</p>
+  </section>
+  <section class="section shell">
+    <SectionTitle title={copy.workflowSectionTitle} intro={copy.workflowSectionIntro} />
+    <Workflow locale={locale} />
+  </section>
+  <section class="section band">
+    <div class="shell">
+      <SectionTitle title={copy.skillsSectionTitle} intro={copy.skillsSectionIntro} />
+      <div class="grid two">
+        {skills.map(skill => <SkillCard skill={skill} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

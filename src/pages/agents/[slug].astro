@@ -2,14 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tag from '../../components/Tag.astro';
 import SkillInteractiveDemo from '../../components/SkillInteractiveDemo.astro';
-import { skills } from '../../data/site';
+import { getSkills, getLocaleCopy } from '../../data/content';
 
 export function getStaticPaths() {
+  const skills = getSkills('en');
   return skills.map(skill => ({ params: { slug: skill.slug }, props: { skill } }));
 }
+
 const { skill } = Astro.props;
+const locale = 'en';
+const copy = getLocaleCopy(locale).agentsPage.detail;
 ---
-<BaseLayout title={`${skill.name} · Shuijin Lin`} description={skill.summary}>
+<BaseLayout title={`${skill.name} · Shuijin Lin`} description={skill.summary} locale={locale}>
   <section class="page-hero shell skill-page-hero">
     <div class="eyebrow">{skill.type}</div>
     <h1><code>{skill.name}</code></h1>
@@ -19,31 +23,31 @@ const { skill } = Astro.props;
 
   <section class="section shell skill-demo-section">
     <div class="section-title">
-      <div class="eyebrow">Interactive architecture</div>
-      <h2>Explore how this component behaves</h2>
-      <p>Hover, focus, or click the controls below. The demo exposes the decision logic and guardrails without revealing private prompts, live infrastructure, or unpublished experiment details.</p>
+      <div class="eyebrow">{copy.interactiveEyebrow}</div>
+      <h2>{copy.interactiveTitle}</h2>
+      <p>{copy.interactiveIntro}</p>
     </div>
-    <SkillInteractiveDemo skill={skill} />
+    <SkillInteractiveDemo skill={skill} locale={locale} />
   </section>
 
   <section class="section band">
     <div class="shell skill-explain-grid">
       <div>
-        <div class="eyebrow">Problem</div>
-        <h2>Why this exists</h2>
+        <div class="eyebrow">{copy.problemEyebrow}</div>
+        <h2>{copy.problemTitle}</h2>
         <p class="large-copy">{skill.problem}</p>
       </div>
       <div class="skill-contract">
-        <div class="eyebrow">Operational contract</div>
-        <h2>What remains invariant</h2>
+        <div class="eyebrow">{copy.contractEyebrow}</div>
+        <h2>{copy.contractTitle}</h2>
         <div class="tag-row">{skill.principles.map((p: string) => <Tag>{p}</Tag>)}</div>
       </div>
     </div>
   </section>
 
   <section class="section shell">
-    <div class="eyebrow">Workflow contract</div>
-    <h2>What the component is responsible for</h2>
+    <div class="eyebrow">{copy.workflowEyebrow}</div>
+    <h2>{copy.workflowTitle}</h2>
     <div class="workflow-contract-row">
       {skill.workflow.map((step: string, index: number) => (
         <>
@@ -53,8 +57,8 @@ const { skill } = Astro.props;
       ))}
     </div>
     <div class="disclosure disclosure-wide">
-      <strong>Public disclosure boundary</strong>
-      <p>This portfolio presents architecture, role boundaries, guardrails, and sanitized demonstrations only. Credentials, internal infrastructure identifiers, private prompts, live task state, and unpublished scientific details are intentionally excluded.</p>
+      <strong>{copy.disclosureTitle}</strong>
+      <p>{copy.disclosureSummary}</p>
     </div>
   </section>
 </BaseLayout>

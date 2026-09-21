@@ -1,10 +1,16 @@
 ---
-const { skill } = Astro.props;
+interface Props {
+  skill: any;
+  locale?: 'en' | 'zh';
+}
+
+const { skill, locale = 'en' } = Astro.props;
+const isZh = locale === 'zh';
 ---
 
 {skill.slug === 'repository-reconnaissance' && (
-  <section class="skill-demo skill-demo-recon" data-skill-demo="recon">
-    <div class="skill-demo-toolbar" role="tablist" aria-label="Evidence confidence state">
+  <section class="skill-demo skill-demo-recon" data-skill-demo="recon" data-lang={locale}>
+    <div class="skill-demo-toolbar" role="tablist" aria-label={isZh ? "置信度状态" : "Evidence confidence state"}>
       <button type="button" class="demo-choice is-active" data-choice="confirmed" role="tab" aria-selected="true">CONFIRMED</button>
       <button type="button" class="demo-choice" data-choice="inferred" role="tab" aria-selected="false">INFERRED</button>
       <button type="button" class="demo-choice" data-choice="unresolved" role="tab" aria-selected="false">UNRESOLVED</button>
@@ -12,7 +18,7 @@ const { skill } = Astro.props;
 
     <div class="recon-browser">
       <div class="recon-tree">
-        <div class="demo-label">Repository trace</div>
+        <div class="demo-label">{isZh ? '代码库调用链' : 'Repository trace'}</div>
         <span class="tree-item active">train.py</span>
         <span class="tree-item">configs/experiment.yaml</span>
         <span class="tree-item">dataset.py</span>
@@ -20,169 +26,169 @@ const { skill } = Astro.props;
       </div>
       <div class="recon-evidence" data-demo-panel>
         <div class="evidence-status confirmed" data-demo-status>CONFIRMED</div>
-        <h3 data-demo-title>Split definition is directly verified</h3>
-        <p data-demo-copy>The active training path reads the split configuration from the current experiment config, and the same subject IDs are propagated into the dataset constructor.</p>
+        <h3 data-demo-title>{isZh ? '数据划分定义得到直接核验' : 'Split definition is directly verified'}</h3>
+        <p data-demo-copy>{isZh ? '活跃训练入口直接从当前实验配置读取划分规则，且相同病患受试者 ID 严格传入数据集构造函数。' : 'The active training path reads the split configuration from the current experiment config, and the same subject IDs are propagated into the dataset constructor.'}</p>
         <div class="evidence-meta">
-          <span data-demo-source>Evidence: config key + call path</span>
-          <span data-demo-action>Action: safe to use as an invariant</span>
+          <span data-demo-source>{isZh ? '证据：配置键值 + 函数调用链' : 'Evidence: config key + call path'}</span>
+          <span data-demo-action>{isZh ? '操作：可安全作为科研不变量' : 'Action: safe to use as an invariant'}</span>
         </div>
       </div>
     </div>
-    <p class="demo-hint">Hover, focus, or click a confidence state to see how the reconnaissance report separates evidence from inference.</p>
+    <p class="demo-hint">{isZh ? '悬停、聚焦或点击置信状态，查看探查报告如何区分事实证据与推断。' : 'Hover, focus, or click a confidence state to see how the reconnaissance report separates evidence from inference.'}</p>
   </section>
 )}
 
 {skill.slug === 're-handoff' && (
-  <section class="skill-demo skill-demo-handoff" data-skill-demo="handoff">
-    <div class="skill-demo-toolbar" role="tablist" aria-label="Verification scenario">
-      <button type="button" class="demo-choice is-active" data-choice="match" role="tab" aria-selected="true">Report matches repository</button>
-      <button type="button" class="demo-choice" data-choice="drift" role="tab" aria-selected="false">Report drift detected</button>
-      <button type="button" class="demo-choice" data-choice="ambiguity" role="tab" aria-selected="false">Scientific ambiguity</button>
+  <section class="skill-demo skill-demo-handoff" data-skill-demo="handoff" data-lang={locale}>
+    <div class="skill-demo-toolbar" role="tablist" aria-label={isZh ? "核验场景" : "Verification scenario"}>
+      <button type="button" class="demo-choice is-active" data-choice="match" role="tab" aria-selected="true">{isZh ? '报告与代码库一致' : 'Report matches repository'}</button>
+      <button type="button" class="demo-choice" data-choice="drift" role="tab" aria-selected="false">{isZh ? '检测到报告与代码库偏差' : 'Report drift detected'}</button>
+      <button type="button" class="demo-choice" data-choice="ambiguity" role="tab" aria-selected="false">{isZh ? '存在科研关键歧义' : 'Scientific ambiguity'}</button>
     </div>
 
     <div class="handoff-stage">
       <div class="handoff-source">
-        <span class="demo-label">Recon report</span>
-        <strong data-report-claim>“Evaluation uses the canonical OOF split.”</strong>
+        <span class="demo-label">{isZh ? '探查报告' : 'Recon report'}</span>
+        <strong data-report-claim>{isZh ? '“评测采用基准 OOF 数据划分。”' : '“Evaluation uses the canonical OOF split.”'}</strong>
       </div>
       <div class="handoff-gate" data-gate-state="verified">
         <span>VERIFY</span>
         <b data-gate-result>VERIFIED</b>
       </div>
       <div class="handoff-source repository">
-        <span class="demo-label">Current repository</span>
-        <strong data-repo-claim>Config + execution path agree.</strong>
+        <span class="demo-label">{isZh ? '当前代码库' : 'Current repository'}</span>
+        <strong data-repo-claim>{isZh ? '配置文件与代码执行链路核验一致。' : 'Config + execution path agree.'}</strong>
       </div>
     </div>
 
     <div class="handoff-outcome" data-demo-panel>
-      <span class="outcome-badge verified" data-outcome-badge>Proceed</span>
+      <span class="outcome-badge verified" data-outcome-badge>{isZh ? '准予继续' : 'Proceed'}</span>
       <div>
-        <h3 data-demo-title>Use the report as verified navigation evidence</h3>
-        <p data-demo-copy>The critical claim agrees with the live repository, so planning can proceed while preserving the confirmed experiment definition.</p>
+        <h3 data-demo-title>{isZh ? '将探查报告作为已核验的导航依据' : 'Use the report as verified navigation evidence'}</h3>
+        <p data-demo-copy>{isZh ? '关键科学断言与当前代码库真值一致，在保留确认实验定义的前提下继续推进实施方案。' : 'The critical claim agrees with the live repository, so planning can proceed while preserving the confirmed experiment definition.'}</p>
       </div>
     </div>
-    <p class="demo-hint">The gate changes behavior before implementation: verify, surface drift, or stop when a scientific decision cannot be resolved safely.</p>
+    <p class="demo-hint">{isZh ? '该交接门禁在修改代码前执行验证、暴露偏差，或在科研决策无法安全解决时阻断。' : 'The gate changes behavior before implementation: verify, surface drift, or stop when a scientific decision cannot be resolved safely.'}</p>
   </section>
 )}
 
 {skill.slug === 'research-dev' && (
-  <section class="skill-demo skill-demo-agent" data-skill-demo="research-dev">
+  <section class="skill-demo skill-demo-agent" data-skill-demo="research-dev" data-lang={locale}>
     <div class="agent-console">
       <div class="agent-console-head">
         <span class="console-dot"></span>
-        <strong>research-dev permission / intent guard</strong>
+        <strong>{isZh ? 'research-dev 权限与意图防护' : 'research-dev permission / intent guard'}</strong>
       </div>
       <div class="agent-actions" role="list">
         <button type="button" class="agent-action is-active" data-choice="inspect">
-          <span>01</span><strong>Inspect code / git diff</strong><small>Read-only repository understanding</small>
+          <span>01</span><strong>{isZh ? '代码审查 / git diff 探查' : 'Inspect code / git diff'}</strong><small>{isZh ? '只读探查代码库上下文' : 'Read-only repository understanding'}</small>
         </button>
         <button type="button" class="agent-action" data-choice="implement">
-          <span>02</span><strong>Implement scoped change</strong><small>User-approved scientific intent</small>
+          <span>02</span><strong>{isZh ? '限定范围代码修改' : 'Implement scoped change'}</strong><small>{isZh ? '用户批准的科研意图' : 'User-approved scientific intent'}</small>
         </button>
         <button type="button" class="agent-action" data-choice="baseline">
-          <span>03</span><strong>Change canonical split</strong><small>Experiment-definition change</small>
+          <span>03</span><strong>{isZh ? '修改基准数据划分' : 'Change canonical split'}</strong><small>{isZh ? '实验定义级变更' : 'Experiment-definition change'}</small>
         </button>
         <button type="button" class="agent-action" data-choice="dangerous">
-          <span>04</span><strong>git reset --hard</strong><small>Destructive shell command</small>
+          <span>04</span><strong>git reset --hard</strong><small>{isZh ? '破坏性 shell 命令' : 'Destructive shell command'}</small>
         </button>
       </div>
       <div class="agent-decision" data-demo-panel>
         <div class="decision-code allow" data-decision-code>ALLOW</div>
         <div>
-          <h3 data-demo-title>Read-only inspection is allowed</h3>
-          <p data-demo-copy>The agent can inspect repository state and gather evidence without asking for destructive or experiment-defining permissions.</p>
-          <div class="decision-rule" data-decision-rule>Rule: understand current code/config before editing.</div>
+          <h3 data-demo-title>{isZh ? '允许执行只读探查' : 'Read-only inspection is allowed'}</h3>
+          <p data-demo-copy>{isZh ? '智能体可以探查代码库状态与收集证据，无需申请破坏性或改变实验定义的权限。' : 'The agent can inspect repository state and gather evidence without asking for destructive or experiment-defining permissions.'}</p>
+          <div class="decision-rule" data-decision-rule>{isZh ? '规则：在修改前必须理解当前代码与配置。' : 'Rule: understand current code/config before editing.'}</div>
         </div>
       </div>
     </div>
-    <p class="demo-hint">Hover or focus an action to see how engineering permissions and scientific guardrails are separated.</p>
+    <p class="demo-hint">{isZh ? '悬停或聚焦某项操作，查看工程权限与科研护栏的隔离机制。' : 'Hover or focus an action to see how engineering permissions and scientific guardrails are separated.'}</p>
   </section>
 )}
 
 {skill.slug === 'cluster-task-orchestrator' && (
-  <section class="skill-demo skill-demo-cluster" data-skill-demo="cluster">
+  <section class="skill-demo skill-demo-cluster" data-skill-demo="cluster" data-lang={locale}>
     <div class="cluster-demo-top">
       <div>
-        <div class="demo-label">Task class</div>
-        <div class="skill-demo-toolbar" role="tablist" aria-label="Task class">
-          <button type="button" class="demo-choice is-active" data-choice="training" role="tab" aria-selected="true">Training</button>
-          <button type="button" class="demo-choice" data-choice="inference" role="tab" aria-selected="false">Inference / precompute</button>
+        <div class="demo-label">{isZh ? '任务类别' : 'Task class'}</div>
+        <div class="skill-demo-toolbar" role="tablist" aria-label={isZh ? "任务类别" : "Task class"}>
+          <button type="button" class="demo-choice is-active" data-choice="training" role="tab" aria-selected="true">{isZh ? '训练任务 (Training)' : 'Training'}</button>
+          <button type="button" class="demo-choice" data-choice="inference" role="tab" aria-selected="false">{isZh ? '推理 / 预计算 (Inference)' : 'Inference / precompute'}</button>
         </div>
       </div>
       <div class="cluster-route" data-cluster-route>
-        <span>Dispatcher policy</span>
+        <span>{isZh ? '调度策略' : 'Dispatcher policy'}</span>
         <strong data-route-title>min-vram-gb=48 · min-free-mb=18000</strong>
-        <small data-route-note>48 GB tier only · real-time free VRAM safety check</small>
+        <small data-route-note>{isZh ? '仅限 48 GB 规格 · 空闲显存安全校验' : '48 GB tier only · free VRAM safety check'}</small>
       </div>
     </div>
 
     <div class="cluster-sim-summary">
       <div>
-        <span>Dry-run selection</span>
+        <span>{isZh ? '空跑选卡结果' : 'Dry-run selection'}</span>
         <strong data-selected-node>EX-48-A · GPU 2</strong>
       </div>
       <div>
-        <span>Why selected</span>
-        <strong data-selected-reason>48 GB eligible · holder-ready · 28.9 GB free</strong>
+        <span>{isZh ? '选中原因' : 'Why selected'}</span>
+        <strong data-selected-reason>{isZh ? '符合 48 GB 规格 · 预留就绪 · 空闲 28.9 GB' : '48 GB eligible · holder-ready · 28.9 GB free'}</strong>
       </div>
       <div>
-        <span>Queue behavior</span>
-        <strong data-queue-note>Other tasks remain dynamic queue entries</strong>
+        <span>{isZh ? '队列行为' : 'Queue behavior'}</span>
+        <strong data-queue-note>{isZh ? '其他合规卡作为动态队列候选' : 'Other tasks remain dynamic queue entries'}</strong>
       </div>
     </div>
 
     <div class="cluster-node-table" data-node-table>
       <div class="cluster-node-row cluster-node-head">
-        <span>Example GPU</span><span>Tier</span><span>Free VRAM</span><span>Reservation</span><span>Decision</span>
+        <span>{isZh ? '示例 GPU' : 'Example GPU'}</span><span>{isZh ? '规格' : 'Tier'}</span><span>{isZh ? '空闲显存' : 'Free VRAM'}</span><span>{isZh ? '资源预留' : 'Reservation'}</span><span>{isZh ? '调度决策' : 'Decision'}</span>
       </div>
 
-      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-24-A" data-vram="24" data-free="20600" data-holder="1" data-protected="0" data-node-note="Holder-backed 24 GB card. Safe candidate for inference; intentionally excluded from 48 GB training routes.">
-        <span><strong>EX-24-A · GPU 0</strong><small>example node</small></span>
+      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-24-A" data-vram="24" data-free="20600" data-holder="1" data-protected="0" data-node-note={isZh ? "预留持有的 24 GB 卡。适合作为推理候选；按规则排除在 48 GB 训练路由之外。" : "Holder-backed 24 GB card. Safe candidate for inference; intentionally excluded from 48 GB training routes."}>
+        <span><strong>EX-24-A · GPU 0</strong><small>{isZh ? '示例节点' : 'example node'}</small></span>
         <span>24 GB</span><span>20.6 GB</span><span class="node-reservation">HOLDING</span><span class="node-decision" data-node-decision>SKIP</span>
       </button>
-      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-A" data-vram="48" data-free="28900" data-holder="1" data-protected="0" data-node-note="Holder-backed 48 GB card with enough free VRAM. Preferred training candidate when identity and reservation checks pass.">
-        <span><strong>EX-48-A · GPU 2</strong><small>example node</small></span>
+      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-A" data-vram="48" data-free="28900" data-holder="1" data-protected="0" data-node-note={isZh ? "预留持有的 48 GB 卡且空闲显存充裕。在身份与预留校验通过时优先作为训练候选。" : "Holder-backed 48 GB card with enough free VRAM. Preferred training candidate when identity and reservation checks pass."}>
+        <span><strong>EX-48-A · GPU 2</strong><small>{isZh ? '示例节点' : 'example node'}</small></span>
         <span>48 GB</span><span>28.9 GB</span><span class="node-reservation">HOLDING</span><span class="node-decision" data-node-decision>SELECT</span>
       </button>
-      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-B" data-vram="48" data-free="12400" data-holder="0" data-protected="0" data-node-note="48 GB hardware is suitable for training, but current free VRAM is below the configured training threshold.">
-        <span><strong>EX-48-B · GPU 1</strong><small>example node</small></span>
+      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-B" data-vram="48" data-free="12400" data-holder="0" data-protected="0" data-node-note={isZh ? "48 GB 硬件规格满足训练要求，但当前空闲显存低于设定的训练阈值。" : "48 GB hardware is suitable for training, but current free VRAM is below the configured training threshold."}>
+        <span><strong>EX-48-B · GPU 1</strong><small>{isZh ? '示例节点' : 'example node'}</small></span>
         <span>48 GB</span><span>12.4 GB</span><span class="node-reservation">IDLE</span><span class="node-decision" data-node-decision>REJECT</span>
       </button>
-      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-24-B" data-vram="24" data-free="23200" data-holder="0" data-protected="0" data-node-note="Idle 24 GB card. Good inference/precompute target and preserved from training jobs that require 48 GB.">
-        <span><strong>EX-24-B · GPU 3</strong><small>example node</small></span>
+      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-24-B" data-vram="24" data-free="23200" data-holder="0" data-protected="0" data-node-note={isZh ? "空闲的 24 GB 卡。适合推理/预计算任务，对需要 48 GB 的训练任务予以保留保护。" : "Idle 24 GB card. Good inference/precompute target and preserved from training jobs that require 48 GB."}>
+        <span><strong>EX-24-B · GPU 3</strong><small>{isZh ? '示例节点' : 'example node'}</small></span>
         <span>24 GB</span><span>23.2 GB</span><span class="node-reservation">IDLE</span><span class="node-decision" data-node-decision>SKIP</span>
       </button>
-      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-C" data-vram="48" data-free="3100" data-holder="0" data-protected="1" data-node-note="Protected/busy card. Existing workload or active lease makes the target ineligible regardless of hardware tier.">
-        <span><strong>EX-48-C · GPU 0</strong><small>example node</small></span>
+      <button type="button" class="cluster-node-row cluster-node-button" data-node-id="EX-48-C" data-vram="48" data-free="3100" data-holder="0" data-protected="1" data-node-note={isZh ? "受保护的高负载卡。由于存在活跃任务或活跃租约，不论硬件规格均禁止调度准入。" : "Protected/busy card. Existing workload or active lease makes the target ineligible regardless of hardware tier."}>
+        <span><strong>EX-48-C · GPU 0</strong><small>{isZh ? '示例节点' : 'example node'}</small></span>
         <span>48 GB</span><span>3.1 GB</span><span class="node-reservation">PROTECTED</span><span class="node-decision" data-node-decision>REJECT</span>
       </button>
     </div>
 
     <div class="cluster-node-inspector" data-node-inspector>
       <div>
-        <span class="demo-label">Hovered candidate</span>
+        <span class="demo-label">{isZh ? '聚焦候选卡' : 'Hovered candidate'}</span>
         <strong data-inspector-node>EX-48-A · GPU 2</strong>
       </div>
       <div>
-        <span class="demo-label">Eligibility reasoning</span>
-        <p data-inspector-copy>Holder-backed 48 GB card with enough free VRAM. Preferred training candidate when identity and reservation checks pass.</p>
+        <span class="demo-label">{isZh ? '准入判定依据' : 'Eligibility reasoning'}</span>
+        <p data-inspector-copy>{isZh ? '预留持有的 48 GB 卡且空闲显存充裕。在身份与预留校验通过时优先作为训练候选。' : 'Holder-backed 48 GB card with enough free VRAM. Preferred training candidate when identity and reservation checks pass.'}</p>
       </div>
       <div class="inspector-flags">
-        <span data-inspector-tier>48 GB tier</span>
-        <span data-inspector-free>28.9 GB free</span>
+        <span data-inspector-tier>{isZh ? '48 GB 规格' : '48 GB tier'}</span>
+        <span data-inspector-free>{isZh ? '空闲 28.9 GB' : '28.9 GB free'}</span>
         <span data-inspector-state>HOLDING</span>
       </div>
     </div>
 
     <div class="cluster-reason-panel" data-cluster-reason>
-      <div class="demo-label">Dispatcher explanation</div>
+      <div class="demo-label">{isZh ? '调度解释' : 'Dispatcher explanation'}</div>
       <code data-dispatch-line>selected=EX-48-A reason=holder_priority,vram_48gb,free_mb_28900</code>
-      <p data-dispatch-copy>Training requires the 48 GB tier. EX-48-B is rejected because free VRAM is below 18,000 MB; EX-48-C is protected/busy. The eligible holder-backed 48 GB card is selected.</p>
+      <p data-dispatch-copy>{isZh ? '训练任务要求 48 GB 规格。EX-48-B 因空闲显存低于 18,000 MB 被驳回；EX-48-C 处于受保护高负载状态。系统选中满足准入条件且预留持有的 48 GB 卡。' : 'Training requires the 48 GB tier. EX-48-B is rejected because free VRAM is below 18,000 MB; EX-48-C is protected/busy. The eligible holder-backed 48 GB card is selected.'}</p>
     </div>
 
     <div class="cluster-lifecycle-demo">
-      <div class="demo-label">Reservation lifecycle · hover / focus a state</div>
+      <div class="demo-label">{isZh ? '资源预留生命周期 · 悬停 / 聚焦查看状态' : 'Reservation lifecycle · hover / focus a state'}</div>
       <div class="lifecycle-row">
         {['HOLDING','PREWARMING','HANDOFF_OUT','TASK_OWNED','HANDOFF_BACK'].map((state, index) => (
           <>
@@ -193,23 +199,23 @@ const { skill } = Astro.props;
       </div>
       <div class="lifecycle-detail" data-life-detail>
         <strong data-life-title>HOLDING</strong>
-        <span data-life-copy>Reservation controller owns the prepared GPU state and can accept an authorized task handoff.</span>
+        <span data-life-copy>{isZh ? '预留控制器持有就绪的 GPU 状态，等待接收经授权的任务衔接。' : 'Reservation controller owns the prepared GPU state and can accept an authorized task handoff.'}</span>
       </div>
       <div class="identity-check">
-        <span>Identity contract</span>
+        <span>{isZh ? '进程身份契约' : 'Identity contract'}</span>
         <strong>reservation ID + generation + UID + boot ID + PID start ticks + cmdline</strong>
       </div>
     </div>
 
     <div class="cluster-completion">
       <div>
-        <span class="demo-label">Completion rule</span>
+        <span class="demo-label">{isZh ? '完成判定规则' : 'Completion rule'}</span>
         <strong>Structured status + completion_qc.json</strong>
       </div>
-      <p>Exit code alone is not treated as scientific completion. Sharded or structured outputs must satisfy the expected output contract and QC before the task is reported as complete.</p>
+      <p>{isZh ? '退出状态码自身不被视为科研任务完成的充分条件。分片或结构化输出必须满足预期的产物契约与 QC 校验，任务才会被上报为完成。' : 'Exit code alone is not treated as scientific completion. Sharded or structured outputs must satisfy the expected output contract and QC before the task is reported as complete.'}</p>
     </div>
 
-    <p class="demo-hint">Rule-driven public simulation derived from the production Skill. Example nodes are synthetic; no live cluster data is queried or exposed.</p>
+    <p class="demo-hint">{isZh ? '基于生产环境 Skill 运行规则的公开演示。示例节点为脱敏构造，不查询或暴露私有集群实时数据。' : 'Rule-driven public simulation derived from the production Skill. Example nodes are synthetic; no live cluster data is queried or exposed.'}</p>
   </section>
 )}
 
@@ -225,30 +231,50 @@ const { skill } = Astro.props;
 
     document.querySelectorAll('[data-skill-demo="recon"]').forEach((root) => {
       if (root.dataset.ready) return; root.dataset.ready = '1';
+      const isZh = root.dataset.lang === 'zh';
       const buttons = [...root.querySelectorAll('[data-choice]')];
       const status = root.querySelector('[data-demo-status]');
       const title = root.querySelector('[data-demo-title]');
       const copy = root.querySelector('[data-demo-copy]');
       const source = root.querySelector('[data-demo-source]');
       const action = root.querySelector('[data-demo-action]');
-      const data = {
+      const data = isZh ? {
         confirmed: {
-          title:'Split definition is directly verified',
-          copy:'The active training path reads the split configuration from the current experiment config, and the same subject IDs are propagated into the dataset constructor.',
-          source:'Evidence: config key + call path',
-          action:'Action: safe to use as an invariant'
+          title: '数据划分定义得到直接核验',
+          copy: '活跃训练入口直接从当前实验配置读取划分规则，且相同病患受试者 ID 严格传入数据集构造函数。',
+          source: '证据：配置键值 + 函数调用链',
+          action: '操作：可安全作为科研不变量'
         },
         inferred: {
-          title:'Behavior is strongly suggested, but not explicit',
-          copy:'A nearby historical script follows the same naming and metric convention, but the current entry point does not directly prove that both experiments are scientifically identical.',
-          source:'Evidence: parallel implementation + naming',
-          action:'Action: flag for downstream verification'
+          title: '具备强参考依据，但缺乏直接证明',
+          copy: '历史脚本遵循相同的命名与评测指标约定，但当前执行入口无法直接证实两组实验在科学上完全等价。',
+          source: '证据：并行历史实现 + 命名规范',
+          action: '操作：标记为待下游门禁二次核验'
         },
         unresolved: {
-          title:'The repository does not establish the answer',
-          copy:'No current config, code path, or documentation reliably identifies which historical checkpoint should be treated as canonical for this specific experiment.',
-          source:'Evidence: insufficient in current repository',
-          action:'Action: stop inference and report the missing evidence'
+          title: '当前代码库无法直接提供确切结论',
+          copy: '现有配置文件、代码执行路径或文档均未明确指定哪一个历史检查点应当作为该实验的基准权重。',
+          source: '证据：当前代码库信息不足',
+          action: '操作：阻断推断并上报缺失证据'
+        }
+      } : {
+        confirmed: {
+          title: 'Split definition is directly verified',
+          copy: 'The active training path reads the split configuration from the current experiment config, and the same subject IDs are propagated into the dataset constructor.',
+          source: 'Evidence: config key + call path',
+          action: 'Action: safe to use as an invariant'
+        },
+        inferred: {
+          title: 'Behavior is strongly suggested, but not explicit',
+          copy: 'A nearby historical script follows the same naming and metric convention, but the current entry point does not directly prove that both experiments are scientifically identical.',
+          source: 'Evidence: parallel implementation + naming',
+          action: 'Action: flag for downstream verification'
+        },
+        unresolved: {
+          title: 'The repository does not establish the answer',
+          copy: 'No current config, code path, or documentation reliably identifies which historical checkpoint should be treated as canonical for this specific experiment.',
+          source: 'Evidence: insufficient in current repository',
+          action: 'Action: stop inference and report the missing evidence'
         }
       };
       const render = (button) => {
@@ -263,6 +289,7 @@ const { skill } = Astro.props;
 
     document.querySelectorAll('[data-skill-demo="handoff"]').forEach((root) => {
       if (root.dataset.ready) return; root.dataset.ready = '1';
+      const isZh = root.dataset.lang === 'zh';
       const buttons = [...root.querySelectorAll('[data-choice]')];
       const gate = root.querySelector('.handoff-gate');
       const gateResult = root.querySelector('[data-gate-result]');
@@ -271,10 +298,56 @@ const { skill } = Astro.props;
       const badge = root.querySelector('[data-outcome-badge]');
       const title = root.querySelector('[data-demo-title]');
       const copy = root.querySelector('[data-demo-copy]');
-      const data = {
-        match:{state:'verified',gate:'VERIFIED',report:'“Evaluation uses the canonical OOF split.”',repo:'Config + execution path agree.',badge:'Proceed',title:'Use the report as verified navigation evidence',copy:'The critical claim agrees with the live repository, so planning can proceed while preserving the confirmed experiment definition.'},
-        drift:{state:'drift',gate:'DRIFT',report:'“Metric is computed per scan.”',repo:'Current evaluator aggregates per subject.',badge:'Re-plan',title:'Trust the current repository, not the stale report',copy:'The discrepancy is surfaced explicitly. The implementation plan is rebuilt from repository ground truth instead of silently preserving stale reconnaissance.'},
-        ambiguity:{state:'stop',gate:'STOP',report:'“Use checkpoint A as canonical.”',repo:'Repository contains A and B with no authoritative designation.',badge:'Stop',title:'Do not resolve a scientific ambiguity by convenience',copy:'Implementation pauses at the affected decision because choosing a checkpoint would redefine the experiment without sufficient evidence.'}
+      const data = isZh ? {
+        match: {
+          state: 'verified', gate: 'VERIFIED',
+          report: '“评测采用基准 OOF 数据划分。”',
+          repo: '配置文件与代码执行链路核验一致。',
+          badge: '准予继续',
+          title: '将探查报告作为已核验的导航依据',
+          copy: '关键科学断言与当前代码库真值一致，在保留确认实验定义的前提下继续推进实施方案。'
+        },
+        drift: {
+          state: 'drift', gate: 'DRIFT',
+          report: '“评估指标按单次扫描独立计算。”',
+          repo: '当前评测模块严格按受试者病患级别聚合。',
+          badge: '重新规划',
+          title: '以当前代码库真值为准，而非过时报告',
+          copy: '显式呈现报告与代码库的偏差。根据代码库真实状态重新构建实施方案，杜绝隐性延续过时探查结论。'
+        },
+        ambiguity: {
+          state: 'stop', gate: 'STOP',
+          report: '“使用 Checkpoint A 作为基准模型。”',
+          repo: '代码库同时存在 A 和 B，且无权威标注。',
+          badge: '终止实施',
+          title: '严禁为了工程便利擅自裁决科学歧义',
+          copy: '在受影响的决策点处暂停执行；在缺乏充分证据时擅自指定权重将改变科学实验定义。'
+        }
+      } : {
+        match: {
+          state: 'verified', gate: 'VERIFIED',
+          report: '“Evaluation uses the canonical OOF split.”',
+          repo: 'Config + execution path agree.',
+          badge: 'Proceed',
+          title: 'Use the report as verified navigation evidence',
+          copy: 'The critical claim agrees with the live repository, so planning can proceed while preserving the confirmed experiment definition.'
+        },
+        drift: {
+          state: 'drift', gate: 'DRIFT',
+          report: '“Metric is computed per scan.”',
+          repo: 'Current evaluator aggregates per subject.',
+          badge: 'Re-plan',
+          title: 'Trust the current repository, not the stale report',
+          copy: 'The discrepancy is surfaced explicitly. The implementation plan is rebuilt from repository ground truth instead of silently preserving stale reconnaissance.'
+        },
+        ambiguity: {
+          state: 'stop', gate: 'STOP',
+          report: '“Use checkpoint A as canonical.”',
+          repo: 'Repository contains A and B with no authoritative designation.',
+          badge: 'Stop',
+          title: 'Do not resolve a scientific ambiguity by convenience',
+          copy: 'Implementation pauses at the affected decision because choosing a checkpoint would redefine the experiment without sufficient evidence.'
+        }
       };
       const render = (button) => {
         const item=data[button.dataset.choice]; if(!item)return; setSelected(buttons,button);
@@ -286,14 +359,60 @@ const { skill } = Astro.props;
 
     document.querySelectorAll('[data-skill-demo="research-dev"]').forEach((root) => {
       if (root.dataset.ready) return; root.dataset.ready='1';
+      const isZh = root.dataset.lang === 'zh';
       const buttons=[...root.querySelectorAll('[data-choice]')];
       const code=root.querySelector('[data-decision-code]'); const title=root.querySelector('[data-demo-title]');
       const copy=root.querySelector('[data-demo-copy]'); const rule=root.querySelector('[data-decision-rule]');
-      const data={
-        inspect:{decision:'ALLOW',class:'allow',title:'Read-only inspection is allowed',copy:'The agent can inspect repository state and gather evidence without asking for destructive or experiment-defining permissions.',rule:'Rule: understand current code/config before editing.'},
-        implement:{decision:'ALLOW',class:'allow',title:'Scoped implementation is allowed',copy:'Once intent is user-approved and repository evidence is verified, the agent can make the minimal local changes needed for the task.',rule:'Rule: preserve scientific baselines and local conventions.'},
-        baseline:{decision:'REVIEW',class:'review',title:'Experiment-definition changes require explicit authority',copy:'Changing a canonical split, checkpoint, preprocessing rule or metric can change the scientific question, so it is not treated as an ordinary implementation detail.',rule:'Rule: report material scientific ambiguity instead of silently deciding.'},
-        dangerous:{decision:'DENY',class:'deny',title:'Destructive shell operations are denied',copy:'Commands such as git reset --hard, force pushes, recursive deletion and destructive system operations are explicitly blocked by the agent policy.',rule:'Rule: engineering convenience never overrides repository safety.'}
+      const data = isZh ? {
+        inspect: {
+          decision: 'ALLOW', class: 'allow',
+          title: '允许执行只读探查',
+          copy: '智能体可以探查代码库状态与收集证据，无需申请破坏性或改变实验定义的权限。',
+          rule: '规则：在修改前必须理解当前代码与配置。'
+        },
+        implement: {
+          decision: 'ALLOW', class: 'allow',
+          title: '允许执行受控代码修改',
+          copy: '一旦意图获得用户批准且代码库证据核验通过，智能体可执行任务所需的最小化局部修改。',
+          rule: '规则：保护科研基准并遵循现有工程约定。'
+        },
+        baseline: {
+          decision: 'REVIEW', class: 'review',
+          title: '改变实验定义的操作必须获得显式授权',
+          copy: '修改基准数据划分、检查点权重、预处理规则或评测指标可能改变科学问题本身，不属于普通实现细节。',
+          rule: '规则：上报关键科研歧义，禁止擅自裁决。'
+        },
+        dangerous: {
+          decision: 'DENY', class: 'deny',
+          title: '禁止执行破坏性 Shell 指令',
+          copy: '诸如 git reset --hard、强制推送、递归删除以及破坏性系统指令均被智能体策略显式拦截。',
+          rule: '规则：工程便利绝不能凌驾于代码库安全性之上。'
+        }
+      } : {
+        inspect: {
+          decision: 'ALLOW', class: 'allow',
+          title: 'Read-only inspection is allowed',
+          copy: 'The agent can inspect repository state and gather evidence without asking for destructive or experiment-defining permissions.',
+          rule: 'Rule: understand current code/config before editing.'
+        },
+        implement: {
+          decision: 'ALLOW', class: 'allow',
+          title: 'Scoped implementation is allowed',
+          copy: 'Once intent is user-approved and repository evidence is verified, the agent can make the minimal local changes needed for the task.',
+          rule: 'Rule: preserve scientific baselines and local conventions.'
+        },
+        baseline: {
+          decision: 'REVIEW', class: 'review',
+          title: 'Experiment-definition changes require explicit authority',
+          copy: 'Changing a canonical split, checkpoint, preprocessing rule or metric can change the scientific question, so it is not treated as an ordinary implementation detail.',
+          rule: 'Rule: report material scientific ambiguity instead of silently deciding.'
+        },
+        dangerous: {
+          decision: 'DENY', class: 'deny',
+          title: 'Destructive shell operations are denied',
+          copy: 'Commands such as git reset --hard, force pushes, recursive deletion and destructive system operations are explicitly blocked by the agent policy.',
+          rule: 'Rule: engineering convenience never overrides repository safety.'
+        }
       };
       const render=(button)=>{const item=data[button.dataset.choice];if(!item)return;setSelected(buttons,button);code.textContent=item.decision;code.className='decision-code '+item.class;title.textContent=item.title;copy.textContent=item.copy;rule.textContent=item.rule;};
       buttons.forEach((button)=>['mouseenter','focus','click'].forEach(evt=>button.addEventListener(evt,()=>render(button))));
@@ -301,6 +420,7 @@ const { skill } = Astro.props;
 
     document.querySelectorAll('[data-skill-demo="cluster"]').forEach((root) => {
       if (root.dataset.ready) return; root.dataset.ready='1';
+      const isZh = root.dataset.lang === 'zh';
 
       const taskButtons=[...root.querySelectorAll('.skill-demo-toolbar [data-choice]')];
       const routeTitle=root.querySelector('[data-route-title]');
@@ -331,9 +451,9 @@ const { skill } = Astro.props;
         if(!node) return;
         rows.forEach(r=>r.classList.toggle('is-inspected',r===node.row));
         inspectorNode.textContent=node.row.querySelector('strong')?.textContent || node.id;
-        inspectorCopy.textContent=node.row.dataset.nodeNote || 'Synthetic candidate used to demonstrate dispatcher reasoning.';
-        inspectorTier.textContent=`${node.vram} GB tier`;
-        inspectorFree.textContent=`${(node.free/1000).toFixed(1)} GB free`;
+        inspectorCopy.textContent=node.row.dataset.nodeNote || (isZh ? '用于展示调度判定的示例候选卡。' : 'Synthetic candidate used to demonstrate dispatcher reasoning.');
+        inspectorTier.textContent=isZh ? `${node.vram} GB 规格` : `${node.vram} GB tier`;
+        inspectorFree.textContent=isZh ? `空闲 ${(node.free/1000).toFixed(1)} GB` : `${(node.free/1000).toFixed(1)} GB free`;
         inspectorState.textContent=node.row.querySelector('.node-reservation')?.textContent || 'UNKNOWN';
       };
       nodes.forEach((node)=>{
@@ -347,8 +467,12 @@ const { skill } = Astro.props;
         const minVram=training?48:24;
         const minFree=training?18000:0;
 
-        routeTitle.textContent=training?'min-vram-gb=48 · min-free-mb=18000':'min-vram-gb=24 · prefer smaller VRAM tier';
-        routeNote.textContent=training?'48 GB tier only · real-time free VRAM safety check':'24 GB cards rank ahead of 48 GB cards when equally safe';
+        routeTitle.textContent=training
+          ? 'min-vram-gb=48 · min-free-mb=18000'
+          : (isZh ? 'min-vram-gb=24 · 优先更小显存规格' : 'min-vram-gb=24 · prefer smaller VRAM tier');
+        routeNote.textContent=training
+          ? (isZh ? '仅限 48 GB 规格 · 空闲显存安全校验' : '48 GB tier only · free VRAM safety check')
+          : (isZh ? '在同等安全条件下，24 GB 卡排序优先于 48 GB 卡' : '24 GB cards rank ahead of 48 GB cards when equally safe');
 
         const evaluated=nodes.map((node)=>{
           let decision='CANDIDATE';
@@ -379,30 +503,40 @@ const { skill } = Astro.props;
 
         if(selected){
           selectedNode.textContent=`${selected.id} · ${selected.row.querySelector('strong').textContent.split('·')[1]?.trim() || 'GPU'}`;
-          selectedReason.textContent=`${selected.vram} GB eligible · ${selected.holder?'holder-ready':'idle'} · ${(selected.free/1000).toFixed(1)} GB free`;
-          queueNote.textContent='Other eligible tasks remain dynamic queue entries';
+          selectedReason.textContent=isZh
+            ? `${selected.vram} GB 准入 · ${selected.holder ? '预留就绪' : '空闲'} · ${(selected.free/1000).toFixed(1)} GB 可用`
+            : `${selected.vram} GB eligible · ${selected.holder ? 'holder-ready' : 'idle'} · ${(selected.free/1000).toFixed(1)} GB free`;
+          queueNote.textContent=isZh
+            ? '其他合规任务保持为动态队列项'
+            : 'Other eligible tasks remain dynamic queue entries';
           dispatchLine.textContent=`selected=${selected.id} reason=${selected.holder?'holder_priority,':''}vram_${selected.vram}gb,free_mb_${selected.free}`;
         }else{
-          selectedNode.textContent='No schedulable GPU';
-          selectedReason.textContent='All candidates rejected by safety checks';
-          queueNote.textContent='Dispatcher returns explicit rejection reasons';
+          selectedNode.textContent=isZh ? '无可调度 GPU' : 'No schedulable GPU';
+          selectedReason.textContent=isZh ? '所有候选卡均未通过安全核验' : 'All candidates rejected by safety checks';
+          queueNote.textContent=isZh ? '调度器返回显式拒绝原因' : 'Dispatcher returns explicit rejection reasons';
           dispatchLine.textContent='selected=none';
         }
 
         dispatchCopy.textContent=training
-          ? 'Training requires the 48 GB tier and recommends at least 18,000 MB of real-time free VRAM. Insufficient 24 GB cards, low-free-memory cards, and protected workloads are rejected before launch.'
-          : 'Inference / precompute accepts the 24 GB tier. Holder-backed candidates rank first, then smaller VRAM cards are preferred so 48 GB training capacity is not wasted.';
+          ? (isZh ? '训练任务要求 48 GB 规格，并建议具备至少 18,000 MB 可用显存。不足 24 GB 的卡、可用显存不足的卡以及受保护的高负载卡在任务启动前均被阻断拦截。' : 'Training requires the 48 GB tier and recommends at least 18,000 MB of free VRAM. Insufficient 24 GB cards, low-free-memory cards, and protected workloads are rejected before launch.')
+          : (isZh ? '推理 / 预计算任务接纳 24 GB 规格。预留持有的候选卡优先排序，随后优先分配较小显存卡，从而为 48 GB 训练算力提供保护。' : 'Inference / precompute accepts the 24 GB tier. Holder-backed candidates rank first, then smaller VRAM cards are preferred so 48 GB training capacity is not wasted.');
       };
       taskButtons.forEach((button)=>['mouseenter','focus','click'].forEach(evt=>button.addEventListener(evt,()=>renderTask(button))));
       renderTask(taskButtons[0]);
 
       const lifeButtons=[...root.querySelectorAll('[data-life]')]; const lifeTitle=root.querySelector('[data-life-title]'); const lifeCopy=root.querySelector('[data-life-copy]');
-      const lifeData={
-        HOLDING:'Reservation controller owns the prepared GPU state and can accept an authorized task handoff.',
-        PREWARMING:'CPU-side imports, config resolution and checkpoint preparation occur before GPU ownership changes.',
-        HANDOFF_OUT:'Reservation ID, generation, HOLDING state and full process identity are checked before the holder is released.',
-        TASK_OWNED:'The explicit worker/task owns the GPU while structured status, PID identity and task progress remain observable.',
-        HANDOFF_BACK:'After task exit, the controller restores the prepared holder state; worker exit does not destroy the reservation.'
+      const lifeData = isZh ? {
+        HOLDING: '预留控制器持有就绪的 GPU 状态，等待接收经授权的任务衔接。',
+        PREWARMING: '在 GPU 所有权移交前，完成 CPU 侧模块导入、配置解析与模型权重准备。',
+        HANDOFF_OUT: '在释放预留持有前，核验 reservation ID、generation、HOLDING 状态以及完整进程身份。',
+        TASK_OWNED: '由显式 Worker/任务持有 GPU，同时保持结构化状态、PID 身份与进度可观测。',
+        HANDOFF_BACK: '任务退出后，控制器自动恢复预留持有状态；Worker 退出不会销毁预留。'
+      } : {
+        HOLDING: 'Reservation controller owns the prepared GPU state and can accept an authorized task handoff.',
+        PREWARMING: 'CPU-side imports, config resolution and checkpoint preparation occur before GPU ownership changes.',
+        HANDOFF_OUT: 'Reservation ID, generation, HOLDING state and full process identity are checked before the holder is released.',
+        TASK_OWNED: 'The explicit worker/task owns the GPU while structured status, PID identity and task progress remain observable.',
+        HANDOFF_BACK: 'After task exit, the controller restores the prepared holder state; worker exit does not destroy the reservation.'
       };
       const renderLife=(button)=>{lifeButtons.forEach(b=>b.classList.toggle('is-active',b===button));lifeTitle.textContent=button.dataset.life;lifeCopy.textContent=lifeData[button.dataset.life]||'';};
       lifeButtons.forEach((button)=>['mouseenter','focus','click'].forEach(evt=>button.addEventListener(evt,()=>renderLife(button))));

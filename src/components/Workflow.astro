@@ -1,26 +1,39 @@
 ---
-import { workflow } from '../data/site';
-const initial = workflow[1] ?? workflow[0];
+import { getWorkflow, getLocaleCopy } from '../data/content';
+
+interface Props {
+  locale?: 'en' | 'zh';
+  items?: any[];
+  ui?: any;
+}
+
+const {
+  locale = 'en',
+  items = getWorkflow(locale),
+  ui = getLocaleCopy(locale).workflowComponent
+} = Astro.props;
+
+const initial = items[1] ?? items[0];
 ---
-<div class="workflow-v12" data-workflow-root aria-label="Scientific control flow for research software development">
+<div class="workflow-v12" data-workflow-root aria-label={locale === 'zh' ? '科研软件研发的科学控制流' : 'Scientific control flow for research software development'}>
   <div class="workflow-flow-bar">
     <div class="workflow-source">
       <span class="workflow-source-dot"></span>
       <div class="workflow-source-text">
-        <span class="workflow-source-kicker">Upstream Origin</span>
-        <strong>Research Intent & Codebase Context</strong>
-        <small>Scientific task requirements + live repository ground truth</small>
+        <span class="workflow-source-kicker">{ui.upstreamKicker}</span>
+        <strong>{ui.upstreamTitle}</strong>
+        <small>{ui.upstreamSub}</small>
       </div>
     </div>
     <div class="workflow-source-guide" aria-hidden="true">
       <span class="guide-line"></span>
-      <span class="guide-tag">Control Flow Pipeline</span>
+      <span class="guide-tag">{ui.guideTag}</span>
       <span class="guide-arrow">↓</span>
     </div>
   </div>
 
-  <div class="workflow-pipeline" role="tablist" aria-label="Scientific control flow stages">
-    {workflow.map((step, index) => (
+  <div class="workflow-pipeline" role="tablist" aria-label={locale === 'zh' ? '科学控制流阶段' : 'Scientific control flow stages'}>
+    {items.map((step: any, index: number) => (
       <>
         <button
           type="button"
@@ -35,7 +48,7 @@ const initial = workflow[1] ?? workflow[0];
           <div class="workflow-step-top">
             <span class="workflow-step-index">0{index + 1}</span>
             <span class={`workflow-step-badge badge-${step.kind}`}>
-              {step.kind === 'gate' ? 'Checkpoint' : step.kind === 'human' ? 'Human Audit' : 'Delegated'}
+              {step.kind === 'gate' ? ui.badges.gate : step.kind === 'human' ? ui.badges.human : ui.badges.model}
             </span>
           </div>
 
@@ -47,11 +60,11 @@ const initial = workflow[1] ?? workflow[0];
           <p class="workflow-step-note">{step.note}</p>
 
           <div class="workflow-output">
-            <span class="workflow-output-kicker">Artifact</span>
+            <span class="workflow-output-kicker">{ui.artifactKicker}</span>
             <span>{step.output}</span>
           </div>
         </button>
-        {index < workflow.length - 1 && (
+        {index < items.length - 1 && (
           <div class="workflow-connector" aria-hidden="true">
             <span class="connector-arrow">→</span>
           </div>
@@ -76,18 +89,15 @@ const initial = workflow[1] ?? workflow[0];
     </div>
     <p data-detail-copy>{initial.detail}</p>
     <div class="workflow-detail-signals" data-detail-signals>
-      {initial.signals.map(signal => <span>{signal}</span>)}
+      {initial.signals.map((signal: string) => <span>{signal}</span>)}
     </div>
   </section>
 
   <div class="workflow-footnote">
-    <span>Copilot → In-editor assistance</span>
-    <span>Kiro CLI → Scoped CLI agents</span>
-    <span>MCP → Context & ground truth</span>
-    <span>Human Review → Stage-wise checkpoint & Git audit</span>
+    {ui.footnote.map((fn: string) => <span>{fn}</span>)}
   </div>
 
-  <script type="application/json" data-workflow-json set:html={JSON.stringify(workflow)}></script>
+  <script type="application/json" data-workflow-json set:html={JSON.stringify(items)}></script>
 </div>
 
 <script is:inline>

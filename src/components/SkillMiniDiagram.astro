@@ -1,35 +1,85 @@
 ---
-const { skill } = Astro.props;
+interface Props {
+  skill: any;
+  locale?: 'en' | 'zh';
+}
+
+const { skill, locale = 'en' } = Astro.props;
+const isZh = locale === 'zh';
 ---
-<div class={`skill-mini skill-mini-${skill.slug}`} aria-label={`${skill.name} architecture preview`}>
+<div class={`skill-mini skill-mini-${skill.slug}`} aria-label={`${skill.name} ${isZh ? '架构预览' : 'architecture preview'}`}>
   {skill.slug === 'repository-reconnaissance' && (
     <>
-      <div class="mini-row"><span class="mini-node">Task</span><b>→</b><span class="mini-node">Trace</span><b>→</b><span class="mini-node">Evidence</span></div>
+      <div class="mini-row">
+        <span class="mini-node">{isZh ? '任务' : 'Task'}</span>
+        <b>→</b>
+        <span class="mini-node">{isZh ? '追踪' : 'Trace'}</span>
+        <b>→</b>
+        <span class="mini-node">{isZh ? '证据' : 'Evidence'}</span>
+      </div>
       <div class="mini-triad"><span>CONFIRMED</span><span>INFERRED</span><span>UNRESOLVED</span></div>
-      <div class="mini-report">Repository Reconnaissance Report</div>
+      <div class="mini-report">{isZh ? '仓库侦察报告' : 'Repository Reconnaissance Report'}</div>
     </>
   )}
   {skill.slug === 're-handoff' && (
     <>
-      <div class="mini-row"><span class="mini-node">Recon report</span><b>→</b><span class="mini-gate">VERIFY</span><b>→</b><span class="mini-node">Plan</span></div>
-      <div class="mini-gate-note">Current repository = ground truth</div>
-      <div class="mini-row compact"><span>Drift?</span><b>→</b><span>Implement</span><b>→</b><span>Validate</span></div>
+      <div class="mini-row">
+        <span class="mini-node">{isZh ? '侦察报告' : 'Recon report'}</span>
+        <b>→</b>
+        <span class="mini-gate">{isZh ? '验证' : 'VERIFY'}</span>
+        <b>→</b>
+        <span class="mini-node">{isZh ? '方案' : 'Plan'}</span>
+      </div>
+      <div class="mini-gate-note">{isZh ? '真实代码库即实现真值' : 'Current repository = ground truth'}</div>
+      <div class="mini-row compact">
+        <span>{isZh ? '偏差？' : 'Drift?'}</span>
+        <b>→</b>
+        <span>{isZh ? '实施' : 'Implement'}</span>
+        <b>→</b>
+        <span>{isZh ? '验证' : 'Validate'}</span>
+      </div>
     </>
   )}
   {skill.slug === 'research-dev' && (
     <>
-      <div class="mini-row"><span class="mini-node">Understand</span><b>→</b><span class="mini-node">Plan</span><b>→</b><span class="mini-node">Implement</span></div>
-      <div class="mini-guardrails"><span>Baseline protected</span><span>Read-only shell</span><span>Minimal change</span></div>
-      <div class="mini-row compact"><span>Checks</span><b>→</b><span>Report</span></div>
+      <div class="mini-row">
+        <span class="mini-node">{isZh ? '理解' : 'Understand'}</span>
+        <b>→</b>
+        <span class="mini-node">{isZh ? '方案' : 'Plan'}</span>
+        <b>→</b>
+        <span class="mini-node">{isZh ? '实施' : 'Implement'}</span>
+      </div>
+      <div class="mini-guardrails">
+        <span>{isZh ? '保护基线' : 'Baseline protected'}</span>
+        <span>{isZh ? '只读优先' : 'Read-only shell'}</span>
+        <span>{isZh ? '最小变更' : 'Minimal change'}</span>
+      </div>
+      <div class="mini-row compact">
+        <span>{isZh ? '校验' : 'Checks'}</span>
+        <b>→</b>
+        <span>{isZh ? '报告' : 'Report'}</span>
+      </div>
     </>
   )}
   {skill.slug === 'cluster-task-orchestrator' && (
     <>
       <div class="mini-cluster">
-        <span>GPU State</span><b>→</b><span>VRAM Route</span><b>→</b><span>Reservation</span>
+        <span>{isZh ? 'GPU 状态' : 'GPU State'}</span>
+        <b>→</b>
+        <span>{isZh ? '显存路由' : 'VRAM Route'}</span>
+        <b>→</b>
+        <span>{isZh ? '资源预留' : 'Reservation'}</span>
       </div>
-      <div class="mini-lifecycle"><span>HOLD</span><b>→</b><span>HANDOFF</span><b>→</b><span>TASK</span><b>→</b><span>QC</span></div>
-      <div class="mini-gate-note">PID identity · operator-authorized launch</div>
+      <div class="mini-lifecycle">
+        <span>{isZh ? '锁定' : 'HOLD'}</span>
+        <b>→</b>
+        <span>{isZh ? '移交' : 'HANDOFF'}</span>
+        <b>→</b>
+        <span>{isZh ? '任务' : 'TASK'}</span>
+        <b>→</b>
+        <span>{isZh ? '质检' : 'QC'}</span>
+      </div>
+      <div class="mini-gate-note">{isZh ? 'PID 标识 · 操作员授权启动' : 'PID identity · operator-authorized launch'}</div>
     </>
   )}
 </div>

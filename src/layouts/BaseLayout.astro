@@ -1,41 +1,101 @@
 ---
 import '../styles/global.css';
-import { profile } from '../data/site';
+import { getProfile, getLocaleCopy } from '../data/content';
+import { resolveAlternateRoute } from '../i18n/routes';
 
 interface Props {
   title?: string;
   description?: string;
+  locale?: 'en' | 'zh';
 }
 
 const {
-  title = `${profile.name} · Biomedical AI & AI Research Engineering`,
-  description = 'Research portfolio of Shuijin Lin: biomedical AI, PET/MRI, multimodal learning, AI agents and research engineering.'
+  locale = 'en',
+  title = locale === 'zh'
+    ? '林水锦 · 生物医学 AI 与科研工程'
+    : 'Shuijin Lin · Biomedical AI & Research Engineering',
+  description = locale === 'zh'
+    ? '林水锦的个人科研主页：聚焦生物医学 AI、PET/MRI 多模态学习、AI 智能体与科研工程。'
+    : 'Research portfolio of Shuijin Lin: biomedical AI, PET/MRI, multimodal learning, AI agents and research engineering.'
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const profile = getProfile(locale);
+const copy = getLocaleCopy(locale);
+
+// SEO: Self-canonical & Hreflang
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const altRoute = resolveAlternateRoute(Astro.url.pathname, locale);
+
+const enUrl = new URL(locale === 'en' ? Astro.url.pathname : altRoute.targetPath, Astro.site).href;
+const zhUrl = new URL(locale === 'zh' ? Astro.url.pathname : altRoute.targetPath, Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1220" />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={canonicalUrl} />
+    {altRoute.hasCounterpart && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
     <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="shell nav-shell">
-        <a class="brand" href="/" aria-label="Shuijin Lin home">
+        <a class="brand" href={locale === 'zh' ? '/zh' : '/'} aria-label={locale === 'zh' ? '林水锦主页' : 'Shuijin Lin home'}>
           <span class="brand-mark">SL</span>
-          <span class="brand-copy"><strong>Shuijin Lin</strong><small>Biomedical AI · Research Engineering</small></span>
+          <span class="brand-copy">
+            <strong>{locale === 'zh' ? '林水锦 · Shuijin Lin' : 'Shuijin Lin'}</strong>
+            <small>{locale === 'zh' ? '生物医学 AI · 科研工程' : 'Biomedical AI · Research Engineering'}</small>
+          </span>
         </a>
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="/research">Research</a>
-          <a href="/agents">Agents & Skills</a>
-          <a href="/infrastructure">Infrastructure</a>
-          <a href="/publications">Publications</a>
+        <nav class="nav" aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}>
+          <a href={locale === 'zh' ? '/zh/research' : '/research'}>{copy.nav.research}</a>
+          <a href={locale === 'zh' ? '/zh/agents' : '/agents'}>{copy.nav.systems}</a>
+          <a href={locale === 'zh' ? '/zh/infrastructure' : '/infrastructure'}>{copy.nav.infrastructure}</a>
+          <a href={locale === 'zh' ? '/zh/publications' : '/publications'}>{copy.nav.publications}</a>
+          {altRoute.hasCounterpart && (
+            <a
+              href={altRoute.targetPath}
+              class="lang-toggle"
+              aria-label={locale === 'en' ? '切换到中文版' : 'Switch to English edition'}
+            >
+              {locale === 'en' ? '中文' : 'EN'}
+            </a>
+          )}
         </nav>
+        <div class="mobile-header-actions">
+          {altRoute.hasCounterpart && (
+            <a
+              href={altRoute.targetPath}
+              class="lang-toggle mobile-lang-toggle"
+              aria-label={locale === 'en' ? '切换到中文版' : 'Switch to English edition'}
+            >
+              {locale === 'en' ? '中文' : 'EN'}
+            </a>
+          )}
+          <details class="mobile-nav-dropdown">
+            <summary class="mobile-menu-btn" aria-label={locale === 'zh' ? '主菜单' : 'Main menu'}>
+              <span>{locale === 'zh' ? '菜单' : 'Menu'}</span>
+              <svg class="mobile-menu-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4"/>
+              </svg>
+            </summary>
+            <nav class="mobile-nav-menu" aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}>
+              <a href={locale === 'zh' ? '/zh/research' : '/research'}>{copy.nav.research}</a>
+              <a href={locale === 'zh' ? '/zh/agents' : '/agents'}>{copy.nav.systems}</a>
+              <a href={locale === 'zh' ? '/zh/infrastructure' : '/infrastructure'}>{copy.nav.infrastructure}</a>
+              <a href={locale === 'zh' ? '/zh/publications' : '/publications'}>{copy.nav.publications}</a>
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
     <main>
@@ -44,7 +104,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="site-footer">
       <div class="shell footer-grid">
         <div>
-          <strong>{profile.name} · {profile.nameZh}</strong>
+          <strong>{copy.footer.nameDisplay}</strong>
           <p>{profile.role}<br />{profile.institution} · {profile.lab}</p>
         </div>
         <div class="footer-links">
@@ -53,5 +113,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </div>
       </div>
     </footer>
+    <script>
+      // Dismiss mobile nav dropdown on outside interaction
+      document.addEventListener('click', (e) => {
+        const details = document.querySelector<HTMLDetailsElement>('.mobile-nav-dropdown[open]');
+        if (details && !details.contains(e.target as Node)) {
+          details.removeAttribute('open');
+        }
+      });
+    </script>
   </body>
 </html>

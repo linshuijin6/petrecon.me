@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import InfraPreview from '../../components/InfraPreview.astro';
+import { getLocaleCopy } from '../../data/content';
+
+const locale = 'zh';
+const copy = getLocaleCopy(locale).infraPage;
+---
+<BaseLayout title={copy.pageTitle} locale={locale}>
+  <section class="page-hero shell">
+    <div class="eyebrow">{copy.heroEyebrow}</div>
+    <h1>{copy.heroTitle}</h1>
+    <p>{copy.heroSummary}</p>
+  </section>
+  <section class="section shell">
+    <SectionTitle title={copy.previewTitle} intro={copy.previewIntro} />
+    <InfraPreview locale={locale} />
+  </section>
+  <section class="section band">
+    <div class="shell grid two">
+      <article class="card">
+        <div class="eyebrow">{copy.capabilitiesEyebrow}</div>
+        <h3>{copy.capabilitiesTitle}</h3>
+        <ul class="detail-list compact">
+          {copy.capabilitiesList.map((item: string) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article class="card">
+        <div class="eyebrow">{copy.safetyEyebrow}</div>
+        <h3>{copy.safetyTitle}</h3>
+        <p>{copy.safetySummary}</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

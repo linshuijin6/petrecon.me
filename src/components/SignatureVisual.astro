@@ -1,6 +1,10 @@
 ---
 // SignatureVisual.astro: Abstract scientific composition of MRI to PET synthesis
 // Pure SVG + CSS, zero runtime JS, clearly marked as schematic visualization.
+interface Props {
+  locale?: 'en' | 'zh';
+}
+const { locale = 'en' } = Astro.props;
 ---
 <figure class="signature-visual" aria-label="Schematic scientific visualization of MRI to PET representation alignment">
   <div class="sv-frame">
@@ -87,8 +91,8 @@
         />
         <!-- Outer Anatomical Grid Marker -->
         <circle cx="100" cy="132" r="3" fill="#0284c7" />
-        <text x="100" y="222" text-anchor="middle" class="sv-label sv-label-mri">MRI ANATOMY</text>
-        <text x="100" y="235" text-anchor="middle" class="sv-sublabel">T1w structural</text>
+        <text x="100" y="222" text-anchor="middle" class="sv-label sv-label-mri">{locale === 'zh' ? 'MRI 解剖结构' : 'MRI ANATOMY'}</text>
+        <text x="100" y="235" text-anchor="middle" class="sv-sublabel">{locale === 'zh' ? 'T1w 结构像' : 'T1w structural'}</text>
       </g>
 
       <!-- CENTER: Multimodal Representation & Alignment -->
@@ -102,12 +106,12 @@
         <g class="sv-condition-nodes">
           <!-- Clinical Node -->
           <rect x="180" y="58" width="58" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-          <text x="209" y="73" text-anchor="middle" class="sv-pill-text">Clinical</text>
+          <text x="209" y="73" text-anchor="middle" class="sv-pill-text">{locale === 'zh' ? '临床信息' : 'Clinical'}</text>
           <path d="M222 80 L234 98" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2" />
 
           <!-- Biomarker Node -->
           <rect x="178" y="196" width="62" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-          <text x="209" y="211" text-anchor="middle" class="sv-pill-text">Biomarker</text>
+          <text x="209" y="211" text-anchor="middle" class="sv-pill-text">{locale === 'zh' ? '生物标志物' : 'Biomarker'}</text>
           <path d="M222 196 L234 168" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2" />
         </g>
 
@@ -134,7 +138,7 @@
         <line x1="240" y1="133" x2="234" y2="146" stroke="#818cf8" stroke-width="1" />
         <line x1="240" y1="133" x2="246" y2="146" stroke="#818cf8" stroke-width="1" />
 
-        <text x="240" y="186" text-anchor="middle" class="sv-label sv-label-align">ALIGNMENT</text>
+        <text x="240" y="186" text-anchor="middle" class="sv-label sv-label-align">{locale === 'zh' ? '多模态表征对齐' : 'ALIGNMENT'}</text>
         <text x="240" y="246" text-anchor="middle" class="sv-sublabel sv-sublabel-mono">CLIP · PEFT</text>
       </g>
 
@@ -163,8 +167,8 @@
           fill="none"
         />
 
-        <text x="380" y="222" text-anchor="middle" class="sv-label sv-label-pet">PET UPTAKE</text>
-        <text x="380" y="235" text-anchor="middle" class="sv-sublabel">AV45 functional</text>
+        <text x="380" y="222" text-anchor="middle" class="sv-label sv-label-pet">{locale === 'zh' ? 'PET 代谢摄取' : 'PET UPTAKE'}</text>
+        <text x="380" y="235" text-anchor="middle" class="sv-sublabel">{locale === 'zh' ? 'AV45 功能像' : 'AV45 functional'}</text>
       </g>
 
       <!-- Flow Arrow Points -->
@@ -174,8 +178,8 @@
 
     <!-- Schematic Rigor Caption -->
     <figcaption class="sv-caption">
-      <span class="sv-badge">schematic visualization</span>
-      <span class="sv-narrative">MRI Anatomy → Multimodal Latent Space → Functional Uptake</span>
+      <span class="sv-badge">{locale === 'zh' ? '原理示意' : 'schematic visualization'}</span>
+      <span class="sv-narrative">{locale === 'zh' ? 'MRI 解剖结构 → 多模态隐空间 → 功能性代谢摄取' : 'MRI Anatomy → Multimodal Latent Space → Functional Uptake'}</span>
     </figcaption>
   </div>
 </figure>
@@ -260,15 +264,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+  .sv-caption {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .sv-narrative {
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 680px) {
   .sv-caption {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 6px;
   }
   .sv-narrative {
     text-align: left;
+    min-width: 0;
     white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.4;
   }
 }
 </style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionTitle from '../../../components/SectionTitle.astro';
+import ResearchCard from '../../../components/ResearchCard.astro';
+import { getResearchProjects, getLocaleCopy } from '../../../data/content';
+
+const locale = 'zh';
+const projects = getResearchProjects(locale);
+const copy = getLocaleCopy(locale).researchPage;
+---
+<BaseLayout title={copy.indexTitle} locale={locale}>
+  <section class="page-hero shell">
+    <div class="eyebrow">{copy.heroEyebrow}</div>
+    <h1>{copy.heroTitle}</h1>
+    <p>{copy.heroSummary}</p>
+  </section>
+  <section class="section shell">
+    <SectionTitle title={copy.selectedTitle} intro={copy.selectedIntro} />
+    <div class="grid two">
+      {projects.map(project => <ResearchCard project={project} locale={locale} />)}
+    </div>
+  </section>
+</BaseLayout>
