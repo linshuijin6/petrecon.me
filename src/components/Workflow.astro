@@ -121,6 +121,8 @@ const initial = items[1] ?? items[0];
       const copy = detail.querySelector('[data-detail-copy]');
       const signals = detail.querySelector('[data-detail-signals]');
       let activeIndex = 1;
+      let switchTimer = null;
+      let hoverTimer = null;
 
       const render = (index) => {
         const item = data[index];
@@ -135,7 +137,8 @@ const initial = items[1] ?? items[0];
 
         detail.setAttribute('aria-labelledby', `workflow-tab-${index}`);
         detail.classList.add('is-switching');
-        window.setTimeout(() => {
+        if (switchTimer) window.clearTimeout(switchTimer);
+        switchTimer = window.setTimeout(() => {
           if (kicker) kicker.textContent = `${item.phase} · ${item.actor}`;
           if (title) title.textContent = item.detailTitle;
           if (artifact) artifact.textContent = item.artifact;
@@ -154,7 +157,13 @@ const initial = items[1] ?? items[0];
       };
 
       steps.forEach((step, index) => {
-        step.addEventListener('mouseenter', () => render(index));
+        step.addEventListener('mouseenter', () => {
+          if (hoverTimer) window.clearTimeout(hoverTimer);
+          hoverTimer = window.setTimeout(() => render(index), 75);
+        });
+        step.addEventListener('mouseleave', () => {
+          if (hoverTimer) window.clearTimeout(hoverTimer);
+        });
         step.addEventListener('focus', () => render(index));
         step.addEventListener('click', () => render(index));
         step.addEventListener('keydown', (e) => {

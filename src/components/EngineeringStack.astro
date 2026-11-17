@@ -13,6 +13,7 @@ const { locale = 'en', items, ui } = Astro.props;
 const stackItems = items || getSkills(locale);
 const copy = ui || getLocaleCopy(locale).stackComponent;
 const isZh = locale === 'zh';
+const basePath = isZh ? '/zh' : '';
 const layerPrefix = isZh ? '分层' : 'Layer';
 const initial = stackItems[1] ?? stackItems[0];
 ---
@@ -20,6 +21,7 @@ const initial = stackItems[1] ?? stackItems[0];
   class="engineering-stack"
   data-stack-root
   data-layer-prefix={layerPrefix}
+  data-base-path={basePath}
   aria-label={isZh ? "科研软件工程技术栈架构" : "Research software engineering stack architecture"}
 >
   <!-- Stack Navigation Track (Master) -->
@@ -80,7 +82,7 @@ const initial = stackItems[1] ?? stackItems[0];
       </div>
       <div class="inspector-proof-wrap">
         <span class="proof-chip" data-inspector-proof>{initial.proof}</span>
-        <a class="inspector-spec-link" data-inspector-link href={`/agents/${initial.slug}`}>
+        <a class="inspector-spec-link" data-inspector-link href={`${basePath}/agents/${initial.slug}`}>
           {copy.specDoc}
         </a>
       </div>
@@ -113,7 +115,7 @@ const initial = stackItems[1] ?? stackItems[0];
     </div>
 
     <div class="inspector-footer">
-      <a class="text-link" data-inspector-footer-link href={`/agents/${initial.slug}`}>
+      <a class="text-link" data-inspector-footer-link href={`${basePath}/agents/${initial.slug}`}>
         {copy.footerLink}
       </a>
     </div>
@@ -133,6 +135,7 @@ const initial = stackItems[1] ?? stackItems[0];
       const steps = [...root.querySelectorAll('[data-stack-step]')];
       const inspector = root.querySelector('[data-stack-inspector]');
       const layerPrefix = root.dataset.layerPrefix || 'Layer';
+      const basePath = root.dataset.basePath || '';
       if (!json || !inspector || !steps.length) return;
 
       let data = [];
@@ -147,6 +150,8 @@ const initial = stackItems[1] ?? stackItems[0];
       const footerLinkEl = inspector.querySelector('[data-inspector-footer-link]');
       const diagrams = [...inspector.querySelectorAll('[data-diagram-index]')];
       let activeIndex = 1;
+      let switchTimer = null;
+      let hoverTimer = null;
 
       const render = (index) => {
         const item = data[index];
@@ -162,16 +167,17 @@ const initial = stackItems[1] ?? stackItems[0];
         inspector.setAttribute('aria-labelledby', `stack-tab-${index}`);
         inspector.classList.add('is-switching');
 
-        window.setTimeout(() => {
+        if (switchTimer) window.clearTimeout(switchTimer);
+        switchTimer = window.setTimeout(() => {
           if (tierTag) tierTag.textContent = item.tier ? `${layerPrefix} 0${Number(item.tier)} · ${item.tierName}` : item.type;
           if (nameEl) nameEl.textContent = item.name;
           if (proofEl) proofEl.textContent = item.proof;
           if (linkEl) {
-            linkEl.setAttribute('href', `/agents/${item.slug}`);
+            linkEl.setAttribute('href', `${basePath}/agents/${item.slug}`);
             linkEl.setAttribute('aria-label', `View full specification for ${item.name}`);
           }
           if (problemEl) problemEl.textContent = item.problem;
-          if (footerLinkEl) footerLinkEl.setAttribute('href', `/agents/${item.slug}`);
+          if (footerLinkEl) footerLinkEl.setAttribute('href', `${basePath}/agents/${item.slug}`);
 
           if (tagsEl) {
             tagsEl.innerHTML = '';
@@ -189,11 +195,17 @@ const initial = stackItems[1] ?? stackItems[0];
 
           inspector.dataset.rendered = '1';
           inspector.classList.remove('is-switching');
-        }, 110);
+        }, 100);
       };
 
       steps.forEach((step, index) => {
-        step.addEventListener('mouseenter', () => render(index));
+        step.addEventListener('mouseenter', () => {
+          if (hoverTimer) window.clearTimeout(hoverTimer);
+          hoverTimer = window.setTimeout(() => render(index), 75);
+        });
+        step.addEventListener('mouseleave', () => {
+          if (hoverTimer) window.clearTimeout(hoverTimer);
+        });
         step.addEventListener('focus', () => render(index));
         step.addEventListener('click', () => render(index));
         step.addEventListener('keydown', (e) => {

@@ -371,4 +371,26 @@ const { kind, flagship = false, locale = 'en' } = Astro.props;
     transform: rotate(90deg);
   }
 }
+
+.rv-mini-slice,
+.rv-core-box,
+.rv-pet-box {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.research-visual:hover .rv-core-box {
+  border-color: #a5b4fc;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.1);
+}
+.token-dot.active {
+  animation: rvTokenPulse 2.4s ease-in-out infinite;
+}
+@keyframes rvTokenPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.34); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token-dot.active {
+    animation: none;
+  }
+}
 </style>

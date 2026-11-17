@@ -28,6 +28,11 @@ const altRoute = resolveAlternateRoute(Astro.url.pathname, locale);
 
 const enUrl = new URL(locale === 'en' ? Astro.url.pathname : altRoute.targetPath, Astro.site).href;
 const zhUrl = new URL(locale === 'zh' ? Astro.url.pathname : altRoute.targetPath, Astro.site).href;
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const prefix = locale === 'zh' ? '/zh' : '';
+const isNavActive = (target: string) => pathname === target || pathname.startsWith(`${target}/`);
+const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0b1220"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="28" letter-spacing="-1">SL</text></svg>')}`;
 ---
 <!doctype html>
 <html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
@@ -36,7 +41,15 @@ const zhUrl = new URL(locale === 'zh' ? Astro.url.pathname : altRoute.targetPath
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1220" />
+    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     {altRoute.hasCounterpart && (
       <>
         <link rel="alternate" hreflang="en" href={enUrl} />
@@ -57,10 +70,10 @@ const zhUrl = new URL(locale === 'zh' ? Astro.url.pathname : altRoute.targetPath
           </span>
         </a>
         <nav class="nav" aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}>
-          <a href={locale === 'zh' ? '/zh/research' : '/research'}>{copy.nav.research}</a>
-          <a href={locale === 'zh' ? '/zh/agents' : '/agents'}>{copy.nav.systems}</a>
-          <a href={locale === 'zh' ? '/zh/infrastructure' : '/infrastructure'}>{copy.nav.infrastructure}</a>
-          <a href={locale === 'zh' ? '/zh/publications' : '/publications'}>{copy.nav.publications}</a>
+          <a href={`${prefix}/research`} aria-current={isNavActive(`${prefix}/research`) ? 'page' : undefined}>{copy.nav.research}</a>
+          <a href={`${prefix}/agents`} aria-current={isNavActive(`${prefix}/agents`) ? 'page' : undefined}>{copy.nav.systems}</a>
+          <a href={`${prefix}/infrastructure`} aria-current={isNavActive(`${prefix}/infrastructure`) ? 'page' : undefined}>{copy.nav.infrastructure}</a>
+          <a href={`${prefix}/publications`} aria-current={isNavActive(`${prefix}/publications`) ? 'page' : undefined}>{copy.nav.publications}</a>
           {altRoute.hasCounterpart && (
             <a
               href={altRoute.targetPath}
@@ -89,10 +102,10 @@ const zhUrl = new URL(locale === 'zh' ? Astro.url.pathname : altRoute.targetPath
               </svg>
             </summary>
             <nav class="mobile-nav-menu" aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}>
-              <a href={locale === 'zh' ? '/zh/research' : '/research'}>{copy.nav.research}</a>
-              <a href={locale === 'zh' ? '/zh/agents' : '/agents'}>{copy.nav.systems}</a>
-              <a href={locale === 'zh' ? '/zh/infrastructure' : '/infrastructure'}>{copy.nav.infrastructure}</a>
-              <a href={locale === 'zh' ? '/zh/publications' : '/publications'}>{copy.nav.publications}</a>
+              <a href={`${prefix}/research`} aria-current={isNavActive(`${prefix}/research`) ? 'page' : undefined}>{copy.nav.research}</a>
+              <a href={`${prefix}/agents`} aria-current={isNavActive(`${prefix}/agents`) ? 'page' : undefined}>{copy.nav.systems}</a>
+              <a href={`${prefix}/infrastructure`} aria-current={isNavActive(`${prefix}/infrastructure`) ? 'page' : undefined}>{copy.nav.infrastructure}</a>
+              <a href={`${prefix}/publications`} aria-current={isNavActive(`${prefix}/publications`) ? 'page' : undefined}>{copy.nav.publications}</a>
             </nav>
           </details>
         </div>

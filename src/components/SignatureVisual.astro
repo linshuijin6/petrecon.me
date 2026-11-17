@@ -292,4 +292,33 @@ const { locale = 'en' } = Astro.props;
     line-height: 1.4;
   }
 }
+
+.sv-alignment-domain path[stroke-dasharray],
+.sv-condition-nodes path[stroke-dasharray] {
+  animation: vectorFlow 2.4s linear infinite;
+}
+.sv-alignment-domain circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tokenPulse 3s ease-in-out infinite;
+}
+.sv-alignment-domain circle:nth-of-type(even) {
+  animation-delay: 1.5s;
+}
+@keyframes vectorFlow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes tokenPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-alignment-domain path[stroke-dasharray],
+  .sv-condition-nodes path[stroke-dasharray],
+  .sv-alignment-domain circle {
+    animation: none;
+  }
+}
 </style>
