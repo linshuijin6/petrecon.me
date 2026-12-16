@@ -169,17 +169,27 @@ const { copy } = Astro.props;
       if (reduce) return showFinal();
       const img = new Float32Array(N * N); let a = 0; const id = ++frameId;
       glow = 1;
-      const step = () => {
+      // time-based pacing, independent of display refresh rate:
+      // the first views arrive slowly so the streaks are visible, then the rest fill in steadily
+      const SLOW_VIEWS = 12, SLOW_MS = 1500, TOTAL_MS = 6000;
+      const target = (t) => t < SLOW_MS
+        ? Math.ceil(SLOW_VIEWS * t / SLOW_MS)
+        : Math.min(A, SLOW_VIEWS + Math.ceil((A - SLOW_VIEWS) * (t - SLOW_MS) / (TOTAL_MS - SLOW_MS)));
+      let t0 = null;
+      const step = (now) => {
         if (id !== frameId) return;
-        const per = a < 10 ? 1 : 2;
-        for (let i = 0; i < per && a < A; i++, a++) backproject(img, a);
-        theta = (a - 1) * Math.PI / A;
-        paint(sctx, sinoC, A, rows, sScale, (i) => ((i % A) < a ? 1 : .14));
-        paint(ictx, img, N, N, iScale * Math.min(A / a, 10));
-        drawRing();
+        if (t0 === null) t0 = now;
+        const want = Math.max(1, target(now - t0));
+        if (want > a) {
+          while (a < want) backproject(img, a++);
+          theta = (a - 1) * Math.PI / A;
+          paint(sctx, sinoC, A, rows, sScale, (i) => ((i % A) < a ? 1 : .14));
+          paint(ictx, img, N, N, iScale * Math.min(A / a, 10));
+          drawRing();
+        }
         if (a < A) requestAnimationFrame(step);
         else {
-          const fade = () => { if (id !== frameId) return; glow -= .05; if (glow > 0) { drawRing(); requestAnimationFrame(fade); } else showFinal(); };
+          const fade = () => { if (id !== frameId) return; glow -= .03; if (glow > 0) { drawRing(); requestAnimationFrame(fade); } else showFinal(); };
           requestAnimationFrame(fade);
         }
       };
