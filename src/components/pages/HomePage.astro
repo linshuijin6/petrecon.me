@@ -1,13 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionTitle from '../SectionTitle.astro';
-import SignatureVisual from '../SignatureVisual.astro';
-import ResearchVisual from '../ResearchVisual.astro';
-import Tag from '../Tag.astro';
-import EngineeringStack from '../EngineeringStack.astro';
-import Workflow from '../Workflow.astro';
-import InfraPreview from '../InfraPreview.astro';
-import { getHomePageData } from '../../data/content';
+import HeroRecon from '../HeroRecon.astro';
+import ResearchCard from '../ResearchCard.astro';
+import PubEntry from '../PubEntry.astro';
+import EngineeringOverview from '../EngineeringOverview.astro';
+import { getHomePageData, getPublications } from '../../data/content';
 
 interface Props {
   locale?: 'en' | 'zh';
@@ -17,284 +14,86 @@ const { locale = 'en' } = Astro.props;
 const isZh = locale === 'zh';
 const prefix = isZh ? '/zh' : '';
 const data = getHomePageData(locale);
-const {
-  profile,
-  evidenceRail,
-  researchProjects,
-  home,
-  workflow,
-  skills,
-  infra,
-  workflowComponent,
-  stackComponent,
-} = data;
+const { profile, researchProjects, home, workflow, skills } = data;
+const { copy: pubCopy, items: pubs } = getPublications(locale);
+const L = home.labels;
 
-const flagshipProject = researchProjects.find((p: any) => p.slug === 'mri-to-pet') || researchProjects[0];
-const dussProject = researchProjects.find((p: any) => p.slug === 'duss-pet') || researchProjects[1];
+const flagship = researchProjects.find((p: any) => p.slug === 'mri-to-pet') || researchProjects[0];
+const duss = researchProjects.find((p: any) => p.slug === 'duss-pet') || researchProjects[1];
+
+const flagshipFacts = [
+  { term: flagship.coreLabel, detail: isZh ? `${flagship.coreVal}，${flagship.coreSub}` : `${flagship.coreVal}. ${flagship.coreSub}.` },
+  { term: home.protocol.badge1, detail: home.protocol.text1 },
+  { term: home.protocol.badge2, detail: home.protocol.text2 },
+  { term: home.protocol.badge3, detail: home.protocol.text3 },
+];
+const pubSummaries: Record<string, string> = {
+  'duss-pet': home.outputs.duss.summary,
+  'direct-plus': home.outputs.direct.summary,
+};
+const name = isZh ? profile.nameZh : profile.name;
+const altName = isZh ? profile.name : profile.nameZh;
 ---
 <BaseLayout
-  title={isZh ? `${profile.nameZh} · ${home.hero.titlePart1} ${home.hero.titleAccent}` : `${profile.name} · ${home.hero.titlePart1} ${home.hero.titleAccent}`}
+  title={`${name} · ${home.hero.titlePart1} ${home.hero.titleAccent}`}
   description={home.hero.lede}
   locale={locale}
 >
-  <!-- HERO: Identity, Signature Scientific Visual & Evidence Rail -->
-  <section class="hero-section shell">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">{home.hero.eyebrow}</div>
-        <h1>{home.hero.titlePart1}<br /><span class="hero-accent">{home.hero.titleAccent}</span></h1>
-        <p class="hero-lede">{home.hero.lede}</p>
-        <p class="hero-meta">{home.hero.meta}</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#flagship-research">{home.hero.exploreBtn}</a>
-          <a class="button" href="#research-system">{home.hero.systemBtn}</a>
-          <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-
-      <div class="hero-visual-wrap">
-        <SignatureVisual locale={locale} />
-      </div>
-    </div>
-
-    <!-- Evidence Rail (De-cardified responsive ribbon) -->
-    <div class="evidence-rail" aria-label={isZh ? "精选科研与工程证据" : "Selected scientific and engineering evidence"}>
-      {evidenceRail.map((item: any) => (
-        <div class="rail-item">
-          <span class="rail-label">{item.label}</span>
-          <strong class="rail-value">{item.value}</strong>
-          <small class="rail-meta">{item.meta}</small>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- FLAGSHIP RESEARCH: Architectural Presentation (De-cardified) -->
-  <section id="flagship-research" class="section shell">
-    <div class="flagship-header">
-      <div class="flagship-eyebrow-row">
-        <span class="eyebrow">{home.flagship.eyebrow}</span>
-        <span class="flagship-status">
-          <span class="flagship-status-dot"></span>
-          {home.flagship.status}
-        </span>
-      </div>
-      <h2 class="flagship-title">{flagshipProject.title}</h2>
-      <p class="flagship-narrative-lead">
-        {home.flagship.lead}
+  <section class="hero shell">
+    <div class="hero-copy">
+      <h1 class="hero-name">{name}{isZh && <span class="hero-alt" lang="en">{altName}</span>}</h1>
+      <p class="hero-role">{home.hero.titlePart1} {home.hero.titleAccent}</p>
+      <p class="hero-lede">{home.hero.lede}</p>
+      <p class="hero-affil">{profile.institution}{isZh ? '，' : ', '}{profile.lab}</p>
+      <p class="hero-latest">
+        <span>{home.hero.latestLabel}</span>
+        <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">{home.hero.latestText}</a>
       </p>
-    </div>
-
-    <!-- Flagship Core: Graphical Abstract canvas + System Metadata -->
-    <div class="flagship-system">
-      <div class="flagship-visual-shell">
-        <ResearchVisual kind="mri2pet" flagship={true} locale={locale} />
-      </div>
-
-      <div class="flagship-details">
-        <p class="flagship-summary">{flagshipProject.summary}</p>
-
-        <!-- Triple Pillar Metadata: Narrative + Monospace -->
-        <div class="flagship-meta-row">
-          <div class="flagship-meta-col">
-            <span class="flagship-meta-label">{flagshipProject.currentLabel || (isZh ? '当前课题' : 'Current Research')}</span>
-            <strong class="flagship-meta-val">MRI → AV45 PET</strong>
-            <small class="flagship-meta-sub">{flagshipProject.currentSub || (isZh ? '多模态影像合成' : 'Multimodal synthesis')}</small>
-          </div>
-          <div class="flagship-meta-col">
-            <span class="flagship-meta-label">{flagshipProject.coreLabel || (isZh ? '核心方法' : 'Core Method')}</span>
-            <strong class="flagship-meta-val">{flagshipProject.coreVal || (isZh ? '多模态表征对齐' : 'Representation Alignment')}</strong>
-            <small class="flagship-meta-sub">{flagshipProject.coreSub || (isZh ? 'CLIP 范式 · PEFT 适配' : 'CLIP-style · PEFT adaptation')}</small>
-          </div>
-          <div class="flagship-meta-col">
-            <span class="flagship-meta-label">{flagshipProject.evalLabel || (isZh ? '严谨评测' : 'Evaluation Rigor')}</span>
-            <strong class="flagship-meta-val">{isZh ? '固定 5 折交叉验证 + OOF 聚合' : 'Fixed 5-Fold CV + OOF'}</strong>
-            <small class="flagship-meta-sub">{flagshipProject.evalSub || (isZh ? '严格患者级划分' : 'Patient-level split')}</small>
-          </div>
-        </div>
-
-        <div class="flagship-footer-row">
-          <div class="tag-row">
-            {flagshipProject.tags.map((tag: string) => <Tag>{tag}</Tag>)}
-          </div>
-          <div class="card-actions">
-            <a class="text-link" href={`${prefix}/research/${flagshipProject.slug}`}>
-              {flagshipProject.exploreLink || (isZh ? '查看完整项目规格与协议 →' : 'Explore project specifications & protocol →')}
-            </a>
-          </div>
-        </div>
+      <div class="hero-actions">
+        <a class="button primary" href="#research">{home.hero.exploreBtn}</a>
+        <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>
+    <HeroRecon copy={home.figure} />
+  </section>
 
-    <!-- Supporting Research & Evaluation Protocol Grid -->
-    <div class="supporting-grid">
-      <!-- DuSS-PET Card -->
-      <article class="card research-card">
-        <ResearchVisual kind="duss" locale={locale} />
-        <div class="research-card-body">
-          <div class="eyebrow">{dussProject.eyebrow}</div>
-          <h3>{dussProject.title}</h3>
-          <p>{dussProject.summary}</p>
-          <div class="tag-row">
-            {dussProject.tags.map((tag: string) => <Tag>{tag}</Tag>)}
-          </div>
-          <div class="card-actions">
-            <a class="text-link" href={`${prefix}/research/${dussProject.slug}`}>{dussProject.exploreLink || (isZh ? '查看项目详情 →' : 'Explore project →')}</a>
-            {dussProject.links?.map((link: { label: string; href: string }) => (
-              <a class="text-link muted" href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>
-            ))}
-          </div>
-        </div>
-      </article>
-
-      <!-- Scientific Evaluation Protocol Card -->
-      <aside class="protocol-card" aria-label={isZh ? "科研评测协议" : "Scientific evaluation protocol"}>
-        <div>
-          <span class="eyebrow">{home.protocol.eyebrow}</span>
-          <h3 style="margin-top: 6px;">{home.protocol.title}</h3>
-          <p style="color: var(--muted); font-size: 0.94rem; margin-top: 8px;">
-            {home.protocol.lead}
-          </p>
-          <div class="protocol-points">
-            <div class="protocol-item">
-              <span class="protocol-badge">{home.protocol.badge1}</span>
-              <span>{home.protocol.text1}</span>
-            </div>
-            <div class="protocol-item">
-              <span class="protocol-badge">{home.protocol.badge2}</span>
-              <span>{home.protocol.text2}</span>
-            </div>
-            <div class="protocol-item">
-              <span class="protocol-badge">{home.protocol.badge3}</span>
-              <span>{home.protocol.text3}</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-actions" style="margin-top: 18px;">
-          <a class="text-link" href={`${prefix}/research`}>{home.protocol.link}</a>
-        </div>
-      </aside>
+  <section id="research" class="sect shell" aria-labelledby="h-research">
+    <h2 id="h-research" class="sect-label">{L.research}</h2>
+    <p class="sect-lede">{home.flagship.lead}</p>
+    <div class="sect-body">
+      <ResearchCard project={flagship} locale={locale} facts={flagshipFacts} />
+      <ResearchCard project={duss} locale={locale} />
     </div>
   </section>
 
-  <!-- SCIENTIFIC CONTROL FLOW: Stage-separated process with verification gate -->
-  <section id="research-system" class="section band workflow-band">
-    <div class="shell">
-      <SectionTitle
-        eyebrow={home.sections.workflow.eyebrow}
-        title={home.sections.workflow.title}
-        intro={home.sections.workflow.intro}
-      />
-      <Workflow locale={locale} items={workflow} ui={workflowComponent} />
-    </div>
-  </section>
-
-  <!-- RESEARCH ENGINEERING STACK: Coordinated platform components with in-place inspection -->
-  <section id="engineering-stack" class="section shell">
-    <SectionTitle
-      eyebrow={home.sections.stack.eyebrow}
-      title={home.sections.stack.title}
-      intro={home.sections.stack.intro}
-    />
-    <EngineeringStack locale={locale} items={skills} ui={stackComponent} />
-  </section>
-
-  <!-- RESEARCH INFRASTRUCTURE: Capability-first multi-node orchestration -->
-  <section class="section band infra-band">
-    <div class="shell">
-      <SectionTitle
-        eyebrow={home.sections.infra.eyebrow}
-        title={home.sections.infra.title}
-        intro={home.sections.infra.intro}
-      />
-      <InfraPreview locale={locale} copy={infra} />
-      <div class="section-actions">
-        <a class="button" href={`${prefix}/infrastructure`}>{isZh ? '深入了解科研计算架构 →' : 'Explore infrastructure →'}</a>
+  <section id="publications" class="sect shell" aria-labelledby="h-pubs">
+    <h2 id="h-pubs" class="sect-label">{L.publications}</h2>
+    <div class="sect-body">
+      <div class="pub-grid">
+        {pubs.map((pub: any) => (
+          <PubEntry pub={pub} locale={locale} labels={pubCopy.labels} summary={pubSummaries[pub.id]} />
+        ))}
       </div>
+      <p class="link-row sect-more"><a href={`${prefix}/publications`}>{home.outputs.exploreAll}</a></p>
     </div>
   </section>
 
-  <!-- SELECTED SCIENTIFIC OUTPUT: Peer-reviewed work and collaborative preprints -->
-  <section id="selected-output" class="section shell">
-    <SectionTitle
-      eyebrow={home.sections.output.eyebrow}
-      title={home.sections.output.title}
-      intro={home.sections.output.intro}
-    />
-
-    <div class="selected-output-list">
-      <!-- Primary Output: DuSS-PET (First-author IEEE TRPMS Journal) -->
-      <article class="selected-output-primary" aria-label={isZh ? "主要学术成果：DuSS-PET" : "Primary scientific publication: DuSS-PET"}>
-        <div class="output-badge-row">
-          <span class="badge-primary-output">{home.outputs.duss.badgeType}</span>
-          <span class="badge-venue">{home.outputs.duss.badgeVenue}</span>
-          <span class="badge-status">{home.outputs.duss.badgeStatus}</span>
-        </div>
-        <h3 class="output-title">
-          <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">
-            {home.outputs.duss.title}
-          </a>
-        </h3>
-        <p class="output-authors" set:html={home.outputs.duss.authors} />
-        <p class="output-venue" set:html={home.outputs.duss.venueCitation} />
-        <p class="output-summary">
-          {home.outputs.duss.summary}
-        </p>
-        <div class="output-actions">
-          <a class="text-link" href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">
-            {home.outputs.duss.linkDoi}
-          </a>
-          <a class="text-link" href="https://github.com/linshuijin6/DuSS-PET" target="_blank" rel="noreferrer">
-            {home.outputs.duss.linkCode}
-          </a>
-          <a class="text-link muted" href={`${prefix}/research/duss-pet`}>
-            {home.outputs.duss.linkOverview}
-          </a>
-        </div>
-      </article>
-
-      <!-- Secondary Output: Multi-Tracer PET (Co-author arXiv Preprint) -->
-      <article class="selected-output-secondary" aria-label={isZh ? "合作成果预印本：Multi-Tracer PET" : "Collaborative preprint: Multi-Tracer PET"}>
-        <div class="output-badge-row">
-          <span class="badge-secondary-output">{home.outputs.direct.badgeType}</span>
-          <span class="badge-venue">{home.outputs.direct.badgeVenue}</span>
-        </div>
-        <h4 class="output-title secondary">
-          <a href="https://arxiv.org/abs/2604.11176" target="_blank" rel="noreferrer">
-            {home.outputs.direct.title}
-          </a>
-        </h4>
-        <p class="output-authors" set:html={home.outputs.direct.authors} />
-        <p class="output-summary secondary">
-          {home.outputs.direct.summary}
-        </p>
-        <div class="output-actions">
-          <a class="text-link muted" href="https://arxiv.org/abs/2604.11176" target="_blank" rel="noreferrer">
-            {home.outputs.direct.linkArxiv}
-          </a>
-          <a class="text-link muted" href="https://github.com/ladderlab-xjtu/DIReCT-PLUS" target="_blank" rel="noreferrer">
-            {home.outputs.direct.linkCode}
-          </a>
-        </div>
-      </article>
-    </div>
-
-    <div class="section-actions" style="margin-top: 28px;">
-      <a class="text-link" href={`${prefix}/publications`}>{home.outputs.exploreAll}</a>
+  <section id="engineering" class="sect shell" aria-labelledby="h-engineering">
+    <h2 id="h-engineering" class="sect-label">{home.engineering.title}</h2>
+    <p class="sect-lede">{home.engineering.lede}</p>
+    <div class="sect-body">
+      <EngineeringOverview locale={locale} copy={home.engineering} workflow={workflow} skills={skills} />
     </div>
   </section>
 
-  <!-- CLOSING: Quiet academic closing and real contact -->
-  <section class="section shell closing-section">
-    <div class="closing-wrap">
-      <div class="closing-text">
-        <span class="closing-kicker">{home.closing.kicker}</span>
-        <p class="closing-tagline">{home.closing.tagline}</p>
-      </div>
-      <div class="closing-actions">
-        <a class="button" href={`mailto:${profile.email}`}>{home.closing.emailBtn}</a>
-        <a class="button" href={profile.github} target="_blank" rel="noreferrer">{home.closing.githubBtn}</a>
-      </div>
+  <section id="contact" class="sect shell" aria-labelledby="h-contact">
+    <h2 id="h-contact" class="sect-label">{L.contact}</h2>
+    <div class="sect-body contact">
+      <p class="contact-line">{home.closing.tagline}</p>
+      <p class="link-row">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.github} target="_blank" rel="noreferrer">{profile.githubLabel}</a>
+      </p>
     </div>
   </section>
 </BaseLayout>

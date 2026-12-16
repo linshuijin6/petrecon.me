@@ -1,0 +1,205 @@
+---
+interface Props {
+  copy: { sinogram: string; recon: string; caption: string; replay: string };
+}
+const { copy } = Astro.props;
+---
+<figure class="recon-fig" data-recon>
+  <div class="recon-stage">
+    <canvas class="recon-ring" data-ring role="img" aria-label={copy.caption}></canvas>
+  </div>
+  <div class="recon-strip">
+    <div class="recon-strip-head">
+      <span>{copy.sinogram}</span>
+      <button type="button" class="recon-replay" data-replay hidden>{copy.replay}</button>
+    </div>
+    <canvas class="recon-sino" width="180" height="228" data-sino aria-hidden="true"></canvas>
+  </div>
+  <figcaption class="recon-caption">{copy.caption}</figcaption>
+</figure>
+
+<script is:inline>
+(() => {
+  const root = document.querySelector('[data-recon]');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  const N = 160, A = 180, D = Math.ceil(N * Math.SQRT2) + 1, C = (N - 1) / 2, DC = (D - 1) / 2;
+  const ring = root.querySelector('[data-ring]');
+  const sinoCv = root.querySelector('[data-sino]');
+  const replayBtn = root.querySelector('[data-replay]');
+  sinoCv.width = A; sinoCv.height = D;
+  const sctx = sinoCv.getContext('2d');
+  const rctx = ring.getContext('2d');
+  const imgCv = document.createElement('canvas');
+  imgCv.width = N; imgCv.height = N;
+  const ictx = imgCv.getContext('2d');
+
+  // tracer colormap
+  const stops = [[0, 11, 7, 24], [.22, 42, 20, 88], [.5, 184, 50, 107], [.78, 240, 138, 36], [1, 252, 231, 160]];
+  const lut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const v = i / 255; let k = 0;
+    while (k < stops.length - 2 && v > stops[k + 1][0]) k++;
+    const a = stops[k], b = stops[k + 1], t = (v - a[0]) / (b[0] - a[0]);
+    for (let c = 0; c < 3; c++) lut[i * 3 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * t;
+  }
+
+  let S = 0, dpr = 1;
+  const fit = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    S = ring.getBoundingClientRect().width;
+    ring.width = Math.round(S * dpr); ring.height = Math.round(S * dpr);
+  };
+  const BLOCKS = 64;
+  let theta = null, glow = 0;
+  const drawRing = () => {
+    const ctx = rctx, R = S / 2;
+    if (!S) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, S, S);
+    const g = ctx.createRadialGradient(R, R * .96, R * .1, R, R, R);
+    g.addColorStop(0, '#1C2531'); g.addColorStop(.75, '#131B24'); g.addColorStop(1, '#0E151C');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(R, R, R, 0, Math.PI * 2); ctx.fill();
+    // detector blocks; during a view the pair at theta ± 90° lights up
+    const rDet = R * .885, bw = (2 * Math.PI * rDet / BLOCKS) * .72, bh = R * .075;
+    for (let i = 0; i < BLOCKS; i++) {
+      const phi = (i / BLOCKS) * Math.PI * 2;
+      let hot = 0;
+      if (theta !== null) {
+        for (const end of [theta + Math.PI / 2, theta - Math.PI / 2]) {
+          const d = Math.abs(Math.atan2(Math.sin(phi - end), Math.cos(phi - end)));
+          hot = Math.max(hot, Math.max(0, 1 - d / .42));
+        }
+        hot *= glow;
+      }
+      ctx.save();
+      ctx.translate(R + Math.cos(phi) * rDet, R + Math.sin(phi) * rDet);
+      ctx.rotate(phi + Math.PI / 2);
+      if (hot > 0.02) {
+        ctx.fillStyle = `rgba(${Math.round(184 + 56 * hot)}, ${Math.round(50 + 88 * hot)}, ${Math.round(107 - 71 * hot)}, ${0.45 + 0.55 * hot})`;
+        if (hot > 0.5) { ctx.shadowColor = 'rgba(240,138,36,.6)'; ctx.shadowBlur = 12 * hot; }
+      } else ctx.fillStyle = '#2C3845';
+      const r = Math.min(3, bw / 3);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-bw / 2, -bh / 2, bw, bh, r); else ctx.rect(-bw / 2, -bh / 2, bw, bh);
+      ctx.fill();
+      ctx.restore();
+    }
+    const rImg = R * .74;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(R, R, rImg, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = '#0B0718'; ctx.fillRect(R - rImg, R - rImg, rImg * 2, rImg * 2);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    const side = rImg * 1.9;
+    ctx.drawImage(imgCv, R - side / 2, R - side / 2, side, side);
+    if (theta !== null && glow > 0) {
+      ctx.translate(R, R); ctx.rotate(theta);
+      ctx.strokeStyle = `rgba(252, 231, 160, ${0.08 * glow})`; ctx.lineWidth = 1;
+      for (let t = -rImg; t <= rImg; t += 7) { ctx.beginPath(); ctx.moveTo(t, -rImg); ctx.lineTo(t, rImg); ctx.stroke(); }
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(R, R, rImg + .5, 0, Math.PI * 2); ctx.stroke();
+  };
+
+  const paint = (ctx, data, w, h, scale, mask) => {
+    const out = ctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const v = Math.max(0, Math.min(255, (data[i] * scale) | 0));
+      const dim = mask ? mask(i) : 1, o = i * 4;
+      out.data[o] = lut[v * 3] * dim; out.data[o + 1] = lut[v * 3 + 1] * dim; out.data[o + 2] = lut[v * 3 + 2] * dim; out.data[o + 3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+  };
+
+  const cos = new Float32Array(A), sin = new Float32Array(A);
+  for (let a = 0; a < A; a++) { cos[a] = Math.cos(a * Math.PI / A); sin[a] = Math.sin(a * Math.PI / A); }
+
+  const run = (phantom) => {
+    const sino = new Float32Array(A * D), sinoT = new Float32Array(A * D);
+    let smax = 0;
+    for (let a = 0; a < A; a++) for (let d = 0; d < D; d++) {
+      const t = d - DC; let sum = 0;
+      for (let s = -DC; s <= DC; s++) {
+        const x = Math.round(t * cos[a] - s * sin[a] + C), y = Math.round(t * sin[a] + s * cos[a] + C);
+        if (x >= 0 && x < N && y >= 0 && y < N) sum += phantom[y * N + x];
+      }
+      sino[a * D + d] = sum; sinoT[d * A + a] = sum; if (sum > smax) smax = sum;
+    }
+    const K = 64, h = new Float32Array(2 * K + 1);
+    for (let n = -K; n <= K; n++) h[n + K] = n === 0 ? .25 : (n % 2 ? -1 / (Math.PI * Math.PI * n * n) : 0);
+    const filt = new Float32Array(A * D);
+    for (let a = 0; a < A; a++) for (let d = 0; d < D; d++) {
+      let acc = 0;
+      for (let n = -K; n <= K; n++) { const j = d - n; if (j >= 0 && j < D) acc += sino[a * D + j] * h[n + K]; }
+      filt[a * D + d] = acc;
+    }
+    const backproject = (img, a) => {
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const t = (x - C) * cos[a] + (y - C) * sin[a] + DC, t0 = t | 0, f = t - t0;
+        if (t0 >= 0 && t0 < D - 1) img[y * N + x] += filt[a * D + t0] * (1 - f) + filt[a * D + t0 + 1] * f;
+      }
+    };
+    const final = new Float32Array(N * N);
+    for (let a = 0; a < A; a++) backproject(final, a);
+    let fmax = 0; for (const v of final) if (v > fmax) fmax = v;
+    const sScale = 255 / smax, iScale = 255 / fmax;
+
+    // keep only detector rows that ever see activity, so the strip isn't mostly empty
+    let r0 = 0, r1 = D - 1;
+    const rowMax = (d) => { let m = 0; for (let a = 0; a < A; a++) m = Math.max(m, sinoT[d * A + a]); return m; };
+    while (r0 < r1 && rowMax(r0) < smax * .02) r0++;
+    while (r1 > r0 && rowMax(r1) < smax * .02) r1--;
+    r0 = Math.max(0, r0 - 2); r1 = Math.min(D - 1, r1 + 2);
+    const rows = r1 - r0 + 1;
+    const sinoC = sinoT.subarray(r0 * A, (r1 + 1) * A);
+    sinoCv.height = rows;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frameId = 0;
+    const showFinal = () => {
+      theta = null; glow = 0;
+      paint(sctx, sinoC, A, rows, sScale);
+      paint(ictx, final, N, N, iScale);
+      drawRing(); replayBtn.hidden = false;
+    };
+    const animate = () => {
+      replayBtn.hidden = true;
+      if (reduce) return showFinal();
+      const img = new Float32Array(N * N); let a = 0; const id = ++frameId;
+      glow = 1;
+      const step = () => {
+        if (id !== frameId) return;
+        const per = a < 10 ? 1 : 2;
+        for (let i = 0; i < per && a < A; i++, a++) backproject(img, a);
+        theta = (a - 1) * Math.PI / A;
+        paint(sctx, sinoC, A, rows, sScale, (i) => ((i % A) < a ? 1 : .14));
+        paint(ictx, img, N, N, iScale * Math.min(A / a, 10));
+        drawRing();
+        if (a < A) requestAnimationFrame(step);
+        else {
+          const fade = () => { if (id !== frameId) return; glow -= .05; if (glow > 0) { drawRing(); requestAnimationFrame(fade); } else showFinal(); };
+          requestAnimationFrame(fade);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    replayBtn.addEventListener('click', animate);
+    window.addEventListener('resize', () => { fit(); drawRing(); });
+    animate();
+  };
+
+  fit(); drawRing();
+  const im = new Image();
+  im.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(im, 0, 0, N, N);
+    const px = c.getImageData(0, 0, N, N).data, phantom = new Float32Array(N * N);
+    for (let i = 0; i < N * N; i++) phantom[i] = px[i * 4] / 255;
+    setTimeout(() => run(phantom), 30);
+  };
+  im.src = '/figures/phantom-fdg.png';
+})();
+</script>

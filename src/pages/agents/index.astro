@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionTitle from '../../components/SectionTitle.astro';
 import SkillCard from '../../components/SkillCard.astro';
 import Workflow from '../../components/Workflow.astro';
 import { getSkills, getLocaleCopy } from '../../data/content';
@@ -11,18 +10,21 @@ const copy = getLocaleCopy(locale).agentsPage;
 ---
 <BaseLayout title={copy.indexTitle} locale={locale}>
   <section class="page-hero shell">
-    <div class="eyebrow">{copy.heroEyebrow}</div>
     <h1>{copy.heroTitle}</h1>
     <p>{copy.heroSummary}</p>
   </section>
-  <section class="section shell">
-    <SectionTitle title={copy.workflowSectionTitle} intro={copy.workflowSectionIntro} />
-    <Workflow locale={locale} />
+  <section class="sect shell" aria-labelledby="h-wf">
+    <h2 id="h-wf" class="sect-label">{copy.workflowSectionTitle}</h2>
+    <p class="sect-lede">{copy.workflowSectionIntro}</p>
+    <div class="sect-body">
+      <Workflow locale={locale} />
+    </div>
   </section>
-  <section class="section band">
-    <div class="shell">
-      <SectionTitle title={copy.skillsSectionTitle} intro={copy.skillsSectionIntro} />
-      <div class="grid two">
+  <section class="sect shell" aria-labelledby="h-components">
+    <h2 id="h-components" class="sect-label">{copy.skillsSectionTitle}</h2>
+    <p class="sect-lede">{copy.skillsSectionIntro}</p>
+    <div class="sect-body">
+      <div class="skill-rows">
         {skills.map(skill => <SkillCard skill={skill} locale={locale} />)}
       </div>
     </div>

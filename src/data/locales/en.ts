@@ -11,7 +11,7 @@ export const enCopy = {
     publications: 'Publications',
   },
   footer: {
-    nameDisplay: 'Shuijin Lin · 林水锦',
+    nameDisplay: 'Shuijin Lin',
   },
   evidenceRail: [
     { label: 'First-Author Journal', meta: '2026 · First Author · Open Source' },
@@ -27,8 +27,8 @@ export const enCopy = {
   ],
   researchProjects: {
     'mri-to-pet': {
-      title: 'MRI → PET Multimodal Generation',
-      eyebrow: 'Current Ph.D. Research',
+      title: 'MRI → PET multimodal generation',
+      eyebrow: 'Current Ph.D. research',
       summary: 'Multimodal MRI-to-PET synthesis with representation alignment, clinical/biomarker conditioning, rigorous cross-validation and OOF evaluation.',
       bullets: [
         'Modeling MRI, PET and clinical / biomarker information in a unified multimodal framework.',
@@ -38,16 +38,16 @@ export const enCopy = {
       ],
       currentLabel: 'Current Research',
       currentSub: 'Multimodal synthesis',
-      coreLabel: 'Core Method',
+      coreLabel: 'Core method',
       coreVal: 'Representation Alignment',
       coreSub: 'CLIP-style · PEFT adaptation',
       evalLabel: 'Evaluation Rigor',
       evalSub: 'Patient-level split',
-      exploreLink: 'Explore project specifications & protocol →',
+      exploreLink: 'Explore project specifications & protocol',
     },
     'duss-pet': {
       title: 'DuSS-PET',
-      eyebrow: 'First-author Publication · Open Source',
+      eyebrow: 'First-author publication, open source',
       summary: 'Self-supervised low-dose PET reconstruction using pseudo-dual-domain consistency without paired data, with a public implementation.',
       bullets: [
         'Led research question formulation, method development, experiments and manuscript preparation as first author.',
@@ -55,13 +55,13 @@ export const enCopy = {
         'Reproduced multiple comparison methods and adapted them to a consistent data and evaluation protocol.',
         'Released the research code publicly for external inspection and further reproducibility.'
       ],
-      exploreLink: 'Explore project →',
+      exploreLink: 'Explore project',
     }
   },
   skills: {
     'repository-reconnaissance': {
-      tierName: 'Context Recon',
-      layer: 'Context Traversal & Invariants',
+      tierName: 'Context recon',
+      layer: 'Context traversal and invariants',
       summary: 'Evidence-grounded repository reconnaissance before implementation, with explicit confidence states for scientific claims.',
       problem: 'Complex biomedical repositories require broad end-to-end tracing without letting exploration silently become implementation.',
       workflow: ['Task / scientific question', 'End-to-end repository trace', 'Evidence + scientific invariants', 'CONFIRMED / INFERRED / UNRESOLVED', 'Recon report'],
@@ -69,8 +69,8 @@ export const enCopy = {
       proof: 'Production Skill in replicaLT'
     },
     're-handoff': {
-      tierName: 'Verification Gate',
-      layer: 'Ground Truth Checkpoint',
+      tierName: 'Verification gate',
+      layer: 'Ground-truth checkpoint',
       summary: 'Repository-grounded verification gate between reconnaissance and implementation, including report-drift detection.',
       problem: 'A reconnaissance report is navigation evidence, not ground truth. Critical claims must be verified against the current repository before implementation.',
       workflow: ['Recon report', 'Targeted repository verification', 'Drift / discrepancy gate', 'Implementation plan', 'Implement', 'Validate'],
@@ -78,8 +78,8 @@ export const enCopy = {
       proof: 'Production Skill in replicaLT'
     },
     'research-dev': {
-      tierName: 'Execution Agent',
-      layer: 'Scoped Code Modification',
+      tierName: 'Execution agent',
+      layer: 'Scoped code modification',
       summary: 'Primary research-software implementation agent with explicit scientific guardrails and constrained tool permissions.',
       problem: 'Research code needs implementation velocity without allowing generic refactors, dangerous shell actions, or experiment-definition drift.',
       workflow: ['Understand current code/config', 'Plan', 'Implement minimal change', 'Minimal falsification checks', 'Report'],
@@ -87,8 +87,8 @@ export const enCopy = {
       proof: 'Kiro Agent specification'
     },
     'cluster-task-orchestrator': {
-      tierName: 'Cluster Orchestration',
-      layer: 'Multi-Node Hardware Routing',
+      tierName: 'Cluster orchestration',
+      layer: 'Multi-node hardware routing',
       summary: 'GPU-aware multi-node orchestration with VRAM routing, reservation handoff, PID identity checks and completion QC.',
       problem: 'Shared research GPUs need safe dispatch, observable task ownership and reproducible scheduling without requiring training code to hard-code cluster topology.',
       workflow: ['Dashboard / state', 'GPU eligibility + VRAM route', 'Reservation verification', 'Handoff', 'Worker / task', 'PID + status + QC'],
@@ -109,7 +109,7 @@ export const enCopy = {
     },
     {
       role: 'Ground Truth Check',
-      phase: 'Verification Gate',
+      phase: 'Verification gate',
       note: 'Verify critical claims against implementation ground truth',
       output: 'Verified plan + drift report',
       detailTitle: 'Treat the handoff as navigation evidence, not authority',
@@ -139,7 +139,7 @@ export const enCopy = {
     },
     {
       role: 'Human Review & Audit',
-      phase: 'Human Review',
+      phase: 'Human review',
       note: 'Stage-wise review, tests, checkpoints and Git traceability',
       output: 'Auditable checkpoint state',
       detailTitle: 'Keep implementation decisions human-auditable',
@@ -157,6 +157,47 @@ export const enCopy = {
       meta: "Xi'an Jiaotong University · IMED Institute / LADDER Lab",
       exploreBtn: 'Explore Research',
       systemBtn: 'Research System',
+      latestLabel: 'Latest',
+      latestText: 'DuSS-PET, first-author paper in IEEE TRPMS (2026)',
+    },
+    engineering: {
+      title: 'Research engineering',
+      lede: 'The tooling behind the experiments: a stage-separated development workflow with an explicit verification gate, reusable agent and skill components, and a GPU scheduler shared across two nodes.',
+      workflowTitle: 'Workflow',
+      workflowText: 'Reconnaissance, implementation and review are separated, and critical claims are checked against the live repository before any code changes.',
+      workflowLink: 'See the workflow',
+      componentsTitle: 'Components',
+      componentsText: 'Four reusable skills and agents, each with a narrow role and explicit guardrails.',
+      componentsLink: 'Browse components',
+      computeTitle: 'Compute',
+      computeText: 'VRAM-aware routing and reservation handoff across 11 GPUs on two nodes.',
+      computeLink: 'Open the cluster view',
+      computeNote: 'Example utilisation, anonymised nodes',
+    },
+    labels: {
+      research: 'Research',
+      publications: 'Publications',
+      workflow: 'Workflow',
+      components: 'Components',
+      compute: 'Compute',
+      contact: 'Contact',
+    },
+    figure: {
+      sinogram: 'Sinogram, 180 views',
+      recon: 'Reconstruction',
+      caption: 'Filtered back-projection of a simulated brain phantom, computed in your browser.',
+      replay: 'Replay',
+      studyNote: 'Schematic drawn with a simulated phantom, not patient data.',
+      mri: 'T1-weighted MRI',
+      av45: 'Synthesized AV45 PET',
+      latent: 'Shared latent space',
+      latentSub: 'CLIP-style alignment, PEFT',
+      cond: 'Clinical and plasma biomarkers',
+      sino: 'Low-dose sinogram',
+      low: 'Low-dose image',
+      recon2: 'Reconstruction',
+      dual: 'Pseudo-dual-domain consistency',
+      dualSub: 'Swin Transformer backbone, no paired data',
     },
     flagship: {
       eyebrow: 'Flagship Ph.D. Research',
@@ -169,16 +210,16 @@ export const enCopy = {
       lead: 'Generated representations are never evaluated on random shuffles. Research integrity is enforced across data, weights, and folds.',
       badge1: '5-Fold CV',
       text1: 'Fixed patient-level splits across all training and test folds.',
-      badge2: 'OOF Aggregation',
+      badge2: 'OOF aggregation',
       text2: 'Out-of-fold predictions gathered across all test partitions.',
-      badge3: 'Controlled Ablations',
+      badge3: 'Controlled ablations',
       text3: 'Full, Shuffle, and Zero-input testing for causal verification.',
-      link: 'View all research methodology →',
+      link: 'View all research methodology',
     },
     sections: {
       workflow: {
         eyebrow: 'Scientific Control Flow',
-        title: 'Stage-Separated Research Software Development',
+        title: 'Stage-separated research software development',
         intro: 'An explicit verification gate separates reconnaissance, implementation, and human review — checking critical claims against implementation ground truth before code is modified.',
       },
       stack: {
@@ -188,12 +229,12 @@ export const enCopy = {
       },
       infra: {
         eyebrow: 'Research Infrastructure',
-        title: 'Multi-node GPU Scheduling & Orchestration',
+        title: 'Multi-node GPU scheduling and orchestration',
         intro: 'A research computing workflow for VRAM-aware routing, reservation handoff, workload-state tracking, node filtering, and GPU-level inspection.',
       },
       output: {
         eyebrow: 'Selected Scientific Output',
-        title: 'Peer-reviewed work and collaborative preprints',
+        title: 'Peer-reviewed work and preprints',
         intro: 'The computing infrastructure and engineering workflows above support verifiable research. Claims connect back to published manuscripts and inspectable codebases.',
       },
     },
@@ -206,26 +247,26 @@ export const enCopy = {
         authors: '<strong>Shuijin Lin</strong>; Yuzhu He; Yongbo Wang; Jianhua Ma; Fan Wan.',
         venueCitation: '<em>IEEE Transactions on Radiation and Plasma Medical Sciences</em>, Early Access, 2026 · DOI: 10.1109/TRPMS.2026.3696317',
         summary: 'Self-supervised low-dose PET reconstruction using pseudo-dual-domain consistency without paired training data, validated across clinical datasets and released as an open-source PyTorch implementation.',
-        linkDoi: 'Paper / DOI ↗',
-        linkCode: 'Open Source Code ↗',
-        linkOverview: 'Project Specifications →',
+        linkDoi: 'Paper / DOI',
+        linkCode: 'Open Source Code',
+        linkOverview: 'Project Specifications',
       },
       direct: {
-        badgeType: 'Co-Author Preprint',
+        badgeType: 'First-Author Preprint',
         badgeVenue: 'arXiv:2604.11176 [cs.CV] · 2026',
         title: 'Precision Synthesis of Multi-Tracer PET via VLM-Modulated Rectified Flow for Stratifying Mild Cognitive Impairment',
-        authors: 'Tuo Liu; <strong>Shuijin Lin</strong>; Shaozhen Yan; Haifeng Wang; Jie Lu; Jianhua Ma; Chunfeng Lian.',
+        authors: '<strong>Shuijin Lin</strong>*; Shaozhen Yan*; Tuo Liu*; Haifeng Wang; Chunfeng Lian; Jie Lu; Jianhua Ma; Lin Xie†.',
         summary: 'VLM-modulated rectified flow for controllable multi-tracer cross-modal PET synthesis in mild cognitive impairment stratification.',
-        linkArxiv: 'arXiv ↗',
-        linkCode: 'Project Code ↗',
+        linkArxiv: 'arXiv',
+        linkCode: 'Project Code',
       },
-      exploreAll: 'Explore all publications and preprints →',
+      exploreAll: 'Explore all publications and preprints',
     },
     closing: {
       kicker: 'Research Inquiries & Code',
       tagline: 'Public code, inspectable workflows, reproducible thinking.',
       emailBtn: 'Email Contact',
-      githubBtn: 'GitHub Profile ↗',
+      githubBtn: 'GitHub Profile',
     }
   },
   infra: {
@@ -260,7 +301,7 @@ export const enCopy = {
     noActiveProcess: 'no active compute process',
     noActiveProcessCard: 'No active compute process on this card.',
     demonstrationNote: 'Public demonstration with anonymized example nodes.',
-    exploreLink: 'Explore infrastructure →',
+    exploreLink: 'Explore infrastructure',
     explain: {
       ready: 'No active compute activity. Card is immediately schedulable.',
       busy: 'High utilization and low free headroom: this card remains protected from new scheduling decisions.',
@@ -270,14 +311,14 @@ export const enCopy = {
     }
   },
   workflowComponent: {
-    upstreamKicker: 'Upstream Origin',
-    upstreamTitle: 'Research Intent & Codebase Context',
+    upstreamKicker: 'Upstream origin',
+    upstreamTitle: 'Research intent and codebase context',
     upstreamSub: 'Scientific task requirements + live repository ground truth',
     guideTag: 'Control Flow Pipeline',
     artifactKicker: 'Artifact',
     badges: {
       gate: 'Checkpoint',
-      human: 'Human Audit',
+      human: 'Human audit',
       model: 'Delegated'
     },
     footnote: [
@@ -288,13 +329,13 @@ export const enCopy = {
     ]
   },
   stackComponent: {
-    trackTitle: 'Research Engineering Stack',
-    trackBadge: '4 Specialized Layers',
-    specDoc: 'Spec Doc ↗',
-    sectionRole: 'Component Role & Problem',
-    sectionGuardrails: 'Operational Invariants & Guardrails',
-    sectionFlow: 'Mechanism & Flow Preview',
-    footerLink: 'Explore component architecture, contracts & guardrails →',
+    trackTitle: 'Research engineering stack',
+    trackBadge: '4 specialized layers',
+    specDoc: 'Spec Doc',
+    sectionRole: 'Component role and problem',
+    sectionGuardrails: 'Operational invariants and guardrails',
+    sectionFlow: 'Mechanism and flow preview',
+    footerLink: 'Explore component architecture, contracts and guardrails',
   },
   researchPage: {
     indexTitle: 'Research · Shuijin Lin',
@@ -316,23 +357,25 @@ export const enCopy = {
     heroTitle: 'Research outputs',
     heroSummary: 'Selected public work connecting scientific contributions with inspectable implementation.',
     labels: {
+      equalNote: 'Equal contribution',
+      correspondingNote: 'Corresponding author',
       authors: 'Authors',
       journal: 'Journal',
       preprint: 'Preprint',
       keywords: 'Keywords',
-      paperDoi: 'Paper / DOI ↗',
-      openSourceCode: 'Open source code ↗',
+      paperDoi: 'Paper / DOI',
+      openSourceCode: 'Open source code',
       projectOverview: 'Project overview',
-      arxiv: 'arXiv ↗',
-      arxivDoi: 'arXiv DOI ↗',
-      projectCode: 'Project code ↗',
+      arxiv: 'arXiv',
+      arxivDoi: 'arXiv DOI',
+      projectCode: 'Project code',
     },
     items: {
       'duss-pet': {
         eyebrow: 'First author · IEEE Early Access · Open Source',
       },
       'direct-plus': {
-        eyebrow: 'Co-author · arXiv preprint · Multi-tracer PET synthesis',
+        eyebrow: 'First author · arXiv preprint · Multi-tracer PET synthesis',
       }
     }
   },
@@ -362,7 +405,7 @@ export const enCopy = {
   infraPage: {
     pageTitle: 'Research Infrastructure · Shuijin Lin',
     heroEyebrow: 'Research Infrastructure',
-    heroTitle: 'Multi-node GPU Scheduling & Orchestration',
+    heroTitle: 'Multi-node GPU scheduling and orchestration',
     heroSummary: 'A research computing workflow for VRAM-aware routing, reservation handoff, workload-state tracking, node filtering, and GPU-level inspection.',
     previewTitle: 'Public display view',
     previewIntro: 'An interactive view of multi-node hardware routing and task orchestration with VRAM-aware routing, workload tracking, and dynamic 5-second refreshes.',

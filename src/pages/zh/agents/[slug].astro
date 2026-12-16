@@ -15,15 +15,13 @@ const copy = getLocaleCopy(locale).agentsPage.detail;
 ---
 <BaseLayout title={`${skill.name} · 林水锦`} description={skill.summary} locale={locale}>
   <section class="page-hero shell skill-page-hero">
-    <div class="eyebrow">{skill.type}</div>
     <h1><code>{skill.name}</code></h1>
     <p>{skill.summary}</p>
-    <span class="proof-chip detail-proof">{skill.proof}</span>
+    <p class="proof-chip detail-proof">{skill.type}, {skill.proof}</p>
   </section>
 
   <section class="section shell skill-demo-section">
     <div class="section-title">
-      <div class="eyebrow">{copy.interactiveEyebrow}</div>
       <h2>{copy.interactiveTitle}</h2>
       <p>{copy.interactiveIntro}</p>
     </div>
@@ -33,12 +31,10 @@ const copy = getLocaleCopy(locale).agentsPage.detail;
   <section class="section band">
     <div class="shell skill-explain-grid">
       <div>
-        <div class="eyebrow">{copy.problemEyebrow}</div>
         <h2>{copy.problemTitle}</h2>
         <p class="large-copy">{skill.problem}</p>
       </div>
       <div class="skill-contract">
-        <div class="eyebrow">{copy.contractEyebrow}</div>
         <h2>{copy.contractTitle}</h2>
         <div class="tag-row">{skill.principles.map((p: string) => <Tag>{p}</Tag>)}</div>
       </div>
@@ -46,7 +42,6 @@ const copy = getLocaleCopy(locale).agentsPage.detail;
   </section>
 
   <section class="section shell">
-    <div class="eyebrow">{copy.workflowEyebrow}</div>
     <h2>{copy.workflowTitle}</h2>
     <div class="workflow-contract-row">
       {skill.workflow.map((step: string, index: number) => (

@@ -25,11 +25,7 @@ const initial = items[1] ?? items[0];
         <small>{ui.upstreamSub}</small>
       </div>
     </div>
-    <div class="workflow-source-guide" aria-hidden="true">
-      <span class="guide-line"></span>
-      <span class="guide-tag">{ui.guideTag}</span>
-      <span class="guide-arrow">↓</span>
-    </div>
+
   </div>
 
   <div class="workflow-pipeline" role="tablist" aria-label={locale === 'zh' ? '科学控制流阶段' : 'Scientific control flow stages'}>
@@ -64,11 +60,7 @@ const initial = items[1] ?? items[0];
             <span>{step.output}</span>
           </div>
         </button>
-        {index < items.length - 1 && (
-          <div class="workflow-connector" aria-hidden="true">
-            <span class="connector-arrow">→</span>
-          </div>
-        )}
+
       </>
     ))}
   </div>

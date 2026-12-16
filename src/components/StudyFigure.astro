@@ -1,0 +1,46 @@
+---
+import { getLocaleCopy } from '../data/content';
+
+interface Props {
+  kind: string;
+  locale?: 'en' | 'zh';
+  large?: boolean;
+}
+
+const { kind, locale = 'en', large = false } = Astro.props;
+const f = getLocaleCopy(locale).home.figure;
+const isMri = kind === 'mri2pet';
+
+const panels = isMri
+  ? [
+      { src: '/figures/mri-t1.webp', label: f.mri, tag: 'a' },
+      { mid: true, title: f.latent, sub: f.latentSub, note: `+ ${f.cond}` },
+      { src: '/figures/pet-av45.webp', label: f.av45, tag: 'b' },
+    ]
+  : [
+      { src: '/figures/sino-lowdose.webp', label: f.sino, tag: 'a' },
+      { src: '/figures/pet-lowdose.webp', label: f.low, tag: 'b' },
+      { mid: true, title: f.dual, sub: f.dualSub },
+      { src: '/figures/pet-recon.webp', label: f.recon2, tag: 'c' },
+    ];
+---
+<figure class={`study-fig ${large ? 'is-large' : ''} ${isMri ? 'is-mri' : 'is-duss'}`}>
+  <div class="study-film">
+    {panels.map((p: any) =>
+      p.mid ? (
+        <div class="study-mid">
+          <svg class="study-arrow" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5h36M31 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          <strong>{p.title}</strong>
+          <span>{p.sub}</span>
+          {p.note && <span class="study-note">{p.note}</span>}
+        </div>
+      ) : (
+        <div class="study-panel">
+          <img src={p.src} alt="" width="320" height="320" loading="lazy" decoding="async" />
+          <span class="study-label"><i>{p.tag}</i> {p.label}</span>
+        </div>
+      )
+    )}
+  </div>
+  <figcaption>{f.studyNote}</figcaption>
+</figure>

@@ -1,27 +1,25 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Tag from '../../../components/Tag.astro';
-import ResearchVisual from '../../../components/ResearchVisual.astro';
+import StudyFigure from '../../../components/StudyFigure.astro';
 import { getResearchProjects, getLocaleCopy } from '../../../data/content';
 
 export function getStaticPaths() {
   const projects = getResearchProjects('zh');
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
-
 const { project } = Astro.props;
 const locale = 'zh';
 const copy = getLocaleCopy(locale).researchPage.detail;
 ---
 <BaseLayout title={`${project.title} · 林水锦`} description={project.summary} locale={locale}>
   <section class="page-hero shell">
-    <div class="eyebrow">{project.eyebrow}</div>
     <h1>{project.title}</h1>
     <p>{project.summary}</p>
-    <div class="tag-row">{project.tags.map((tag: string) => <Tag>{tag}</Tag>)}</div>
+    <p class="tag-row">{project.tags.map((tag: string) => <Tag>{tag}</Tag>)}</p>
   </section>
   <section class="section shell research-detail-visual">
-    <ResearchVisual kind={project.visual} locale={locale} />
+    <StudyFigure kind={project.visual} locale={locale} large />
   </section>
   <section class="section shell prose-grid">
     <div>
@@ -29,10 +27,10 @@ const copy = getLocaleCopy(locale).researchPage.detail;
       <ul class="detail-list">{project.bullets.map((bullet: string) => <li>{bullet}</li>)}</ul>
     </div>
     <aside class="side-note">
-      <div class="eyebrow">{copy.sideEyebrow}</div>
+      <p class="eyebrow">{project.eyebrow}</p>
       <h3>{copy.sideTitle}</h3>
       <p>{copy.sideSummary}</p>
-      {project.links?.map((link: {label:string;href:string}) => <a class="button" href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+      {project.links?.map((link: {label:string;href:string}) => <a class="button" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}
     </aside>
   </section>
 </BaseLayout>

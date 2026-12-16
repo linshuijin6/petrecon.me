@@ -1,0 +1,53 @@
+---
+interface Props {
+  pub: any;
+  locale?: 'en' | 'zh';
+  labels: any;
+  summary?: string;
+  full?: boolean;
+}
+
+const { pub, locale = 'en', labels, summary, full = false } = Astro.props;
+const isZh = locale === 'zh';
+const hasEqual = pub.authors.some((a: any) => a.equal);
+const hasCorr = pub.authors.some((a: any) => a.corresponding);
+const primaryUrl = pub.venueType === 'journal' ? pub.doiUrl : pub.arxivUrl;
+const links = pub.venueType === 'journal'
+  ? [
+      { label: labels.paperDoi, href: pub.doiUrl, ext: true },
+      { label: labels.openSourceCode, href: pub.githubUrl, ext: true },
+      { label: labels.projectOverview, href: `${isZh ? '/zh' : ''}/research/${pub.projectSlug}`, ext: false },
+    ]
+  : [
+      { label: labels.arxiv, href: pub.arxivUrl, ext: true },
+      { label: labels.arxivDoi, href: pub.doiUrl, ext: true },
+      { label: labels.projectCode, href: pub.githubUrl, ext: true },
+    ];
+---
+<article class={`pub ${full ? 'is-full' : ''}`}>
+  <h3 class="pub-title"><a href={primaryUrl} target="_blank" rel="noreferrer">{pub.title}</a></h3>
+  <p class="pub-authors">
+    {pub.authors.map((author: any, i: number) => (
+      <>
+        {author.isMe ? <strong>{author.name}</strong> : author.name}{author.equal && <sup class="pub-mark" aria-label={labels.equalNote}>*</sup>}{author.corresponding && <sup class="pub-mark" aria-label={labels.correspondingNote}>†</sup>}
+        {i < pub.authors.length - 1 ? ', ' : '.'}
+      </>
+    ))}
+  </p>
+  {(hasEqual || hasCorr) && (
+    <p class="pub-notes">
+      {hasEqual && <span><sup>*</sup>{labels.equalNote}</span>}
+      {hasCorr && <span><sup>†</sup>{labels.correspondingNote}</span>}
+    </p>
+  )}
+  <p class="pub-venue"><em>{pub.venue}</em>, {pub.venueDetails}</p>
+  {summary && <p class="pub-summary">{summary}</p>}
+  {full && (
+    <p class="pub-keywords"><span>{labels.keywords}:</span> {pub.keywords.join(isZh ? '；' : '; ')}</p>
+  )}
+  <p class="link-row">
+    {links.map((l) => (
+      l.ext ? <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a> : <a href={l.href}>{l.label}</a>
+    ))}
+  </p>
+</article>

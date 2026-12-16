@@ -9,7 +9,6 @@ const copy = getLocaleCopy(locale).infraPage;
 ---
 <BaseLayout title={copy.pageTitle} locale={locale}>
   <section class="page-hero shell">
-    <div class="eyebrow">{copy.heroEyebrow}</div>
     <h1>{copy.heroTitle}</h1>
     <p>{copy.heroSummary}</p>
   </section>
@@ -17,17 +16,15 @@ const copy = getLocaleCopy(locale).infraPage;
     <SectionTitle title={copy.previewTitle} intro={copy.previewIntro} />
     <InfraPreview locale={locale} />
   </section>
-  <section class="section band">
-    <div class="shell grid two">
-      <article class="card">
-        <div class="eyebrow">{copy.capabilitiesEyebrow}</div>
+  <section class="section shell">
+    <div class="grid two">
+      <article class="col">
         <h3>{copy.capabilitiesTitle}</h3>
         <ul class="detail-list compact">
           {copy.capabilitiesList.map((item: string) => <li>{item}</li>)}
         </ul>
       </article>
-      <article class="card">
-        <div class="eyebrow">{copy.safetyEyebrow}</div>
+      <article class="col">
         <h3>{copy.safetyTitle}</h3>
         <p>{copy.safetySummary}</p>
       </article>
