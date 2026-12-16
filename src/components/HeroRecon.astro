@@ -91,7 +91,7 @@ const { copy } = Astro.props;
     ctx.beginPath(); ctx.arc(R, R, rImg, 0, Math.PI * 2); ctx.clip();
     ctx.fillStyle = '#0B0718'; ctx.fillRect(R - rImg, R - rImg, rImg * 2, rImg * 2);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    const side = rImg * 1.9;
+    const side = rImg * 2;
     ctx.drawImage(imgCv, R - side / 2, R - side / 2, side, side);
     if (theta !== null && glow > 0) {
       ctx.translate(R, R); ctx.rotate(theta);
@@ -112,6 +112,14 @@ const { copy } = Astro.props;
     }
     ctx.putImageData(out, 0, 0);
   };
+
+  // circular field of view: reconstruction is only defined inside the inscribed circle
+  const fov = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const r = Math.hypot(x - C, y - C), edge = N / 2 - 1;
+    fov[y * N + x] = Math.max(0, Math.min(1, (edge - r) / 3));
+  }
+  const inFov = (i) => fov[i];
 
   const cos = new Float32Array(A), sin = new Float32Array(A);
   for (let a = 0; a < A; a++) { cos[a] = Math.cos(a * Math.PI / A); sin[a] = Math.sin(a * Math.PI / A); }
@@ -161,7 +169,7 @@ const { copy } = Astro.props;
     const showFinal = () => {
       theta = null; glow = 0;
       paint(sctx, sinoC, A, rows, sScale);
-      paint(ictx, final, N, N, iScale);
+      paint(ictx, final, N, N, iScale, inFov);
       drawRing(); replayBtn.hidden = false;
     };
     const animate = () => {
@@ -184,7 +192,7 @@ const { copy } = Astro.props;
           while (a < want) backproject(img, a++);
           theta = (a - 1) * Math.PI / A;
           paint(sctx, sinoC, A, rows, sScale, (i) => ((i % A) < a ? 1 : .14));
-          paint(ictx, img, N, N, iScale * Math.min(A / a, 10));
+          paint(ictx, img, N, N, iScale * Math.min(A / a, 10), inFov);
           drawRing();
         }
         if (a < A) requestAnimationFrame(step);
