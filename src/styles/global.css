@@ -814,3 +814,14 @@ p, li, dd { text-wrap: pretty; }
   .pager-link.next { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .pager-link:hover { transform: none; } }
+
+/* ---- v1.7: academic homepage structure ---- */
+.hero-links { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.hero-links a { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-base); color: var(--ink); text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
+.hero-links a:hover { color: var(--accent); border-bottom-color: currentColor; }
+.hero-links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--graphite); transition: color .2s ease; }
+.hero-links a:hover svg { color: var(--accent); }
+.sect-more { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.sect-aside { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--graphite); }
+.sect-aside a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 4px; }
+.sect-aside a:hover { color: var(--accent); }

@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroRecon from '../HeroRecon.astro';
 import ResearchCard from '../ResearchCard.astro';
 import PubEntry from '../PubEntry.astro';
-import EngineeringOverview from '../EngineeringOverview.astro';
 import { getHomePageData, getPublications } from '../../data/content';
 
 interface Props {
@@ -49,26 +48,25 @@ const altName = isZh ? profile.name : profile.nameZh;
         <span>{home.hero.latestLabel}</span>
         <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">{home.hero.latestText}</a>
       </p>
-      <div class="hero-actions">
-        <a class="button primary" href="#research">{home.hero.exploreBtn}</a>
-        <a class="button" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-      </div>
+      <ul class="hero-links" aria-label={isZh ? '学术链接' : 'Academic links'}>
+        <li><a href={`mailto:${profile.email}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span>{isZh ? '邮箱' : 'Email'}</span></a></li>
+        <li><a href={profile.scholar} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 4l9.5 5.5L12 15z"/><path d="M6.5 11.8v4.2c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.2"/></svg>
+          <span>Google Scholar</span></a></li>
+        <li><a href={profile.github} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <span>GitHub</span></a></li>
+      </ul>
     </div>
     <HeroRecon copy={home.figure} />
   </section>
 
-  <section id="research" class="sect shell" aria-labelledby="h-research">
-    <span class="sect-num" aria-hidden="true">01</span>
-    <h2 id="h-research" class="sect-label">{L.research}</h2>
-    <p class="sect-lede">{home.flagship.lead}</p>
-    <div class="sect-body">
-      <ResearchCard project={flagship} locale={locale} facts={flagshipFacts} />
-      <ResearchCard project={duss} locale={locale} />
-    </div>
-  </section>
+
+
 
   <section id="publications" class="sect shell" aria-labelledby="h-pubs">
-    <span class="sect-num" aria-hidden="true">02</span>
     <h2 id="h-pubs" class="sect-label">{L.publications}</h2>
     <div class="sect-body">
       <div class="pub-grid">
@@ -76,36 +74,16 @@ const altName = isZh ? profile.name : profile.nameZh;
           <PubEntry pub={pub} locale={locale} labels={pubCopy.labels} summary={pubSummaries[pub.id]} />
         ))}
       </div>
-      <p class="link-row sect-more"><a href={`${prefix}/publications`}>{home.outputs.exploreAll}</a></p>
+      <p class="link-row sect-more"><a href={`${prefix}/publications`}>{home.outputs.exploreAll}</a><a href={profile.scholar} target="_blank" rel="noreferrer">{isZh ? 'Google Scholar 主页' : 'Google Scholar profile'}</a></p>
     </div>
   </section>
-
-  <section id="engineering" class="sect shell" aria-labelledby="h-engineering">
-    <span class="sect-num" aria-hidden="true">03</span>
-    <h2 id="h-engineering" class="sect-label">{home.engineering.title}</h2>
-    <p class="sect-lede">{home.engineering.lede}</p>
+  <section id="research" class="sect shell" aria-labelledby="h-research">
+    <h2 id="h-research" class="sect-label">{L.research}</h2>
+    <p class="sect-lede">{home.flagship.lead}</p>
     <div class="sect-body">
-      <EngineeringOverview locale={locale} copy={home.engineering} workflow={workflow} skills={skills} />
-    </div>
-  </section>
-
-  <section id="contact" class="sect shell" aria-labelledby="h-contact">
-    <span class="sect-num" aria-hidden="true">04</span>
-    <h2 id="h-contact" class="sect-label">{L.contact}</h2>
-    <div class="sect-body contact">
-      <p class="contact-line">{home.closing.tagline}</p>
-      <div class="contact-cards">
-        <a class="contact-card" href={`mailto:${profile.email}`}>
-          <span class="contact-kind">{isZh ? '邮件' : 'Email'}</span>
-          <span class="contact-val">{profile.email}</span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="contact-card" href={profile.github} target="_blank" rel="noreferrer">
-          <span class="contact-kind">GitHub</span>
-          <span class="contact-val">{profile.githubLabel}</span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <ResearchCard project={flagship} locale={locale} facts={flagshipFacts} />
+      <ResearchCard project={duss} locale={locale} />
+      <p class="sect-aside">{isZh ? '科研工程方面的工作另见' : 'Research tooling is documented separately under'} <a href={`${prefix}/agents`}>{isZh ? '科研系统' : 'Agents & Skills'}</a>{isZh ? '与' : ' and '}<a href={`${prefix}/infrastructure`}>{isZh ? '计算平台' : 'Infrastructure'}</a>{isZh ? '。' : '.'}</p>
     </div>
   </section>
 </BaseLayout>

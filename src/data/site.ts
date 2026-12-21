@@ -7,6 +7,7 @@ export const profileFacts = {
   email: 'shuijinlin@stu.xjtu.edu.cn',
   github: 'https://github.com/linshuijin6',
   githubLabel: 'github.com/linshuijin6',
+  scholar: 'https://scholar.google.com/citations?user=VOShhokAAAAJ',
 };
 
 export const evidenceFacts = [

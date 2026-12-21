@@ -83,7 +83,7 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
       email: `mailto:${profile.email}`,
       jobTitle: getLocaleCopy('en').profile.role,
       affiliation: { '@type': 'CollegeOrUniversity', name: "Xi'an Jiaotong University" },
-      sameAs: [profile.github],
+      sameAs: [profile.github, profile.scholar],
       knowsAbout: ['Positron emission tomography', 'PET reconstruction', 'MRI-to-PET synthesis', 'Multimodal learning', 'Medical imaging'],
     })} />
     <script is:inline>
@@ -169,6 +169,7 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
           </p>
           <p class="footer-links">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
           </p>
         </div>
