@@ -13,18 +13,6 @@ export const enCopy = {
   footer: {
     nameDisplay: 'Shuijin Lin',
   },
-  evidenceRail: [
-    { label: 'First-Author Journal', meta: '2026 · First Author · Open Source' },
-    { label: 'Evaluation Protocol', meta: 'Out-of-fold validation protocol' },
-    { label: 'Open Research', meta: 'Unpaired self-supervised' },
-    { label: 'Compute Layer', meta: 'Research cluster orchestration' },
-  ],
-  evidence: [
-    { label: 'First-author journal paper' },
-    { label: 'Reproducible evaluation' },
-    { label: 'Production Agent / Skill specs' },
-    { label: 'Research cluster orchestration' },
-  ],
   researchProjects: {
     'mri-to-pet': {
       title: 'MRI → PET multimodal generation',
@@ -327,15 +315,6 @@ export const enCopy = {
       'MCP → Context & ground truth',
       'Human Review → Stage-wise checkpoint & Git audit'
     ]
-  },
-  stackComponent: {
-    trackTitle: 'Research engineering stack',
-    trackBadge: '4 specialized layers',
-    specDoc: 'Spec Doc',
-    sectionRole: 'Component role and problem',
-    sectionGuardrails: 'Operational invariants and guardrails',
-    sectionFlow: 'Mechanism and flow preview',
-    footerLink: 'Explore component architecture, contracts and guardrails',
   },
   researchPage: {
     indexTitle: 'Research · Shuijin Lin',

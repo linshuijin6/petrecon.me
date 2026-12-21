@@ -4,6 +4,7 @@ import HeroRecon from '../HeroRecon.astro';
 import ResearchCard from '../ResearchCard.astro';
 import PubEntry from '../PubEntry.astro';
 import { getHomePageData, getPublications } from '../../data/content';
+import { latestPublicationId } from '../../data/site';
 
 interface Props {
   locale?: 'en' | 'zh';
@@ -16,6 +17,7 @@ const data = getHomePageData(locale);
 const { profile, researchProjects, home, workflow, skills } = data;
 const { copy: pubCopy, items: pubs } = getPublications(locale);
 const L = home.labels;
+const latestPub = pubs.find((p: any) => p.id === latestPublicationId) ?? pubs[0];
 
 const flagship = researchProjects.find((p: any) => p.slug === 'mri-to-pet') || researchProjects[0];
 const duss = researchProjects.find((p: any) => p.slug === 'duss-pet') || researchProjects[1];
@@ -46,7 +48,7 @@ const altName = isZh ? profile.name : profile.nameZh;
       <p class="hero-affil">{profile.institution}{isZh ? ' · ' : ', '}{profile.lab}</p>
       <p class="hero-latest">
         <span>{home.hero.latestLabel}</span>
-        <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">{home.hero.latestText}</a>
+        <a href={latestPub.doiUrl} target="_blank" rel="noreferrer">{home.hero.latestText}</a>
       </p>
       <ul class="hero-links" aria-label={isZh ? '学术链接' : 'Academic links'}>
         <li><a href={`mailto:${profile.email}`}>

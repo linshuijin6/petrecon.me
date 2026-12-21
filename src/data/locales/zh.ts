@@ -13,18 +13,6 @@ export const zhCopy = {
   footer: {
     nameDisplay: '林水锦 · Shuijin Lin',
   },
-  evidenceRail: [
-    { label: '第一作者论文', meta: '2026 · 第一作者 · 开源代码' },
-    { label: '评测方案', meta: '样本外验证协议 (OOF)' },
-    { label: '开源科研项目', meta: '无配对自监督重构' },
-    { label: '计算平台', meta: '科研集群调度编排' },
-  ],
-  evidence: [
-    { label: '第一作者期刊论文' },
-    { label: '严格可复现评估' },
-    { label: '生产级 Agent / Skill 规范' },
-    { label: '科研集群调度编排' },
-  ],
   researchProjects: {
     'mri-to-pet': {
       title: 'MRI → PET 多模态生成',
@@ -327,15 +315,6 @@ export const zhCopy = {
       'MCP → 上下文与实现真值接入',
       '人工审查 → 阶段检查点与 Git 审计'
     ]
-  },
-  stackComponent: {
-    trackTitle: '科研工程技术栈',
-    trackBadge: '4 个分工层级',
-    specDoc: '规格文档',
-    sectionRole: '组件职责与解决问题',
-    sectionGuardrails: '运行不变量与安全护栏',
-    sectionFlow: '运行机制与流程预览',
-    footerLink: '深入查看组件架构、契约与运行约束',
   },
   researchPage: {
     indexTitle: '科研方向 · 林水锦',

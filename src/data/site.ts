@@ -10,20 +10,6 @@ export const profileFacts = {
   scholar: 'https://scholar.google.com/citations?user=VOShhokAAAAJ',
 };
 
-export const evidenceFacts = [
-  { value: 'IEEE TRPMS' },
-  { value: '5-Fold + OOF' },
-  { value: '4' },
-  { value: '2 nodes · 11 GPUs' },
-];
-
-export const evidenceRailFacts = [
-  { value: 'IEEE TRPMS' },
-  { value: '5-Fold CV + OOF' },
-  { value: 'DuSS-PET' },
-  { value: '2 Nodes · 11 GPUs' },
-];
-
 export const researchProjectFacts = [
   {
     slug: 'mri-to-pet',
@@ -103,6 +89,9 @@ export const clusterNodes = [
 ];
 
 export const clusterStates = ['HOLDING', 'PREWARMING', 'HANDOFF_OUT', 'TASK_OWNED', 'HANDOFF_BACK', 'HOLDING'];
+
+// The paper the home hero links to as "Latest"
+export const latestPublicationId = 'duss-pet';
 
 // Language-neutral publication facts
 export const publicationFacts = [

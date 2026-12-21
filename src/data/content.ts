@@ -1,7 +1,5 @@
 import {
   profileFacts,
-  evidenceFacts,
-  evidenceRailFacts,
   researchProjectFacts,
   skillFacts,
   workflowFacts,
@@ -22,22 +20,6 @@ export function getProfile(locale: 'en' | 'zh' = 'en') {
     ...profileFacts,
     ...copy.profile,
   };
-}
-
-export function getEvidenceRail(locale: 'en' | 'zh' = 'en') {
-  const copy = getLocaleCopy(locale);
-  return evidenceRailFacts.map((fact, index) => ({
-    ...fact,
-    ...copy.evidenceRail[index],
-  }));
-}
-
-export function getEvidence(locale: 'en' | 'zh' = 'en') {
-  const copy = getLocaleCopy(locale);
-  return evidenceFacts.map((fact, index) => ({
-    ...fact,
-    ...copy.evidence[index],
-  }));
 }
 
 export function getResearchProjects(locale: 'en' | 'zh' = 'en') {
@@ -75,14 +57,12 @@ export function getHomePageData(locale: 'en' | 'zh' = 'en') {
   return {
     locale,
     profile: getProfile(locale),
-    evidenceRail: getEvidenceRail(locale),
     researchProjects: getResearchProjects(locale),
     skills: getSkills(locale),
     workflow: getWorkflow(locale),
     home: copy.home,
     infra: copy.infra,
     workflowComponent: copy.workflowComponent,
-    stackComponent: copy.stackComponent,
     nav: copy.nav,
     footer: copy.footer,
     clusterNodes,
@@ -100,12 +80,4 @@ export function getPublications(locale: 'en' | 'zh' = 'en') {
   };
 }
 
-// Stage A/B1 Compatibility exports
-export const profile = getProfile('en');
-export const evidence = getEvidence('en');
-export const evidenceRail = getEvidenceRail('en');
-export const researchProjects = getResearchProjects('en');
-export const skills = getSkills('en');
-export const workflow = getWorkflow('en');
-export const publications = getPublications('en');
 export { clusterStates, clusterNodes, publicationFacts };

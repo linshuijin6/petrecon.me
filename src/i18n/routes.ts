@@ -1,14 +1,7 @@
 /**
- * Route Parity Management for Bilingual Support.
- *
- * Current Stage A Scope:
- * - Active: '/' <-> '/zh'
- * - Target Planned: all subpage routes
- *
- * Rule: Counterparts that are not yet active MUST NOT be linked or silently redirected.
+ * Bilingual route pairs. Only pages that exist in both languages are listed;
+ * a page without a counterpart shows no language toggle and no hreflang links.
  */
-
-// Full bilingual parity active route pairs
 const ACTIVE_PAIRS: Record<string, string> = {
   '/': '/zh',
   '/zh': '/',
@@ -34,22 +27,6 @@ const ACTIVE_PAIRS: Record<string, string> = {
   '/zh/infrastructure': '/infrastructure',
 };
 
-// Target planned pairs for Stage B
-export const TARGET_PLANNED_PAIRS: Record<string, string> = {
-  '/': '/zh',
-  '/research': '/zh/research',
-  '/research/mri-to-pet': '/zh/research/mri-to-pet',
-  '/research/duss-pet': '/zh/research/duss-pet',
-  '/infrastructure': '/zh/infrastructure',
-  '/publications': '/zh/publications',
-  '/agents': '/zh/agents',
-  '/agents/repository-reconnaissance': '/zh/agents/repository-reconnaissance',
-  '/agents/re-handoff': '/zh/agents/re-handoff',
-  '/agents/research-dev': '/zh/agents/research-dev',
-  '/agents/cluster-task-orchestrator': '/zh/agents/cluster-task-orchestrator',
-  '/404': '/zh/404',
-};
-
 export interface RouteResolution {
   currentPath: string;
   targetPath: string;
@@ -60,39 +37,12 @@ export interface RouteResolution {
 export function resolveAlternateRoute(pathname: string, currentLocale: 'en' | 'zh'): RouteResolution {
   const normalized = pathname.replace(/\/$/, '') || '/';
   const targetLocale = currentLocale === 'en' ? 'zh' : 'en';
+  const counterpart = ACTIVE_PAIRS[normalized];
 
-  if (currentLocale === 'en') {
-    const counterpart = ACTIVE_PAIRS[normalized];
-    if (counterpart) {
-      return {
-        currentPath: normalized,
-        targetPath: counterpart,
-        hasCounterpart: true,
-        targetLocale,
-      };
-    }
-    return {
-      currentPath: normalized,
-      targetPath: '',
-      hasCounterpart: false,
-      targetLocale,
-    };
-  } else {
-    // Current is Chinese
-    const counterpart = ACTIVE_PAIRS[normalized];
-    if (counterpart) {
-      return {
-        currentPath: normalized,
-        targetPath: counterpart,
-        hasCounterpart: true,
-        targetLocale,
-      };
-    }
-    return {
-      currentPath: normalized,
-      targetPath: '',
-      hasCounterpart: false,
-      targetLocale,
-    };
-  }
+  return {
+    currentPath: normalized,
+    targetPath: counterpart ?? '',
+    hasCounterpart: Boolean(counterpart),
+    targetLocale,
+  };
 }

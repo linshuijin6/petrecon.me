@@ -8,7 +8,6 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import '../styles/demos.css';
 import { getProfile, getLocaleCopy } from '../data/content';
 import { resolveAlternateRoute } from '../i18n/routes';
 
@@ -53,6 +52,7 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1016" />
     <link rel="icon" type="image/svg+xml" href={faviconSvg} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -79,7 +79,7 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
       '@type': 'Person',
       name: profile.name,
       alternateName: profile.nameZh,
-      url: 'https://petrecon.me',
+      url: new URL(locale === 'zh' ? '/zh' : '/', Astro.site).href,
       email: `mailto:${profile.email}`,
       jobTitle: getLocaleCopy('en').profile.role,
       affiliation: { '@type': 'CollegeOrUniversity', name: "Xi'an Jiaotong University" },
@@ -189,9 +189,12 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
         b.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
       });
 
-      // Quiet reveal: sections settle in as they enter the viewport
+      // Quiet reveal: sections settle in as they enter the viewport.
+      // Skipped when the page opens on an anchor, and undone on anchor jumps or print,
+      // so content is never left hidden for a reader who did not scroll to it.
       const targets = document.querySelectorAll<HTMLElement>('main > section:not(.hero), main > .section, .hero-rail');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const showAll = () => targets.forEach((el) => el.classList.add('is-in'));
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
@@ -200,6 +203,8 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
           if (r.top < window.innerHeight) el.classList.add('is-in');
           else { el.classList.add('reveal'); io.observe(el); }
         });
+        addEventListener('hashchange', showAll);
+        addEventListener('beforeprint', showAll);
       }
 
       // Reading meter: a thin tracer-ramp line that fills as the page is read
