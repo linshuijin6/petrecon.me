@@ -57,7 +57,13 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="petrecon.me" />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL('/og.png', Astro.site).href} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {altRoute.hasCounterpart && (
@@ -68,6 +74,18 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
       </>
     )}
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      alternateName: profile.nameZh,
+      url: 'https://petrecon.me',
+      email: `mailto:${profile.email}`,
+      jobTitle: getLocaleCopy('en').profile.role,
+      affiliation: { '@type': 'CollegeOrUniversity', name: "Xi'an Jiaotong University" },
+      sameAs: [profile.github],
+      knowsAbout: ['Positron emission tomography', 'PET reconstruction', 'MRI-to-PET synthesis', 'Multimodal learning', 'Medical imaging'],
+    })} />
     <script is:inline>
       (() => {
         const d = document.documentElement;

@@ -2,5 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Not found · Shuijin Lin">
-  <section class="page-hero shell"><h1>Page not found.</h1><p>The page may have moved as this portfolio evolves.</p><div class="hero-actions"><a class="button primary" href="/">Back home</a></div></section>
+  <section class="page-hero shell nf">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1>This projection did not reconstruct.</h1>
+    <p>The page may have moved as this portfolio evolves. <span lang="zh-CN">页面可能已经移动。</span></p>
+    <div class="hero-actions">
+      <a class="button primary" href="/">Back home</a>
+      <a class="button" href="/zh">中文主页</a>
+      <a class="button" href="/publications">Publications</a>
+    </div>
+  </section>
 </BaseLayout>

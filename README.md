@@ -1,6 +1,6 @@
 # petrecon.me
 
-**Current public version: v1.3 — reading meter, cite-ready publications**
+**Current public version: v1.4 — share card, structured data, 404**
 
 Personal research and AI engineering portfolio for **Shuijin Lin (林水锦)**, Ph.D. student in Biomedical Engineering at Xi'an Jiaotong University.
 
