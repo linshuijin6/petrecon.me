@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Kicker from '../../../components/Kicker.astro';
+import Pager from '../../../components/Pager.astro';
 import Tag from '../../../components/Tag.astro';
 import SkillInteractiveDemo from '../../../components/SkillInteractiveDemo.astro';
 import { getSkills, getLocaleCopy } from '../../../data/content';
@@ -10,11 +12,16 @@ export function getStaticPaths() {
 }
 
 const { skill } = Astro.props;
+const all = getSkills('zh');
+const idx = all.findIndex((s: any) => s.slug === skill.slug);
+const pad = (n: number) => String(n).padStart(2, '0');
+const toItem = (s: any) => s && { href: `/zh/agents/${s.slug}`, title: s.name };
 const locale = 'zh';
 const copy = getLocaleCopy(locale).agentsPage.detail;
 ---
 <BaseLayout title={`${skill.name} · 林水锦`} description={skill.summary} locale={locale}>
   <section class="page-hero shell skill-page-hero">
+    <Kicker href="/zh/agents" items={['智能体与技能', `${pad(idx + 1)} / ${pad(all.length)}`]} />
     <h1><code>{skill.name}</code></h1>
     <p>{skill.summary}</p>
     <p class="proof-chip detail-proof">{skill.type}, {skill.proof}</p>
@@ -56,4 +63,5 @@ const copy = getLocaleCopy(locale).agentsPage.detail;
       <p>{copy.disclosureSummary}</p>
     </div>
   </section>
+  <Pager locale={locale} code prev={toItem(all[idx - 1])} next={toItem(all[idx + 1])} />
 </BaseLayout>

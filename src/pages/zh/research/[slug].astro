@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Kicker from '../../../components/Kicker.astro';
+import Pager from '../../../components/Pager.astro';
 import Tag from '../../../components/Tag.astro';
 import StudyFigure from '../../../components/StudyFigure.astro';
 import { getResearchProjects, getLocaleCopy } from '../../../data/content';
@@ -9,11 +11,16 @@ export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const all = getResearchProjects('zh');
+const idx = all.findIndex((p: any) => p.slug === project.slug);
+const pad = (n: number) => String(n).padStart(2, '0');
+const toItem = (p: any) => p && { href: `/zh/research/${p.slug}`, title: p.title };
 const locale = 'zh';
 const copy = getLocaleCopy(locale).researchPage.detail;
 ---
 <BaseLayout title={`${project.title} · 林水锦`} description={project.summary} locale={locale}>
   <section class="page-hero shell">
+    <Kicker href="/zh/research" items={['研究', `${pad(idx + 1)} / ${pad(all.length)}`]} />
     <h1>{project.title}</h1>
     <p>{project.summary}</p>
     <p class="tag-row">{project.tags.map((tag: string) => <Tag>{tag}</Tag>)}</p>
@@ -33,4 +40,5 @@ const copy = getLocaleCopy(locale).researchPage.detail;
       {project.links?.map((link: {label:string;href:string}) => <a class="button" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}
     </aside>
   </section>
+  <Pager locale={locale} prev={toItem(all[idx - 1])} next={toItem(all[idx + 1])} />
 </BaseLayout>

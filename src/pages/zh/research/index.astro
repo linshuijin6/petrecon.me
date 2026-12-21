@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Kicker from '../../../components/Kicker.astro';
 import ResearchCard from '../../../components/ResearchCard.astro';
 import { getResearchProjects, getLocaleCopy } from '../../../data/content';
 
@@ -9,6 +10,7 @@ const copy = getLocaleCopy(locale).researchPage;
 ---
 <BaseLayout title={copy.indexTitle} locale={locale}>
   <section class="page-hero shell">
+    <Kicker items={['研究', `${projects.length} 个代表项目`]} />
     <h1>{copy.heroTitle}</h1>
     <p>{copy.heroSummary}</p>
   </section>
@@ -16,7 +18,7 @@ const copy = getLocaleCopy(locale).researchPage;
     <h2 id="h-selected" class="sect-label">{copy.selectedTitle}</h2>
     <p class="sect-lede">{copy.selectedIntro}</p>
     <div class="sect-body">
-      {projects.map(project => <ResearchCard project={project} locale={locale} />)}
+      {projects.map((project, i) => <ResearchCard project={project} locale={locale} index={i} />)}
     </div>
   </section>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Kicker from '../../../components/Kicker.astro';
 import SkillCard from '../../../components/SkillCard.astro';
 import Workflow from '../../../components/Workflow.astro';
 import { getSkills, getLocaleCopy } from '../../../data/content';
@@ -10,6 +11,7 @@ const copy = getLocaleCopy(locale).agentsPage;
 ---
 <BaseLayout title={copy.indexTitle} locale={locale}>
   <section class="page-hero shell">
+    <Kicker items={['智能体与技能', '五阶段工作流', `${skills.length} 个可复用组件`]} />
     <h1>{copy.heroTitle}</h1>
     <p>{copy.heroSummary}</p>
   </section>
@@ -25,7 +27,7 @@ const copy = getLocaleCopy(locale).agentsPage;
     <p class="sect-lede">{copy.skillsSectionIntro}</p>
     <div class="sect-body">
       <div class="skill-rows">
-        {skills.map(skill => <SkillCard skill={skill} locale={locale} />)}
+        {skills.map((skill, i) => <SkillCard skill={skill} locale={locale} index={i} />)}
       </div>
     </div>
   </section>

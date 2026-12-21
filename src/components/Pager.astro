@@ -1,0 +1,20 @@
+---
+interface Item { href: string; title: string }
+interface Props { prev?: Item; next?: Item; locale?: 'en' | 'zh'; code?: boolean }
+const { prev, next, locale = 'en', code = false } = Astro.props;
+const isZh = locale === 'zh';
+---
+<nav class="pager shell" aria-label={isZh ? '上一篇与下一篇' : 'Previous and next'}>
+  {prev ? (
+    <a class="pager-link prev" href={prev.href}>
+      <span class="pager-dir">← {isZh ? '上一项' : 'Previous'}</span>
+      <span class="pager-title">{code ? <code>{prev.title}</code> : prev.title}</span>
+    </a>
+  ) : <span />}
+  {next ? (
+    <a class="pager-link next" href={next.href}>
+      <span class="pager-dir">{isZh ? '下一项' : 'Next'} →</span>
+      <span class="pager-title">{code ? <code>{next.title}</code> : next.title}</span>
+    </a>
+  ) : <span />}
+</nav>

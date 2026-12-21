@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Kicker from '../../components/Kicker.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import InfraPreview from '../../components/InfraPreview.astro';
 import { getLocaleCopy } from '../../data/content';
@@ -9,6 +10,7 @@ const copy = getLocaleCopy(locale).infraPage;
 ---
 <BaseLayout title={copy.pageTitle} locale={locale}>
   <section class="page-hero shell">
+    <Kicker items={['计算平台', '公开演示', '节点已匿名化']} />
     <h1>{copy.heroTitle}</h1>
     <p>{copy.heroSummary}</p>
   </section>
@@ -17,17 +19,18 @@ const copy = getLocaleCopy(locale).infraPage;
     <InfraPreview locale={locale} />
   </section>
   <section class="section shell">
-    <div class="grid two">
-      <article class="col">
-        <h3>{copy.capabilitiesTitle}</h3>
-        <ul class="detail-list compact">
-          {copy.capabilitiesList.map((item: string) => <li>{item}</li>)}
-        </ul>
-      </article>
-      <article class="col">
+    <h2>{copy.capabilitiesTitle}</h2>
+    <ol class="cap-grid">
+      {copy.capabilitiesList.map((item: string, i: number) => (
+        <li><span class="cap-num">{String(i + 1).padStart(2, '0')}</span><span class="cap-text">{item}</span></li>
+      ))}
+    </ol>
+    <aside class="infra-privacy">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+      <div>
         <h3>{copy.safetyTitle}</h3>
         <p>{copy.safetySummary}</p>
-      </article>
-    </div>
+      </div>
+    </aside>
   </section>
 </BaseLayout>

@@ -1,0 +1,12 @@
+---
+interface Props { items: string[]; href?: string }
+const { items, href } = Astro.props;
+---
+<p class="kicker">
+  {items.map((item, i) => (
+    <>
+      {i > 0 && <span class="kicker-sep" aria-hidden="true">/</span>}
+      {i === 0 && href ? <a href={href}>{item}</a> : <span>{item}</span>}
+    </>
+  ))}
+</p>

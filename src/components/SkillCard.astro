@@ -4,15 +4,17 @@ import SkillMiniDiagram from './SkillMiniDiagram.astro';
 interface Props {
   skill: any;
   locale?: 'en' | 'zh';
+  index?: number;
 }
 
-const { skill, locale = 'en' } = Astro.props;
+const { skill, locale = 'en', index } = Astro.props;
 const isZh = locale === 'zh';
 const href = isZh ? `/zh/agents/${skill.slug}` : `/agents/${skill.slug}`;
 const linkText = isZh ? '组件架构与设计原则' : 'Architecture and rationale';
 ---
 <article class="skill-row">
   <div>
+    {index !== undefined && <span class="entry-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
     <h3><a href={href}><code>{skill.name}</code></a></h3>
     <p class="skill-type">{skill.type}, {skill.proof}</p>
     <p class="skill-summary">{skill.summary}</p>

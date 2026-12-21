@@ -6,9 +6,10 @@ interface Props {
   locale?: 'en' | 'zh';
   facts?: { term: string; detail: string }[];
   headingLevel?: 'h2' | 'h3';
+  index?: number;
 }
 
-const { project, locale = 'en', facts = [], headingLevel = 'h3' } = Astro.props;
+const { project, locale = 'en', facts = [], headingLevel = 'h3', index } = Astro.props;
 const isZh = locale === 'zh';
 const projectUrl = isZh ? `/zh/research/${project.slug}` : `/research/${project.slug}`;
 const detailText = isZh ? '项目详情' : 'Project details';
@@ -16,6 +17,7 @@ const Heading = headingLevel;
 ---
 <article class="study">
   <div class="study-body">
+    {index !== undefined && <span class="entry-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
     <Heading class="study-title"><a href={projectUrl}>{project.title}</a></Heading>
     <p class="study-meta">{project.eyebrow}</p>
     <p class="study-summary">{project.summary}</p>

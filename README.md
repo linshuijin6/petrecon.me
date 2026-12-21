@@ -1,6 +1,6 @@
 # petrecon.me
 
-**Current public version: v1.5 — typographic polish, hero field, closing cards**
+**Current public version: v1.6 — typographic polish, hero field, closing cards**
 
 Personal research and AI engineering portfolio for **Shuijin Lin (林水锦)**, Ph.D. student in Biomedical Engineering at Xi'an Jiaotong University.
 
