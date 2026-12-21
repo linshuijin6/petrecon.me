@@ -29,7 +29,7 @@ export const zhCopy = {
     'mri-to-pet': {
       title: 'MRI → PET 多模态生成',
       eyebrow: '核心博士课题',
-      summary: '结合表征对齐、临床信息与生物标志物条件控制的多模态 MRI 到 PET 合成，采用严格交叉验证与 OOF 综合评测。',
+      summary: '以表征对齐和临床、生物标志物条件为基础，从 MRI 合成 PET，用五折交叉验证和 OOF 评测。',
       bullets: [
         '在统一多模态框架中对 MRI、PET 与临床/生物标志物信息进行联合建模。',
         '探索 CLIP 范式表征对齐、基座模型微调与参数高效自适应（PEFT）。',
@@ -48,7 +48,7 @@ export const zhCopy = {
     'duss-pet': {
       title: 'DuSS-PET',
       eyebrow: '第一作者论文 · 开源代码',
-      summary: '基于伪双域一致性的无配对自监督低剂量 PET 图像重构，提供完整开源实现。',
+      summary: '无需配对数据的自监督低剂量 PET 重建，代码开源。',
       bullets: [
         '作为第一作者主导科学问题提出、算法方法设计、实验验证与论文撰写。',
         '基于 PyTorch 完成训练、推理与定量评测全流程工程化实现。',
@@ -62,7 +62,7 @@ export const zhCopy = {
     'repository-reconnaissance': {
       tierName: '仓库探查',
       layer: '上下文遍历与不变量挖掘',
-      summary: '在代码修改前执行基于证据的代码库探查，对科研断言保持显式置信度状态。',
+      summary: '改代码之前先读懂代码库，每条结论都标明已确认、推断或未定。',
       problem: '复杂的医学影像与科研代码库需要充分的端到端全局探查，且必须严格防止“探查过程不知不觉变成代码修改”。',
       workflow: ['科研任务 / 科学问题', '端到端代码库追踪', '证据 + 科研不变量', 'CONFIRMED / INFERRED / UNRESOLVED', '探查报告'],
       principles: ['严禁修改代码', '论据先于结论', '挖掘科研不变量', '以当前代码库真实状态为准'],
@@ -71,7 +71,7 @@ export const zhCopy = {
     're-handoff': {
       tierName: '真值核验',
       layer: '代码库实现真值检查点',
-      summary: '位于探查与实现之间的代码库真值核验门，具备报告漂移检测机制。',
+      summary: '在探查和实现之间，对照真实代码库核实关键结论，发现报告与代码不符就停下。',
       problem: '探查报告只是导航参考，并非真值依据。在正式编写代码前，必须对照实际代码库核验所有关键断言。',
       workflow: ['探查报告', '定向代码库核验', '漂移 / 歧义阻断门', '实施方案', '编码实现', '验证'],
       principles: ['代码库作为实现真值', '严格保护实验基准', '最小化修改原则', '科学逻辑正确性', '全流程可追溯'],
@@ -80,7 +80,7 @@ export const zhCopy = {
     'research-dev': {
       tierName: '研发执行',
       layer: '局部受控代码修改',
-      summary: '主力科研软件研发智能体，具备明确科研安全护栏与受限工具权限。',
+      summary: '负责实际改代码的智能体，权限受限，只做最小改动。',
       problem: '科研代码修改需要保持迭代效率，但严禁盲目大范围重构、危险终端命令以及实验协议的隐性漂移。',
       workflow: ['理解现有代码/配置', '制定方案', '实施最小化修改', '定向证伪自检', '汇报'],
       principles: ['保护科研对照基准', '终端默认只读权限', '拦截危险破坏性指令', '禁止无关工程重构', '代码实现 ≠ 科学结论'],
@@ -89,7 +89,7 @@ export const zhCopy = {
     'cluster-task-orchestrator': {
       tierName: '集群调度',
       layer: '多节点硬件路由与任务编排',
-      summary: '支持显存感知路由、资源预留衔接、PID 身份校验与完成状态检查的 GPU 多节点调度。',
+      summary: '跨节点分配 GPU 任务：按显存路由、预留资源、核对进程并检查完成情况。',
       problem: '共享科研 GPU 需要安全的任务分发、透明的任务归属追踪与可复现的调度机制，无需在训练代码中硬编码集群拓扑。',
       workflow: ['看板 / 状态', 'GPU 准入 + 显存路由', '预留验证', '衔接分发', 'Worker / 任务', 'PID + 状态 + 质检'],
       principles: ['48GB 训练 / 24GB 推理分流', '严格独占性互斥校验', '操作者授权启动任务', 'PID 身份验证绑定', '严禁变动科学实验协议'],
@@ -153,12 +153,12 @@ export const zhCopy = {
       eyebrow: '林水锦 · Shuijin Lin',
       titlePart1: '生物医学 AI',
       titleAccent: '× 科研工程',
-      lede: '生物医学工程博士研究生，专注于 PET/MRI 多模态学习与 AI 辅助科研工程——贯穿科学实验、多智能体工作流与科研计算平台。',
+      lede: '生物医学工程博士研究生，研究 PET/MRI 多模态学习与低剂量 PET 重建，也做 AI 辅助的科研工程。',
       meta: '西安交通大学 · IMED Research Institute / LADDER Lab',
       exploreBtn: '浏览研究方向',
       systemBtn: '科研系统',
       latestLabel: '最新',
-      latestText: 'DuSS-PET，第一作者论文，IEEE TRPMS（2026）',
+      latestText: 'DuSS-PET 一作论文 · IEEE TRPMS 2026',
     },
     engineering: {
       title: '科研工程',
@@ -185,7 +185,7 @@ export const zhCopy = {
     figure: {
       sinogram: '正弦图，180 个角度',
       recon: '重建图像',
-      caption: '对模拟脑部体模做滤波反投影，在你的浏览器里实时计算。',
+      caption: '模拟脑体模的滤波反投影，在浏览器中实时计算。',
       replay: '重新播放',
       studyNote: '示意图使用模拟体模绘制，并非患者数据。',
       mri: 'T1 加权 MRI',
@@ -202,18 +202,18 @@ export const zhCopy = {
     flagship: {
       eyebrow: '核心博士课题',
       status: '在研推进中',
-      lead: '从科学问题到可复现实验——将多模态生成与低剂量重构构建为可验证、可测试的科研系统，而非履历上的静态条目。',
+      lead: '两个方向：MRI 到 PET 的多模态生成，以及低剂量 PET 重建。',
     },
     protocol: {
       eyebrow: '科学严谨性',
       title: '评测与质控框架',
       lead: '生成表征不基于随机置乱进行评估。在数据、权重与折叠设置中落实科研规范。',
       badge1: '5-Fold CV',
-      text1: '在所有训练折与测试折之间严格实行病患级划分。',
+      text1: '按患者划分训练折与测试折。',
       badge2: 'OOF 聚合',
-      text2: '汇总跨所有测试折的样本外预测（Out-of-fold）结果，真实反映泛化能力。',
+      text2: '汇总各测试折的样本外预测，评估泛化能力。',
       badge3: '受控消融实验',
-      text3: '采用完整、置乱与零输入对照测试进行因果检验。',
+      text3: '用完整、置乱和零输入三种输入做对照。',
       link: '查看完整科研方法与规范',
     },
     sections: {
@@ -246,7 +246,7 @@ export const zhCopy = {
         title: 'DuSS-PET: Self-Supervised Low-Dose PET Reconstruction Using Pseudo-Dual-Domain Consistency Without Paired Data',
         authors: '<strong>Shuijin Lin</strong>; Yuzhu He; Yongbo Wang; Jianhua Ma; Fan Wan.',
         venueCitation: '<em>IEEE Transactions on Radiation and Plasma Medical Sciences</em>, Early Access, 2026 · DOI: 10.1109/TRPMS.2026.3696317',
-        summary: '在无配对训练数据条件下，利用伪双域一致性实现自监督低剂量 PET 图像重构，经临床数据验证，并公开发布基于 PyTorch 的开源实现。',
+        summary: '无需配对数据，用伪双域一致性实现自监督低剂量 PET 重建，已在临床数据上验证，代码开源。',
         linkDoi: '论文 / DOI',
         linkCode: '开源代码',
         linkOverview: '项目技术详情',
@@ -256,11 +256,11 @@ export const zhCopy = {
         badgeVenue: 'arXiv:2604.11176 [cs.CV] · 2026',
         title: 'Precision Synthesis of Multi-Tracer PET via VLM-Modulated Rectified Flow for Stratifying Mild Cognitive Impairment',
         authors: '<strong>Shuijin Lin</strong>*; Shaozhen Yan*; Tuo Liu*; Haifeng Wang; Chunfeng Lian; Jie Lu; Jianhua Ma; Lin Xie†.',
-        summary: '采用视觉语言模型（VLM）调控的 Rectified Flow 算法，用于轻度认知障碍分层中的可控多示踪剂跨模态 PET 影像合成。',
+        summary: '用视觉语言模型调控的 Rectified Flow 合成多示踪剂 PET，用于轻度认知障碍分层。',
         linkArxiv: 'arXiv',
         linkCode: '项目代码',
       },
-      exploreAll: '查看全部论文与预印本',
+      exploreAll: '全部论文与预印本',
     },
     closing: {
       kicker: '科研交流与代码',
@@ -340,22 +340,22 @@ export const zhCopy = {
   researchPage: {
     indexTitle: '科研方向 · 林水锦',
     heroEyebrow: '科研课题',
-    heroTitle: '生物医学 AI 研究课题',
-    heroSummary: '将科学问题转化为模型、对照实验、评测协议与可复现代码。',
+    heroTitle: '研究课题',
+    heroSummary: '把科学问题落到模型、对照实验和可复现的代码上。',
     selectedTitle: '代表性课题',
-    selectedIntro: '最能体现科研过程与严谨工程实践的当前课题与已发表成果。',
+    selectedIntro: '在研课题与已发表的工作。',
     detail: {
       workTitle: '主要研究内容',
       sideEyebrow: '科研标准',
-      sideTitle: '科学严谨性先于自动化',
-      sideSummary: '训练、推理、OOF 预测聚合与统计分析均分阶段严格核验，杜绝黑盒化运行。',
+      sideTitle: '先保证科学正确，再谈自动化',
+      sideSummary: '训练、推理、OOF 汇总和统计分析逐步核验，不当作黑盒运行。',
     }
   },
   publications: {
     pageTitle: '科研成果与开源项目 · 林水锦',
     heroEyebrow: '科研成果',
     heroTitle: '论文、预印本与开源实现',
-    heroSummary: '代表性同行评审论文、预印本及其可查验代码实现。',
+    heroSummary: '期刊论文、预印本和对应的开源代码。',
     labels: {
       equalNote: '共同第一作者',
       correspondingNote: '通讯作者',
@@ -372,10 +372,10 @@ export const zhCopy = {
     },
     items: {
       'duss-pet': {
-        eyebrow: '第一作者论文 · IEEE Early Access · 开源代码',
+        eyebrow: '第一作者 · IEEE TRPMS · 开源代码',
       },
       'direct-plus': {
-        eyebrow: '第一作者 · arXiv 预印本 · 多示踪剂 PET 合成',
+        eyebrow: '共同第一作者 · arXiv 预印本',
       }
     }
   },
@@ -383,15 +383,15 @@ export const zhCopy = {
     indexTitle: '科研系统与工程组件 · 林水锦',
     heroEyebrow: '科研工程系统',
     heroTitle: '科研智能体与工程组件',
-    heroSummary: '围绕医学影像科研软件约束、大模型能力边界与科学实证要求构建的可复用角色定义与工程化工作流。',
+    heroSummary: '为科研软件开发设计的智能体分工与工作流，兼顾不同模型的长处和科学验证的要求。',
     workflowSectionTitle: '多模型协同研发工作流',
-    workflowSectionIntro: '将大范围上下文探查与代码修改严格解耦，通过结构化交接门禁实现端到端闭环。',
+    workflowSectionIntro: '读代码和改代码分开做，中间用结构化交接连起来。',
     skillsSectionTitle: '可复用工程化组件',
-    skillsSectionIntro: '组件架构与设计原则完全公开；私有 Prompt 与未公开研究细节严格保密。',
+    skillsSectionIntro: '架构和设计原则公开，私有提示词和未发表的研究细节不公开。',
     detail: {
       interactiveEyebrow: '交互式架构演示',
       interactiveTitle: '组件运行机制与决策逻辑',
-      interactiveIntro: '点击或切换下方控件，查看组件的决策逻辑与安全护栏。演示仅展示公开契约与调度流转，不包含私有 Prompt、集群私密凭证或未公开实验细节。',
+      interactiveIntro: '切换下方选项，查看组件如何决策。演示不含私有提示词、集群凭证或未发表的实验细节。',
       problemEyebrow: '组件背景',
       problemTitle: '解决的科研工程痛点',
       contractEyebrow: '运行契约',
@@ -399,16 +399,16 @@ export const zhCopy = {
       workflowEyebrow: '流程契约',
       workflowTitle: '组件在端到端流程中的分工',
       disclosureTitle: '公开披露边界',
-      disclosureSummary: '本主页仅展示系统架构、角色边界、安全护栏与脱敏演示。严禁包含私密凭据、集群内部主机与网络标识、私有 Prompt、实时任务状态及未公开科研细节。',
+      disclosureSummary: '这里只展示架构、分工、护栏和脱敏后的演示，不包含凭据、内部主机、私有提示词、实时任务和未发表的研究细节。',
     }
   },
   infraPage: {
     pageTitle: '计算平台 · 林水锦',
     heroEyebrow: '计算平台',
     heroTitle: '多节点 GPU 调度与编排',
-    heroSummary: '面向科研计算任务的多节点 GPU 调度体系，支持显存感知路由、资源预留衔接、负载状态追踪、节点筛选与 GPU 级检查。',
+    heroSummary: '多节点 GPU 调度：按显存分配任务，支持资源预留、负载追踪和逐卡查看。',
     previewTitle: '公开展示视图',
-    previewIntro: '基于展示配置呈现多节点硬件路由与任务编排体系，支持显存感知路由、任务状态追踪与 5 秒动态刷新机制。',
+    previewIntro: '用示例数据演示多节点的任务分配和状态追踪，每 5 秒刷新一次。',
     capabilitiesEyebrow: '核心能力',
     capabilitiesTitle: '运行状态全景透视',
     capabilitiesList: [

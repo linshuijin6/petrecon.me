@@ -41,9 +41,9 @@ const altName = isZh ? profile.name : profile.nameZh;
   <section class="hero shell">
     <div class="hero-copy">
       <h1 class="hero-name">{name}{isZh && <span class="hero-alt" lang="en">{altName}</span>}</h1>
-      <p class="hero-role">{home.hero.titlePart1} {home.hero.titleAccent}</p>
+      {!isZh && <p class="hero-role">{home.hero.titlePart1} {home.hero.titleAccent}</p>}
       <p class="hero-lede">{home.hero.lede}</p>
-      <p class="hero-affil">{profile.institution}{isZh ? '，' : ', '}{profile.lab}</p>
+      <p class="hero-affil">{profile.institution}{isZh ? ' · ' : ', '}{profile.lab}</p>
       <p class="hero-latest">
         <span>{home.hero.latestLabel}</span>
         <a href="https://doi.org/10.1109/TRPMS.2026.3696317" target="_blank" rel="noreferrer">{home.hero.latestText}</a>

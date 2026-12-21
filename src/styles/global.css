@@ -825,3 +825,4 @@ p, li, dd { text-wrap: pretty; }
 .sect-aside { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--graphite); }
 .sect-aside a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 4px; }
 .sect-aside a:hover { color: var(--accent); }
+html[lang="zh-CN"] .hero-name + .hero-lede { margin-top: 22px; }
