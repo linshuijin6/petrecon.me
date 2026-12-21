@@ -14,7 +14,7 @@ const { locale = 'en' } = Astro.props;
 const isZh = locale === 'zh';
 const prefix = isZh ? '/zh' : '';
 const data = getHomePageData(locale);
-const { profile, researchProjects, home, workflow, skills, evidenceRail } = data;
+const { profile, researchProjects, home, workflow, skills } = data;
 const { copy: pubCopy, items: pubs } = getPublications(locale);
 const L = home.labels;
 
@@ -55,18 +55,6 @@ const altName = isZh ? profile.name : profile.nameZh;
       </div>
     </div>
     <HeroRecon copy={home.figure} />
-  </section>
-
-  <section class="hero-rail shell" aria-label={isZh ? '要点' : 'At a glance'}>
-    <dl class="rail">
-      {evidenceRail.map((item: any) => (
-        <div class="rail-item">
-          <dt>{item.label}</dt>
-          <dd class="rail-value">{item.value}</dd>
-          <dd class="rail-meta">{item.meta}</dd>
-        </div>
-      ))}
-    </dl>
   </section>
 
   <section id="research" class="sect shell" aria-labelledby="h-research">
