@@ -23,8 +23,23 @@ const links = pub.venueType === 'journal'
       { label: labels.arxivDoi, href: pub.doiUrl, ext: true },
       { label: labels.projectCode, href: pub.githubUrl, ext: true },
     ];
+const surname = (n: string) => n.split(' ').slice(-1)[0];
+const given = (n: string) => n.split(' ').slice(0, -1).join(' ');
+const firstWord = pub.title.split(/[\s:]+/)[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+const bibKey = `${surname(pub.authors[0].name).toLowerCase()}${pub.year}${firstWord}`;
+const bibAuthors = pub.authors.map((a: any) => `${surname(a.name)}, ${given(a.name)}`).join(' and ');
+const bibtex = pub.venueType === 'journal'
+  ? `@article{${bibKey},\n  title   = {${pub.title}},\n  author  = {${bibAuthors}},\n  journal = {${pub.venue}},\n  year    = {${pub.year}},\n  doi     = {${pub.doi}}\n}`
+  : `@article{${bibKey},\n  title   = {${pub.title}},\n  author  = {${bibAuthors}},\n  journal = {arXiv preprint arXiv:${pub.arxivId}},\n  year    = {${pub.year}},\n  doi     = {10.48550/arXiv.${pub.arxivId}}\n}`;
+const kind = pub.venueType === 'journal' ? (isZh ? '期刊论文' : 'Journal') : (isZh ? '预印本' : 'Preprint');
+const authorship = pub.authors[0].isMe ? (pub.authors[0].equal ? (isZh ? '共同第一作者' : 'Co-first author') : (isZh ? '第一作者' : 'First author')) : '';
 ---
 <article class={`pub ${full ? 'is-full' : ''}`}>
+  <p class="pub-kind">
+    <span class={`pub-pill ${pub.venueType}`}>{kind}</span>
+    {authorship && <span>{authorship}</span>}
+    <span>{pub.year}</span>
+  </p>
   <h3 class="pub-title"><a href={primaryUrl} target="_blank" rel="noreferrer">{pub.title}</a></h3>
   <p class="pub-authors">
     {pub.authors.map((author: any, i: number) => (
@@ -50,4 +65,13 @@ const links = pub.venueType === 'journal'
       l.ext ? <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a> : <a href={l.href}>{l.label}</a>
     ))}
   </p>
+  {full && (
+    <details class="pub-cite">
+      <summary>{isZh ? '引用' : 'Cite'} <span aria-hidden="true">BibTeX</span></summary>
+      <div class="pub-cite-box">
+        <pre><code>{bibtex}</code></pre>
+        <button type="button" class="pub-copy" data-copy data-done={isZh ? '已复制' : 'Copied'}>{isZh ? '复制' : 'Copy'}</button>
+      </div>
+    </details>
+  )}
 </article>

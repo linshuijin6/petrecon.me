@@ -27,4 +27,13 @@ const years = [...new Set(items.map((p: any) => p.year))].sort().reverse();
       </div>
     </section>
   ))}
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      const label = b.textContent;
+      b.addEventListener('click', async () => {
+        const code = b.parentElement?.querySelector('code')?.textContent ?? '';
+        try { await navigator.clipboard.writeText(code); b.textContent = b.dataset.done ?? label; setTimeout(() => (b.textContent = label), 1600); } catch (e) {}
+      });
+    });
+  </script>
 </BaseLayout>
