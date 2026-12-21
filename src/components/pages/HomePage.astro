@@ -14,7 +14,7 @@ const { locale = 'en' } = Astro.props;
 const isZh = locale === 'zh';
 const prefix = isZh ? '/zh' : '';
 const data = getHomePageData(locale);
-const { profile, researchProjects, home, workflow, skills } = data;
+const { profile, researchProjects, home, workflow, skills, evidenceRail } = data;
 const { copy: pubCopy, items: pubs } = getPublications(locale);
 const L = home.labels;
 
@@ -57,7 +57,20 @@ const altName = isZh ? profile.name : profile.nameZh;
     <HeroRecon copy={home.figure} />
   </section>
 
+  <section class="hero-rail shell" aria-label={isZh ? '要点' : 'At a glance'}>
+    <dl class="rail">
+      {evidenceRail.map((item: any) => (
+        <div class="rail-item">
+          <dt>{item.label}</dt>
+          <dd class="rail-value">{item.value}</dd>
+          <dd class="rail-meta">{item.meta}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
   <section id="research" class="sect shell" aria-labelledby="h-research">
+    <span class="sect-num" aria-hidden="true">01</span>
     <h2 id="h-research" class="sect-label">{L.research}</h2>
     <p class="sect-lede">{home.flagship.lead}</p>
     <div class="sect-body">
@@ -67,6 +80,7 @@ const altName = isZh ? profile.name : profile.nameZh;
   </section>
 
   <section id="publications" class="sect shell" aria-labelledby="h-pubs">
+    <span class="sect-num" aria-hidden="true">02</span>
     <h2 id="h-pubs" class="sect-label">{L.publications}</h2>
     <div class="sect-body">
       <div class="pub-grid">
@@ -79,6 +93,7 @@ const altName = isZh ? profile.name : profile.nameZh;
   </section>
 
   <section id="engineering" class="sect shell" aria-labelledby="h-engineering">
+    <span class="sect-num" aria-hidden="true">03</span>
     <h2 id="h-engineering" class="sect-label">{home.engineering.title}</h2>
     <p class="sect-lede">{home.engineering.lede}</p>
     <div class="sect-body">
@@ -87,6 +102,7 @@ const altName = isZh ? profile.name : profile.nameZh;
   </section>
 
   <section id="contact" class="sect shell" aria-labelledby="h-contact">
+    <span class="sect-num" aria-hidden="true">04</span>
     <h2 id="h-contact" class="sect-label">{L.contact}</h2>
     <div class="sect-body contact">
       <p class="contact-line">{home.closing.tagline}</p>

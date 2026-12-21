@@ -680,3 +680,20 @@
 }
 
 
+
+/* ---------- dark edition: status colours keep their meaning, lose their pastel paper ---------- */
+:root[data-theme="dark"] .mini-triad span:nth-child(1) { color: #7FD3AA; }
+:root[data-theme="dark"] .mini-triad span:nth-child(2) { background: rgba(240, 190, 90, .12); color: #F2C878; }
+:root[data-theme="dark"] .evidence-status.confirmed,
+:root[data-theme="dark"] .outcome-badge.verified,
+:root[data-theme="dark"] .cluster-node-row[data-decision="select"] .node-decision { background: rgba(80, 200, 150, .14); color: #7FD3AA !important; }
+:root[data-theme="dark"] .evidence-status.inferred,
+:root[data-theme="dark"] .outcome-badge.drift { background: rgba(240, 190, 90, .14); color: #F2C878; }
+:root[data-theme="dark"] .outcome-badge.stop,
+:root[data-theme="dark"] .cluster-node-row[data-decision="reject"] .node-decision { background: rgba(238, 110, 130, .14); color: #F59AA8 !important; }
+:root[data-theme="dark"] .handoff-gate[data-gate-state="drift"] { background: rgba(240, 190, 90, .08); border-color: rgba(240, 190, 90, .5); }
+:root[data-theme="dark"] .handoff-gate[data-gate-state="drift"] b { color: #F2C878; }
+:root[data-theme="dark"] .handoff-gate[data-gate-state="stop"] { background: rgba(238, 110, 130, .08); border-color: rgba(238, 110, 130, .5); }
+:root[data-theme="dark"] .handoff-gate[data-gate-state="stop"] b { color: #F59AA8; }
+:root[data-theme="dark"] .cluster-node-button[data-decision="select"] .node-decision { color: #7FD3AA; }
+:root[data-theme="dark"] .cluster-node-button[data-decision="reject"] .node-decision { color: #F59AA8; }

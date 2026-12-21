@@ -1,6 +1,6 @@
 # petrecon.me
 
-**Current public version: v1.1 — visual evidence portfolio**
+**Current public version: v1.2 — dark edition, glance rail, section index**
 
 Personal research and AI engineering portfolio for **Shuijin Lin (林水锦)**, Ph.D. student in Biomedical Engineering at Xi'an Jiaotong University.
 

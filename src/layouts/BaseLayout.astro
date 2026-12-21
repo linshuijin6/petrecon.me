@@ -49,7 +49,8 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F5F6F8" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F6F8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1016" />
     <link rel="icon" type="image/svg+xml" href={faviconSvg} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
@@ -67,6 +68,16 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
       </>
     )}
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+        d.classList.add('js');
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">{locale === 'zh' ? '跳到正文' : 'Skip to content'}</a>
@@ -90,6 +101,10 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
               {locale === 'en' ? '中文' : 'EN'}
             </a>
           )}
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label={locale === 'zh' ? '切换深浅色' : 'Toggle dark mode'}>
+            <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+          </button>
         </nav>
         <div class="mobile-header-actions">
           {altRoute.hasCounterpart && (
@@ -101,6 +116,10 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
               {locale === 'en' ? '中文' : 'EN'}
             </a>
           )}
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label={locale === 'zh' ? '切换深浅色' : 'Toggle dark mode'}>
+            <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+          </button>
           <details class="mobile-nav-dropdown">
             <summary class="mobile-menu-btn" aria-label={locale === 'zh' ? '主菜单' : 'Main menu'}>
               <span>{locale === 'zh' ? '菜单' : 'Menu'}</span>
@@ -122,19 +141,47 @@ const faviconSvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="shell footer-grid">
-        <p class="footer-id">
-          <span class="footer-name">{copy.footer.nameDisplay}</span>
-          <span>{profile.role}{locale === 'zh' ? '，' : ', '}{profile.institution}</span>
-          <span>{profile.lab}</span>
-        </p>
-        <p class="footer-links">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-        </p>
+      <div class="shell">
+        <div class="footer-grid">
+          <p class="footer-id">
+            <span class="footer-name">{copy.footer.nameDisplay}</span>
+            <span>{profile.role}{locale === 'zh' ? '，' : ', '}{profile.institution}</span>
+            <span>{profile.lab}</span>
+          </p>
+          <p class="footer-links">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+          </p>
+        </div>
+        <div class="footer-base">
+          <span>© {new Date().getFullYear()} {locale === 'zh' ? '林水锦' : 'Shuijin Lin'}</span>
+          <a href="#main" class="footer-top">{locale === 'zh' ? '回到顶部' : 'Back to top'} <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </footer>
     <script>
+      // Theme toggle
+      const setTheme = (t: string) => {
+        document.documentElement.dataset.theme = t;
+        try { localStorage.setItem('theme', t); } catch (e) {}
+      };
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
+        b.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+      });
+
+      // Quiet reveal: sections settle in as they enter the viewport
+      const targets = document.querySelectorAll<HTMLElement>('main > section:not(.hero), main > .section, .hero-rail');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+        targets.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) el.classList.add('is-in');
+          else { el.classList.add('reveal'); io.observe(el); }
+        });
+      }
+
       // Dismiss mobile nav dropdown on outside interaction
       document.addEventListener('click', (e) => {
         const details = document.querySelector<HTMLDetailsElement>('.mobile-nav-dropdown[open]');
