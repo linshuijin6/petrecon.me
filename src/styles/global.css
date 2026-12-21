@@ -742,3 +742,38 @@ html[lang="zh-CN"] .rail-item dt { letter-spacing: .08em; text-transform: none; 
   font: 500 clamp(4.5rem, 14vw, 9rem)/1 var(--mono); letter-spacing: -.04em; margin-bottom: 18px;
   background: var(--tracer-ramp); -webkit-background-clip: text; background-clip: text; color: transparent; margin-top: 0;
 }
+
+
+/* ---------- v1.5: typographic polish, hero field, closing cards ---------- */
+h1, h2, h3, .contact-line, .rail-value { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -6vw 0 38%;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(closest-side at 62% 50%, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 62% 50%, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .hero::before { background-image: radial-gradient(circle, rgba(232, 237, 242, .10) 1px, transparent 1.3px); }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 28px 56px; }
+.contact-line { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.25; letter-spacing: -.01em; }
+.contact-cards { display: grid; gap: 12px; }
+.contact-card {
+  position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: baseline; gap: 12px;
+  padding: 18px 20px; background: var(--film); border: 1px solid var(--rule); border-radius: var(--r-2);
+  transition: border-color .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+}
+.contact-card:hover { border-color: var(--accent-line); transform: translateY(-2px); box-shadow: var(--lift); }
+.contact-kind { font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
+.contact-val { font-family: var(--mono); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-arrow { color: var(--pencil); transition: color .2s ease, transform .3s ease; }
+.contact-card:hover .contact-arrow { color: var(--accent); transform: translate(2px, -2px); }
+@media (max-width: 860px) {
+  .contact { grid-template-columns: 1fr; }
+  .hero::before { inset: 30% -18px 0 -18px; }
+  .contact-card { grid-template-columns: 4.6rem minmax(0, 1fr) auto; padding: 16px; }
+}

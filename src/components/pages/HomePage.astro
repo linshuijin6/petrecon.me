@@ -106,10 +106,18 @@ const altName = isZh ? profile.name : profile.nameZh;
     <h2 id="h-contact" class="sect-label">{L.contact}</h2>
     <div class="sect-body contact">
       <p class="contact-line">{home.closing.tagline}</p>
-      <p class="link-row">
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.github} target="_blank" rel="noreferrer">{profile.githubLabel}</a>
-      </p>
+      <div class="contact-cards">
+        <a class="contact-card" href={`mailto:${profile.email}`}>
+          <span class="contact-kind">{isZh ? '邮件' : 'Email'}</span>
+          <span class="contact-val">{profile.email}</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-card" href={profile.github} target="_blank" rel="noreferrer">
+          <span class="contact-kind">GitHub</span>
+          <span class="contact-val">{profile.githubLabel}</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
